@@ -59,3 +59,8 @@ nav:
   - 1 · אלגברה רלציונית: 01-relational-algebra.md
   - 2 · SQL: 02-sql.md
   - 3 · ERD: 03-erd.md
+  - 4 · נרמול:
+      - 04-normalization.md
+      - סגור של קבוצת תכונות — דוגמה 7.5: 04a-closure-example.md
+      - האלגוריתם לחישוב סגור — 7.7 + תרגול: 04b-closure-algorithm.md
+      - כיסוי קנוני: 04c-canonical-cover.md
