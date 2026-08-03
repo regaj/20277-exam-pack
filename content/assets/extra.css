@@ -13,23 +13,14 @@
   direction: rtl;
 }
 
-/* משתני צבע לדיאגרמות SVG שהועברו מדפי המקור */
+/* דיאגרמות SVG מדפי המקור */
 .md-typeset .fig {
-  --bg: var(--md-default-bg-color);
-  --ink: var(--md-default-fg-color);
-  --muted: var(--md-default-fg-color--light);
-  --line: var(--md-default-fg-color--lightest);
-  --accent: #2563eb; --accent-soft: #eff5ff;
-  --key: #0f9d58; --key-soft: #eaf7ef;
-  --warn: #b7791f; --warn-soft: #fdf6e7;
-  --purple: #7c3aed; --purple-soft: #f3eefe;
-  --code-bg: var(--md-code-bg-color);
-  --code-ink: var(--md-code-fg-color);
   text-align: center;
   margin: 1em 0;
 }
-[data-md-color-scheme="slate"] .md-typeset .fig {
-  --accent-soft: #1e2a45; --key-soft: #14291d;
-  --warn-soft: #2e2413; --purple-soft: #251d38;
-}
 .md-typeset .fig svg { max-width: 100%; height: auto; }
+/* התאמת צבעי הדיאגרמות למצב לילה — CSS גובר על presentation attributes */
+[data-md-color-scheme="slate"] .md-typeset .fig svg [fill="#1a2233"] { fill: #e8eaf1; }
+[data-md-color-scheme="slate"] .md-typeset .fig svg [stroke="#5b6b82"] { stroke: #9aa6b8; }
+[data-md-color-scheme="slate"] .md-typeset .fig svg [fill="#eff5ff"] { fill: #1e2a45; }
+[data-md-color-scheme="slate"] .md-typeset .fig svg [fill="#f3eefe"] { fill: #251d38; }
