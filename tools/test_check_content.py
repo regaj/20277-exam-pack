@@ -88,6 +88,65 @@ class CheckContentTest(unittest.TestCase):
         result = self.run_check(original, built)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_missing_hebrew_prose_still_fails_despite_nospace_overlap(self):
+        # The whitespace-stripped fallback must never apply to Hebrew
+        # prose. Rig the built page so the missing sentence's characters
+        # DO appear back-to-back somewhere (smuggled, with no spaces,
+        # inside a longer unrelated line) — if the fallback fired here
+        # it would wrongly report this genuinely-missing sentence as
+        # found. It must still be reported missing (exit 1).
+        original = """<html><body>
+<h2>כותרת ראשית של הפרק</h2>
+<p>משפט ראשון שחייב להופיע בעמוד הבנוי במלואו.</p>
+<p>החתול השחור ישן על השטיח הירוק בסלון הגדול.</p>
+</body></html>"""
+        built = """<html><body><main>
+<h2>כותרת ראשית של הפרק</h2>
+<p>משפט ראשון שחייב להופיע בעמוד הבנוי במלואו.</p>
+<p>יש כאן משהו אחר לגמרי: החתולהשחורישןעלהשטיחהירוקבסלוןהגדול. וזה לא קשור למקור בכלל.</p>
+</main></body></html>"""
+        result = self.run_check(original, built)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("החתול השחור ישן על השטיח הירוק", result.stdout)
+
+    def test_hebrew_comment_in_code_with_pygments_semicolon_spacing_passes(self):
+        # A SQL comment line mixing code and a Hebrew explanation (e.g.
+        # "return new; -- מאפשר את הפעולה") contains Hebrew, so it goes
+        # through strict matching only (no whitespace-stripped
+        # fallback) — but Pygments still tokenizes ";" separately and
+        # inserts "new ;" instead of "new;". normalize()'s targeted
+        # "no space before ;" rule must resolve this without relying on
+        # the (deliberately Hebrew-excluded) nospace fallback.
+        original = """<html><body>
+<h2>כותרת ראשית של הפרק</h2>
+<p>משפט ראשון שחייב להופיע בעמוד הבנוי במלואו.</p>
+<div class="sql">return new;    -- מאפשר את הפעולה</div>
+</body></html>"""
+        built = """<html><body><main>
+<h2>כותרת ראשית של הפרק</h2>
+<p>משפט ראשון שחייב להופיע בעמוד הבנוי במלואו.</p>
+<div class="highlight"><pre><span></span><code><span class="k">return</span><span class="w"> </span><span class="n">new</span><span class="p">;</span><span class="w">    </span><span class="c1">-- מאפשר את הפעולה</span></code></pre></div>
+</main></body></html>"""
+        result = self.run_check(original, built)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_non_hebrew_chunk_with_extra_operator_spacing_still_passes(self):
+        # A second, distinct non-Hebrew (code-like) case for the
+        # fallback, beyond the sum(amount) one above: a `having` clause
+        # with two function calls and an operator, Pygments-spaced.
+        original = """<html><body>
+<h2>כותרת ראשית של הפרק</h2>
+<p>משפט ראשון שחייב להופיע בעמוד הבנוי במלואו.</p>
+<div class="sql">having max(p_maxheight) - min(p_maxheight) > 3.00;</div>
+</body></html>"""
+        built = """<html><body><main>
+<h2>כותרת ראשית של הפרק</h2>
+<p>משפט ראשון שחייב להופיע בעמוד הבנוי במלואו.</p>
+<div class="highlight"><pre><span></span><code><span class="k">having</span><span class="w"> </span><span class="k">max</span><span class="p">(</span><span class="n">p_maxheight</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="k">min</span><span class="p">(</span><span class="n">p_maxheight</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">3.00</span><span class="p">;</span></code></pre></div>
+</main></body></html>"""
+        result = self.run_check(original, built)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

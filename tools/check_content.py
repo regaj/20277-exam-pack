@@ -11,6 +11,7 @@ import unicodedata
 from pathlib import Path
 
 MIN_CHUNK = 15  # קטעים קצרים מזה הם רעש (מספרים, סימנים)
+HEBREW_RE = re.compile(r"[א-ת]")  # קטע עם אות עברית = פרוזה — השוואה מחמירה בלבד
 
 
 def strip_invisible(raw: str) -> str:
@@ -45,6 +46,10 @@ def visible_text(raw: str) -> str:
 def normalize(s: str) -> str:
     s = unicodedata.normalize("NFKC", s)
     s = re.sub(r"\s+", " ", s)
+    # הדגשת תחביר (Pygments) מטפלת ב-";" כטוקן נפרד ומכניסה רווח מיותר
+    # לפניו (למשל "new ;" במקום "new;") — אין שפה שכותבת רווח לפני ";"
+    # בתקן, אז זו נורמליזציה כללית ובטוחה, לא רק תיקון לקטע ספציפי
+    s = re.sub(r"\s+;", ";", s)
     return s.strip()
 
 
@@ -63,13 +68,18 @@ def main() -> int:
     built = Path(sys.argv[2]).read_text(encoding="utf-8")
     haystack = normalize(visible_text(built))
     # נפילה חזרה בלי רווחים כלל: מכסה פיצול טוקנים ע"י הדגשת תחביר
-    # (Pygments וכו') שמכניס/מזיז רווחים בין תגיות סמוכות בלי רווח אמיתי במקור
+    # (Pygments וכו') שמכניס/מזיז רווחים בין תגיות סמוכות בלי רווח אמיתי במקור.
+    # מוגבל לקטעים ללא אות עברית (קוד/SQL) בלבד — פרוזה עברית תמיד
+    # מושווית במדויק (אחרי נירמול רווחים), בלי נפילה חזרה, כדי לא להחליש
+    # את הבדיקה עם סיכון (גם אם קטן) ש"שחזור" מקרי מטקסט סובב יסתיר שורה שנעלמה
     haystack_nospace = haystack.replace(" ", "")
-    missing = [
-        c
-        for c in chunks(visible_text(original))
-        if c not in haystack and c.replace(" ", "") not in haystack_nospace
-    ]
+    missing = []
+    for c in chunks(visible_text(original)):
+        if c in haystack:
+            continue
+        if HEBREW_RE.search(c) is None and c.replace(" ", "") in haystack_nospace:
+            continue
+        missing.append(c)
     if missing:
         print(f"חסרים {len(missing)} קטעים:")
         for c in missing:
