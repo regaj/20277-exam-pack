@@ -1,0 +1,14 @@
+/* נוסחאות ו-SQL הם LTR בתוך טקסט RTL */
+.md-typeset code,
+.md-typeset pre {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.md-typeset pre > code {
+  display: block;
+  text-align: left;
+}
+/* טבלאות במרכז, כמו בדפי המקור */
+.md-typeset table:not([class]) {
+  direction: rtl;
+}

@@ -1,0 +1,58 @@
+site_name: "20277 · מסדי נתונים — ערכת מבחן"
+site_url: https://regaj.github.io/20277-exam-pack/
+repo_url: https://github.com/regaj/20277-exam-pack
+docs_dir: content
+
+theme:
+  name: material
+  language: he
+  font:
+    text: Rubik
+    code: JetBrains Mono
+  features:
+    - navigation.instant
+    - navigation.top
+    - navigation.indexes
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      toggle:
+        icon: material/weather-night
+        name: מצב לילה
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: מצב יום
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+
+plugins:
+  - search
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  links:
+    anchors: warn
+
+extra_css:
+  - assets/extra.css
+
+nav:
+  - בית: index.md
