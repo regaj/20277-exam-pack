@@ -56,3 +56,4 @@ extra_css:
 
 nav:
   - בית: index.md
+  - 1 · אלגברה רלציונית: 01-relational-algebra.md
