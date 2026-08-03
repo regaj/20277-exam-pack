@@ -17,6 +17,8 @@ def strip_invisible(raw: str) -> str:
     raw = re.sub(r"<(style|script|title)\b.*?</\1>", " ", raw, flags=re.S | re.I)
     # התוכן־עניינים הישן בדפי המקור מושמט בכוונה בפורט
     raw = re.sub(r'<div class="nav">.*?</div>', " ", raw, flags=re.S)
+    # עוגני "¶" שה-toc של mkdocs מוסיף אוטומטית לכל כותרת — קישוט UI, לא תוכן
+    raw = re.sub(r'<a class="headerlink"[^>]*>.*?</a>', " ", raw, flags=re.S)
     return raw
 
 
