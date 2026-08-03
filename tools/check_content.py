@@ -14,6 +14,10 @@ MIN_CHUNK = 15  # קטעים קצרים מזה הם רעש (מספרים, סימ
 
 
 def strip_invisible(raw: str) -> str:
+    # תגובות HTML (כולל מפרידי הסקשנים בדפי המקור) ו-doctype אינם
+    # תגיות שמתחילות באות — הן לא נתפסות ע"י תופס-התגיות הכללי למטה
+    raw = re.sub(r"<!--.*?-->", " ", raw, flags=re.S)
+    raw = re.sub(r"<!DOCTYPE[^>]*>", " ", raw, flags=re.I)
     raw = re.sub(r"<(style|script|title)\b.*?</\1>", " ", raw, flags=re.S | re.I)
     # התוכן־עניינים הישן בדפי המקור מושמט בכוונה בפורט
     raw = re.sub(r'<div class="nav">.*?</div>', " ", raw, flags=re.S)
@@ -32,7 +36,9 @@ def sub_to_underscore(raw: str) -> str:
 def visible_text(raw: str) -> str:
     raw = strip_invisible(raw)
     raw = sub_to_underscore(raw)
-    raw = re.sub(r"<[^>]+>", " ", raw)
+    # רק תגיות אמיתיות (</?אות...>) — לא רצף תווים כמו "<= 0 then …>"
+    # שנפתח ב-< אבל אינו תג, שאחרת "נבלע" בטעות עד התג האמיתי הבא
+    raw = re.sub(r"</?[a-zA-Z][^>]*>", " ", raw)
     return html.unescape(raw)
 
 
@@ -56,7 +62,14 @@ def main() -> int:
     original = Path(sys.argv[1]).read_text(encoding="utf-8")
     built = Path(sys.argv[2]).read_text(encoding="utf-8")
     haystack = normalize(visible_text(built))
-    missing = [c for c in chunks(visible_text(original)) if c not in haystack]
+    # נפילה חזרה בלי רווחים כלל: מכסה פיצול טוקנים ע"י הדגשת תחביר
+    # (Pygments וכו') שמכניס/מזיז רווחים בין תגיות סמוכות בלי רווח אמיתי במקור
+    haystack_nospace = haystack.replace(" ", "")
+    missing = [
+        c
+        for c in chunks(visible_text(original))
+        if c not in haystack and c.replace(" ", "") not in haystack_nospace
+    ]
     if missing:
         print(f"חסרים {len(missing)} קטעים:")
         for c in missing:

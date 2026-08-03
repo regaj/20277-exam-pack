@@ -52,6 +52,42 @@ class CheckContentTest(unittest.TestCase):
         result = self.run_check(ORIGINAL, BUILT_OK)
         self.assertNotIn("קישור ישן", result.stdout)
 
+    def test_bare_lt_eq_in_original_is_not_swallowed_as_a_tag(self):
+        # raw "x <= 0" in the ORIGINAL source (unescaped, valid in real
+        # browsers) must not be eaten by the generic tag-stripper up to
+        # the next real tag's ">". The built page escapes it properly
+        # (&lt;=), which is how mkdocs/Pygments render fenced code.
+        original = """<html><body>
+<h2>כותרת ראשית של הפרק</h2>
+<p>משפט ראשון שחייב להופיע בעמוד הבנוי במלואו.</p>
+<div class="sql">if x <= 0 then raise notice 'bad value here';</div>
+</body></html>"""
+        built = """<html><body><main>
+<h2>כותרת ראשית של הפרק</h2>
+<p>משפט ראשון שחייב להופיע בעמוד הבנוי במלואו.</p>
+<pre><code>if x &lt;= 0 then raise notice 'bad value here';</code></pre>
+</main></body></html>"""
+        result = self.run_check(original, built)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_pygments_style_token_spacing_still_matches(self):
+        # original has plain-text "sum(amount)" (no space); a syntax
+        # highlighter on the built page wraps each token in its own
+        # <span>, which visible_text() turns into extra internal spaces
+        # ("sum (  amount )") that a plain substring check would miss.
+        original = """<html><body>
+<h2>כותרת ראשית של הפרק</h2>
+<p>משפט ראשון שחייב להופיע בעמוד הבנוי במלואו.</p>
+<div class="sql">select a_name, sum(amount) from planting_map;</div>
+</body></html>"""
+        built = """<html><body><main>
+<h2>כותרת ראשית של הפרק</h2>
+<p>משפט ראשון שחייב להופיע בעמוד הבנוי במלואו.</p>
+<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">a_name</span><span class="p">,</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="w">  </span><span class="n">amount</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">planting_map</span><span class="p">;</span></code></pre></div>
+</main></body></html>"""
+        result = self.run_check(original, built)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()
