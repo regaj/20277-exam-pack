@@ -14,7 +14,21 @@
 | **טיפוס קשרים** (relationship set) | סוג של קשרים (זיקה) המתקיימים בין שני טיפוסי ישויות או יותר. | מעוין, מחובר בקווים למלבנים |
 | **תכונה** (attribute) | מאפיין של ישות או של קשר. | אליפסה (או רשומה בטבלה) |
 
-כל עובד שייך למחלקה אחת, ולמחלקה שייכים עובדים רבים — קשר רבים-לאחד (N:1) מ"עובד" ל"מחלקה".
+<div class="fig">
+  <svg viewBox="0 0 480 150" width="480" role="img" aria-label="דיאגרמת ישויות-קשרים בסיסית">
+    <rect x="330" y="55" width="110" height="46" rx="4" fill="#eff5ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="385" y="83" text-anchor="middle" font-size="17" fill="#1a2233">עובד</text>
+    <rect x="40" y="55" width="110" height="46" rx="4" fill="#eff5ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="95" y="83" text-anchor="middle" font-size="17" fill="#1a2233">מחלקה</text>
+    <polygon points="240,48 305,78 240,108 175,78" fill="#f3eefe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="240" y="84" text-anchor="middle" font-size="15" fill="#1a2233">שייך</text>
+    <line x1="330" y1="78" x2="305" y2="78" stroke="#5b6b82" stroke-width="2"/>
+    <line x1="175" y1="78" x2="150" y2="78" stroke="#5b6b82" stroke-width="2"/>
+    <text x="320" y="70" text-anchor="middle" font-size="15" fill="#b7791f" font-weight="bold">N</text>
+    <text x="162" y="70" text-anchor="middle" font-size="15" fill="#b7791f" font-weight="bold">1</text>
+  </svg>
+  <div class="cap">כל עובד שייך למחלקה אחת, ולמחלקה שייכים עובדים רבים — קשר רבים-לאחד (N:1) מ"עובד" ל"מחלקה".</div>
+</div>
 
 ### סוגי תכונות
 
@@ -77,7 +91,24 @@
 
     המפתח הראשי של הישות החזקה + מזהה פנימי (partial key) של הישות החלשה
 
-"חליבה" (ישות חלשה, מלבן כפול) תלויה ב"פרה" (חזקה) דרך מעוין כפול. הקו הכפול = השתתפות מלאה. המפתח: **מספר פרה + תאריך**.
+<div class="fig">
+  <svg viewBox="0 0 480 150" width="480" role="img" aria-label="ישות חלשה">
+    <rect x="330" y="55" width="110" height="46" rx="4" fill="#eff5ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="385" y="83" text-anchor="middle" font-size="17" fill="#1a2233">פרה</text>
+    <rect x="35" y="50" width="120" height="56" rx="4" fill="#eaf7ef" stroke="#0f9d58" stroke-width="2"/>
+    <rect x="40" y="55" width="110" height="46" rx="3" fill="none" stroke="#0f9d58" stroke-width="1.5"/>
+    <text x="95" y="83" text-anchor="middle" font-size="17" fill="#1a2233">חליבה</text>
+    <polygon points="240,44 312,78 240,112 168,78" fill="#f3eefe" stroke="#7c3aed" stroke-width="2"/>
+    <polygon points="240,52 300,78 240,104 180,78" fill="none" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="240" y="84" text-anchor="middle" font-size="15" fill="#1a2233">של</text>
+    <line x1="330" y1="78" x2="312" y2="78" stroke="#5b6b82" stroke-width="2"/>
+    <line x1="168" y1="74" x2="155" y2="74" stroke="#5b6b82" stroke-width="2"/>
+    <line x1="168" y1="82" x2="155" y2="82" stroke="#5b6b82" stroke-width="2"/>
+    <text x="322" y="70" text-anchor="middle" font-size="15" fill="#b7791f" font-weight="bold">1</text>
+    <text x="164" y="66" text-anchor="middle" font-size="15" fill="#b7791f" font-weight="bold">N</text>
+  </svg>
+  <div class="cap">"חליבה" (ישות חלשה, מלבן כפול) תלויה ב"פרה" (חזקה) דרך מעוין כפול. הקו הכפול = השתתפות מלאה. המפתח: <strong>מספר פרה + תאריך</strong>.</div>
+</div>
 
 ### הסימון הגרפי
 
