@@ -19,6 +19,8 @@ def strip_invisible(raw: str) -> str:
     raw = re.sub(r'<div class="nav">.*?</div>', " ", raw, flags=re.S)
     # עוגני "¶" שה-toc של mkdocs מוסיף אוטומטית לכל כותרת — קישוט UI, לא תוכן
     raw = re.sub(r'<a class="headerlink"[^>]*>.*?</a>', " ", raw, flags=re.S)
+    # <bdi> מסמן כיווניות בלבד ואינו תופס רוחב — מוסר לריק, לא לרווח
+    raw = re.sub(r"</?bdi>", "", raw, flags=re.I)
     return raw
 
 
