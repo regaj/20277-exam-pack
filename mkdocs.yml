@@ -58,3 +58,4 @@ nav:
   - בית: index.md
   - 1 · אלגברה רלציונית: 01-relational-algebra.md
   - 2 · SQL: 02-sql.md
+  - 3 · ERD: 03-erd.md
