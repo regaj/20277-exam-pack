@@ -34,6 +34,7 @@ markdown_extensions:
   - attr_list
   - md_in_html
   - pymdownx.details
+  - pymdownx.keys
   - pymdownx.superfences
   - toc:
       permalink: true
@@ -65,3 +66,5 @@ nav:
       - האלגוריתם לחישוב סגור — 7.7 + תרגול: 04b-closure-algorithm.md
       - כיסוי קנוני: 04c-canonical-cover.md
   - 5 · אינדקסים: 05-indexes.md
+  - דף מרוכז: cheatsheet.md
+  - כל התרגילים: exercises.md
