@@ -1,0 +1,1547 @@
+
+<!doctype html>
+<html lang="he" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://regaj.github.io/20277-exam-pack/02-sql/">
+      
+      
+        <link rel="prev" href="../01-relational-algebra/">
+      
+      
+        <link rel="next" href="../03-erd/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>2 · SQL - 20277 · מסדי נתונים — ערכת מבחן</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Rubik:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Rubik";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/extra.css">
+    
+      <link rel="stylesheet" href="../assets/katex/katex.min.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#2--sql" class="md-skip">
+          לדלג לתוכן
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="כותרת עליונה">
+    <a href=".." title="20277 · מסדי נתונים — ערכת מבחן" class="md-header__button md-logo" aria-label="20277 · מסדי נתונים — ערכת מבחן" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            20277 · מסדי נתונים — ערכת מבחן
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2 · SQL
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="מצב לילה"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="מצב לילה" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="מצב יום"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="מצב יום" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="חיפוש" placeholder="חיפוש" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="חיפוש">
+        
+        <button type="reset" class="md-search__icon md-icon" title="ניקוי" aria-label="ניקוי" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            אתחול חיפוש
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/regaj/20277-exam-pack" title="לעבור אל המאגר" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ניווט" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="20277 · מסדי נתונים — ערכת מבחן" class="md-nav__button md-logo" aria-label="20277 · מסדי נתונים — ערכת מבחן" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    20277 · מסדי נתונים — ערכת מבחן
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/regaj/20277-exam-pack" title="לעבור אל המאגר" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    בית
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-relational-algebra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 · אלגברה רלציונית
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 · SQL
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 · SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="תוכן העניינים">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      תוכן העניינים
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#2א--שאילתות-בסיס-select--from--where" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2א · שאילתות בסיס: select / from / where
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2א · שאילתות בסיס: select / from / where">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#צירוף-בין-יחסים-join-דרך-where" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        צירוף בין יחסים (join) דרך where
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#פעולות-קבוצה-union--intersect--except" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        פעולות קבוצה: union / intersect / except
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2ב--הקבצה-group-by-having" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2ב · הקבצה: group by, having
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2ב · הקבצה: group by, having">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#group-by--חלוקה-לתת-קבוצות" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        group by — חלוקה לתת-קבוצות
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2ג--קינון-שאילתות-subqueries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2ג · קינון שאילתות (subqueries)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2ד--שאילתות-לכל-universal-quantification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2ד · שאילתות "לכל" (universal quantification)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2ד · שאילתות &#34;לכל&#34; (universal quantification)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ניסוח-חלופי-עם-except" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ניסוח חלופי עם except
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2ה--הדקים-triggers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2ה · הדקים (Triggers)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2ה · הדקים (Triggers)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#שלד-התחביר-ב-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        שלד התחביר ב-PostgreSQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#דוגמה-מלאה" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        דוגמה מלאה
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-תרגילים--סדר-קושי-עולה" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ★ תרגילים — סדר קושי עולה
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="★ תרגילים — סדר קושי עולה">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ex1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 5
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 6
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-erd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 · ERD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · נרמול
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4 · נרמול
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-normalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · Normalization — תיכון במודל היחסים
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04a-closure-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    סגור של קבוצת תכונות — דוגמה 7.5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04b-closure-algorithm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    האלגוריתם לחישוב סגור — 7.7 + תרגול
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04c-canonical-cover/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    כיסוי קנוני
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-indexes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 · אינדקסים
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    דף מרוכז
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exercises/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    כל התרגילים
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="תוכן העניינים">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      תוכן העניינים
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#2א--שאילתות-בסיס-select--from--where" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2א · שאילתות בסיס: select / from / where
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2א · שאילתות בסיס: select / from / where">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#צירוף-בין-יחסים-join-דרך-where" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        צירוף בין יחסים (join) דרך where
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#פעולות-קבוצה-union--intersect--except" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        פעולות קבוצה: union / intersect / except
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2ב--הקבצה-group-by-having" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2ב · הקבצה: group by, having
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2ב · הקבצה: group by, having">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#group-by--חלוקה-לתת-קבוצות" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        group by — חלוקה לתת-קבוצות
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2ג--קינון-שאילתות-subqueries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2ג · קינון שאילתות (subqueries)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2ד--שאילתות-לכל-universal-quantification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2ד · שאילתות "לכל" (universal quantification)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2ד · שאילתות &#34;לכל&#34; (universal quantification)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ניסוח-חלופי-עם-except" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ניסוח חלופי עם except
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2ה--הדקים-triggers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2ה · הדקים (Triggers)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2ה · הדקים (Triggers)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#שלד-התחביר-ב-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        שלד התחביר ב-PostgreSQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#דוגמה-מלאה" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        דוגמה מלאה
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-תרגילים--סדר-קושי-עולה" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ★ תרגילים — סדר קושי עולה
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="★ תרגילים — סדר קושי עולה">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ex1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 5
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 6
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="2--sql">2 · SQL<a class="headerlink" href="#2--sql" title="Permanent link">&para;</a></h1>
+<p>מסמך לימוד ותרגול · קורס 20277 · מיושר לספר (פרקים 3–5) · תחביר PostgreSQL</p>
+<div class="admonition note">
+<p class="admonition-title">הסכימה לכל הדוגמאות (בסיס הגינון העירוני)</p>
+<div class="highlight"><pre><span></span><code><span class="n">plant</span><span class="p">(</span><span class="n">p_name</span><span class="p">,</span><span class="w"> </span><span class="n">p_type</span><span class="p">,</span><span class="w"> </span><span class="n">p_diameter</span><span class="p">,</span><span class="w"> </span><span class="n">p_maxheight</span><span class="p">)</span>
+<span class="n">area</span><span class="p">(</span><span class="n">a_name</span><span class="p">,</span><span class="w"> </span><span class="n">a_size</span><span class="p">)</span>
+<span class="n">planting_map</span><span class="p">(</span><span class="n">p_name</span><span class="p">,</span><span class="w"> </span><span class="n">a_name</span><span class="p">,</span><span class="w"> </span><span class="n">amount</span><span class="p">)</span>
+</code></pre></div>
+<p><code>plant</code> — פרטי כל צמח. <code>area</code> — חלקות הגינון. <code>planting_map</code> — איזה צמח שתול באיזו חלקה ובאיזו כמות.</p>
+</div>
+<h2 id="2א--שאילתות-בסיס-select--from--where">2א · שאילתות בסיס: select / from / where<a class="headerlink" href="#2א--שאילתות-בסיס-select--from--where" title="Permanent link">&para;</a></h2>
+<p>המבנה הבסיסי של כל שאילתה:</p>
+<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="p">[</span><span class="k">distinct</span><span class="p">]</span><span class="w"> </span><span class="n">columns</span>
+<span class="k">from</span><span class="w">   </span><span class="n">tables</span>
+<span class="k">where</span><span class="w">  </span><span class="n">condition</span>
+</code></pre></div>
+<ul>
+<li><code>select</code> — אילו עמודות יופיעו בתוצאה.</li>
+<li><code>from</code> — מאילו יחסים.</li>
+<li><code>where</code> — תנאי סינון על השורות (אופציונלי).</li>
+</ul>
+<p><strong>דוגמה:</strong> שמות כל הצמחים מסוג "עץ פרי":</p>
+<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">p_name</span>
+<span class="k">from</span><span class="w">   </span><span class="n">plant</span>
+<span class="k">where</span><span class="w">  </span><span class="n">p_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;עץ פרי&#39;</span><span class="p">;</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">distinct — ביטול כפילויות</p>
+<p>בניגוד לאלגברה, ב-SQL התוצאה <strong>עשויה להכיל שורות כפולות</strong>. כדי לסלק אותן מוסיפים <code>distinct</code>. זה קריטי בספירות: <code>count(a_name)</code> סופר שורות, אבל <code>count(distinct a_name)</code> סופר ערכים שונים.</p>
+</div>
+<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="k">distinct</span><span class="w"> </span><span class="n">a_name</span>
+<span class="k">from</span><span class="w">   </span><span class="n">planting_map</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="צירוף-בין-יחסים-join-דרך-where">צירוף בין יחסים (join) דרך where<a class="headerlink" href="#צירוף-בין-יחסים-join-דרך-where" title="Permanent link">&para;</a></h3>
+<p>הצירוף ב-SQL נעשה על ידי כתיבת כמה יחסים ב-<code>from</code> ותנאי שוויון ב-<code>where</code>:</p>
+<p><strong>דוגמה:</strong> כמה שיחים שתולים בכל חלקה:</p>
+<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">a_name</span><span class="p">,</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span>
+<span class="k">from</span><span class="w">   </span><span class="n">planting_map</span><span class="p">,</span><span class="w"> </span><span class="n">plant</span>
+<span class="k">where</span><span class="w">  </span><span class="n">planting_map</span><span class="p">.</span><span class="n">p_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">plant</span><span class="p">.</span><span class="n">p_name</span>
+<span class="w">  </span><span class="k">and</span><span class="w">  </span><span class="n">p_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;שיח&#39;</span>
+<span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">a_name</span><span class="p">;</span>
+</code></pre></div>
+<p>תנאי הצירוף <code>planting_map.p_name = plant.p_name</code> הוא מה שמונע מכפלה קרטזית חסרת משמעות. אל תשכח אותו לעולם!</p>
+<h3 id="פעולות-קבוצה-union--intersect--except">פעולות קבוצה: union / intersect / except<a class="headerlink" href="#פעולות-קבוצה-union--intersect--except" title="Permanent link">&para;</a></h3>
+<p>על שתי שאילתות עם <strong>תבנית תוצאה זהה</strong> אפשר להפעיל: <code>union</code> (איחוד), <code>intersect</code> (חיתוך), <code>except</code> (הפרש).</p>
+<details class="question">
+<summary>שאלה למחשבה: מה ההבדל בין <code>where</code> על שני יחסים ב-<code>from</code> לבין <code>intersect</code>?</summary>
+<p><code>from t1, t2 where …</code> מצרף שורות <em>לרוחב</em> (מוסיף עמודות). <code>intersect</code> פועל על שתי תוצאות <em>בעלות אותה תבנית</em> ומחזיר שורות משותפות (לא מוסיף עמודות). הראשון הוא צירוף; השני הוא פעולת קבוצה.</p>
+</details>
+<h2 id="2ב--הקבצה-group-by-having">2ב · הקבצה: group by, having<a class="headerlink" href="#2ב--הקבצה-group-by-having" title="Permanent link">&para;</a></h2>
+<p>חמש פונקציות ההקבצה: <code>count</code> , <code>min</code> , <code>max</code> , <code>sum</code> , <code>avg</code>. (<code>sum</code> ו-<code>avg</code> דורשות ערכים מספריים.)</p>
+<h3 id="group-by--חלוקה-לתת-קבוצות">group by — חלוקה לתת-קבוצות<a class="headerlink" href="#group-by--חלוקה-לתת-קבוצות" title="Permanent link">&para;</a></h3>
+<p><code>group by</code> מחלקת את השורות לקבוצות לפי ערך משותף, ומחשבת את פונקציית ההקבצה על כל קבוצה בנפרד.</p>
+<p><strong>דוגמה:</strong> כמה צמחים יש מכל סוג:</p>
+<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">p_type</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="n">p_name</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">num_plants</span>
+<span class="k">from</span><span class="w">   </span><span class="n">plant</span>
+<span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">p_type</span><span class="p">;</span>
+</code></pre></div>
+<div class="admonition abstract">
+<p class="admonition-title">ההבחנה הכי חשובה: where מול having</p>
+<ul>
+<li><code>where</code> מסנן <strong>שורות בודדות</strong> — <em>לפני</em> ההקבצה.</li>
+<li><code>having</code> מסנן <strong>קבוצות שלמות</strong> — <em>אחרי</em> ההקבצה, ותנאיו חייבים להיות "קבוצתיים" (כלומר להשתמש בפונקציות הקבצה).</li>
+</ul>
+<p>כלל אצבע: אם התנאי מדבר על שורה יחידה → <code>where</code>. אם הוא מדבר על הקבוצה כולה (max, sum, count…) → <code>having</code>.</p>
+</div>
+<p><strong>דוגמה לשילוב:</strong> בכל סוג, כמה צמחים שגובהם המקסימלי מעל מטר (סינון שורות ב-<code>where</code> לפני ההקבצה):</p>
+<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">p_type</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="n">p_name</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">high_plants</span>
+<span class="k">from</span><span class="w">   </span><span class="n">plant</span>
+<span class="k">where</span><span class="w">  </span><span class="n">p_maxheight</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">.</span><span class="mi">00</span>
+<span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">p_type</span><span class="p">;</span>
+</code></pre></div>
+<p><strong>דוגמה ל-having:</strong> חלקות שבהן הפרש הגבהים (מקסימום פחות מינימום) עולה על 3 מטר:</p>
+<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">a_name</span>
+<span class="k">from</span><span class="w">   </span><span class="n">planting_map</span><span class="p">,</span><span class="w"> </span><span class="n">plant</span>
+<span class="k">where</span><span class="w">  </span><span class="n">planting_map</span><span class="p">.</span><span class="n">p_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">plant</span><span class="p">.</span><span class="n">p_name</span>
+<span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">a_name</span>
+<span class="k">having</span><span class="w"> </span><span class="k">max</span><span class="p">(</span><span class="n">p_maxheight</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="k">min</span><span class="p">(</span><span class="n">p_maxheight</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">3</span><span class="p">.</span><span class="mi">00</span><span class="p">;</span>
+</code></pre></div>
+<details class="question">
+<summary>שאלה למחשבה: אפשר לשים <code>count(...) &gt; 5</code> בפסוק <code>where</code>?</summary>
+<p>לא. פונקציות הקבצה מחושבות על קבוצה שלמה, וב-<code>where</code> עדיין לא קיימות קבוצות (הוא רץ שורה-שורה, לפני ה-<code>group by</code>). תנאי על תוצאת הקבצה חייב לשבת ב-<code>having</code>.</p>
+</details>
+<h2 id="2ג--קינון-שאילתות-subqueries">2ג · קינון שאילתות (subqueries)<a class="headerlink" href="#2ג--קינון-שאילתות-subqueries" title="Permanent link">&para;</a></h2>
+<p>תנאי לוגי יכול להשוות ערך בודד לתוצאה של שאילתה פנימית.</p>
+<ul>
+<li><code>v in r</code> — אמת אם <code>v</code> מופיע ב-<code>r</code>. הופכי: <code>v not in r</code>.</li>
+<li><code>v = some r</code> (= <code>any</code>) — אמת אם <code>v</code> שווה לאיבר כלשהו ב-<code>r</code> (שקול ל-<code>in</code>).</li>
+<li><code>v &gt; all r</code> — אמת אם <code>v</code> גדול מ<strong>כל</strong> איברי <code>r</code>. (<code>v &lt;&gt; all r</code> שקול ל-<code>v not in r</code>.)</li>
+<li><code>exists (subquery)</code> — אמת אם התוצאה הפנימית <strong>אינה ריקה</strong>. הופכי: <code>not exists</code>.</li>
+</ul>
+<p><strong>דוגמה (in):</strong> שמות הצמחים שמופיעים באיזושהי חלקה:</p>
+<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">p_name</span>
+<span class="k">from</span><span class="w">   </span><span class="n">plant</span>
+<span class="k">where</span><span class="w">  </span><span class="n">p_name</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">(</span><span class="k">select</span><span class="w"> </span><span class="n">p_name</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">planting_map</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>דוגמה (not exists):</strong> צמח השתול רק בחלקה אחת — כלומר לא קיימת שורה נוספת עם אותו שם צמח וחלקה שונה:</p>
+<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">p1</span><span class="p">.</span><span class="n">p_name</span>
+<span class="k">from</span><span class="w">   </span><span class="n">planting_map</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">p1</span>
+<span class="k">where</span><span class="w">  </span><span class="k">not</span><span class="w"> </span><span class="k">exists</span><span class="w"> </span><span class="p">(</span>
+<span class="w">         </span><span class="k">select</span><span class="w"> </span><span class="o">*</span>
+<span class="w">         </span><span class="k">from</span><span class="w">   </span><span class="n">planting_map</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">p2</span>
+<span class="w">         </span><span class="k">where</span><span class="w">  </span><span class="n">p1</span><span class="p">.</span><span class="n">p_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p2</span><span class="p">.</span><span class="n">p_name</span>
+<span class="w">           </span><span class="k">and</span><span class="w">  </span><span class="n">p1</span><span class="p">.</span><span class="n">a_name</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="n">p2</span><span class="p">.</span><span class="n">a_name</span><span class="p">);</span>
+</code></pre></div>
+<p>שים לב לשימוש ב-<code>as p1</code> / <code>as p2</code> — שני מופעים של אותו יחס, כמו ρ באלגברה. השאילתה הפנימית "רואה" את <code>p1</code> מהחיצונית (correlated subquery).</p>
+<h2 id="2ד--שאילתות-לכל-universal-quantification">2ד · שאילתות "לכל" (universal quantification)<a class="headerlink" href="#2ד--שאילתות-לכל-universal-quantification" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">הרעיון</p>
+<p>ל-SQL אין אופרטור "לכל" ישיר. הטריק: הופכים את "<em>כל</em> X מקיים Y" ל"<strong>לא קיים</strong> X ש<strong>אינו</strong> מקיים Y". מכאן ה-<code>double not exists</code> — שתי שלילות.</p>
+<p>זה בדיוק המקבילה של אופרטור החילוק (÷) מהאלגברה (נושא 1ד).</p>
+</div>
+<p><strong>דוגמה קלאסית:</strong> חלקות ששתולים בהן <strong>כל</strong> הצמחים שגם שתולים בחלקה "שדרות הזמיר":</p>
+<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="k">distinct</span><span class="w"> </span><span class="n">P</span><span class="p">.</span><span class="n">a_name</span>
+<span class="k">from</span><span class="w">   </span><span class="n">planting_map</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">P</span>
+<span class="k">where</span><span class="w">  </span><span class="k">not</span><span class="w"> </span><span class="k">exists</span><span class="w"> </span><span class="p">(</span>
+<span class="w">         </span><span class="c1">-- צמח בשדרות הזמיר שאינו נמצא בחלקה P</span>
+<span class="w">         </span><span class="k">select</span><span class="w"> </span><span class="n">p_name</span>
+<span class="w">         </span><span class="k">from</span><span class="w">   </span><span class="n">planting_map</span>
+<span class="w">         </span><span class="k">where</span><span class="w">  </span><span class="n">a_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;שדרות הזמיר&#39;</span>
+<span class="w">           </span><span class="k">and</span><span class="w">  </span><span class="n">p_name</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">(</span>
+<span class="w">                  </span><span class="k">select</span><span class="w"> </span><span class="n">P1</span><span class="p">.</span><span class="n">p_name</span>
+<span class="w">                  </span><span class="k">from</span><span class="w">   </span><span class="n">planting_map</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">P1</span>
+<span class="w">                  </span><span class="k">where</span><span class="w">  </span><span class="n">P</span><span class="p">.</span><span class="n">a_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">P1</span><span class="p">.</span><span class="n">a_name</span><span class="p">));</span>
+</code></pre></div>
+<p>המבנה הלוגי: "לא קיים צמח בשדרות הזמיר שאינו נמצא בחלקה P" ⇔ "כל צמח בשדרות הזמיר נמצא ב-P". שתי השלילות (<code>not exists</code> + <code>not in</code>) יחד מבטאות את ה"לכל".</p>
+<h3 id="ניסוח-חלופי-עם-except">ניסוח חלופי עם except<a class="headerlink" href="#ניסוח-חלופי-עם-except" title="Permanent link">&para;</a></h3>
+<p>אותה לוגיקה: הקבוצה "צמחי הזמיר פחות צמחי P" ריקה אם"ם P מכילה את כולם. פסוק <code>except</code> מבטא בדיוק את ההפרש הזה, ובודקים אם התוצאה ריקה (שוב עם <code>not exists</code>).</p>
+<details class="question">
+<summary>שאלה למחשבה: למה שתי השלילות, ולא אחת?</summary>
+<p>כי "לכל" = "לא קיים נגד-דוגמה". השלילה החיצונית (<code>not exists</code>) אומרת "אין נגד-דוגמה". אבל מהי נגד-דוגמה? "צמח של הזמיר ש<em>אינו</em> ב-P" — וזו כבר שלילה פנימית (<code>not in</code>). "אין (צמח שאינו…)" = שתי שלילות = "כל צמח כן…".</p>
+</details>
+<h2 id="2ה--הדקים-triggers">2ה · הדקים (Triggers)<a class="headerlink" href="#2ה--הדקים-triggers" title="Permanent link">&para;</a></h2>
+<p>הדק (טריגר) הוא מנגנון שמבצע פעולה <strong>אוטומטית</strong> כשמתרחש אירוע במסד. הוא בנוי משלושה מרכיבים:</p>
+<ul>
+<li><strong>אירוע (event):</strong> <code>insert</code> / <code>update</code> / <code>delete</code> על יחס מסוים.</li>
+<li><strong>תנאי (condition):</strong> תנאי לוגי שנבדק בכל התרחשות של האירוע (לפני או אחרי).</li>
+<li><strong>פעולה (action):</strong> הוראת SQL שתבוצע.</li>
+</ul>
+<div class="admonition abstract">
+<p class="admonition-title">משתני השורה old ו-new</p>
+<ul>
+<li><code>old</code> — תוכן השורה <em>לפני</em> השינוי. משמעותי רק ב-<code>update</code> ו-<code>delete</code>.</li>
+<li><code>new</code> — השורה שמבקשים להוסיף, או השורה <em>אחרי</em> העדכון. משמעותי רק ב-<code>insert</code> ו-<code>update</code>.</li>
+</ul>
+<p>ניגשים לעמודה דרך <code>new.attribute_name</code> (למשל <code>new.amount</code>).</p>
+</div>
+<h3 id="שלד-התחביר-ב-postgresql">שלד התחביר ב-PostgreSQL<a class="headerlink" href="#שלד-התחביר-ב-postgresql" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">create</span><span class="w"> </span><span class="k">trigger</span><span class="w"> </span><span class="n">name</span>
+<span class="w">  </span><span class="err">{</span><span class="w"> </span><span class="k">before</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="k">after</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="k">instead</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="err">}</span>
+<span class="w">  </span><span class="err">{</span><span class="w"> </span><span class="n">event</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="err">}</span>
+<span class="w">  </span><span class="k">on</span><span class="w"> </span><span class="k">table_name</span>
+<span class="w">  </span><span class="p">[</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="k">each</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="err">{</span><span class="w"> </span><span class="k">row</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="k">statement</span><span class="w"> </span><span class="err">}</span><span class="w"> </span><span class="p">]</span>
+<span class="w">  </span><span class="p">[</span><span class="w"> </span><span class="k">when</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">condition</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">]</span>
+<span class="w">  </span><span class="k">execute</span><span class="w"> </span><span class="k">procedure</span><span class="w"> </span><span class="n">function_name</span><span class="p">();</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">הסמנטיקה הקריטית של הערך המוחזר</p>
+<p>ב-PostgreSQL פעולת ההדק חייבת להיות בתוך פונקציה שמחזירה טיפוס <code>trigger</code>, והיא מחזירה <code>old</code>, <code>new</code> או <code>null</code>. כשההדק הוא <code>before</code>:</p>
+<ul>
+<li>החזרת <code>null</code> → הפעולה <strong>לא תבוצע</strong> (חוסמים אותה).</li>
+<li>החזרת <code>new</code> → הפעולה <strong>תבוצע</strong> (מאפשרים).</li>
+</ul>
+<p><code>raise notice</code> מוציא הודעה בלי לעצור; <code>raise exception</code> עוצר עם שגיאה.</p>
+</div>
+<h3 id="דוגמה-מלאה">דוגמה מלאה<a class="headerlink" href="#דוגמה-מלאה" title="Permanent link">&para;</a></h3>
+<p>הדק שחוסם הכנסת שורה ל-<code>planting_map</code> עם כמות לא-חיובית. קודם מגדירים את הפונקציה, ואז את ההדק:</p>
+<div class="highlight"><pre><span></span><code><span class="k">create</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="k">replace</span><span class="w"> </span><span class="k">function</span><span class="w"> </span><span class="n">check_amount</span><span class="p">()</span><span class="w"> </span><span class="k">returns</span><span class="w"> </span><span class="k">trigger</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="err">$$</span>
+<span class="k">begin</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="k">new</span><span class="p">.</span><span class="n">amount</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="n">raise</span><span class="w"> </span><span class="n">notice</span><span class="w"> </span><span class="s1">&#39;amount must be positive&#39;</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">null</span><span class="p">;</span><span class="w">   </span><span class="c1">-- חוסם את הפעולה</span>
+<span class="w">  </span><span class="k">else</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="p">;</span><span class="w">    </span><span class="c1">-- מאפשר את הפעולה</span>
+<span class="w">  </span><span class="k">end</span><span class="w"> </span><span class="k">if</span><span class="p">;</span>
+<span class="k">end</span><span class="p">;</span>
+<span class="err">$$</span><span class="w"> </span><span class="k">language</span><span class="w"> </span><span class="n">plpgsql</span><span class="p">;</span>
+
+<span class="k">create</span><span class="w"> </span><span class="k">trigger</span><span class="w"> </span><span class="n">validate_amount</span>
+<span class="k">before</span><span class="w"> </span><span class="k">insert</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="k">update</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">planting_map</span>
+<span class="k">for</span><span class="w"> </span><span class="k">each</span><span class="w"> </span><span class="k">row</span>
+<span class="k">execute</span><span class="w"> </span><span class="k">procedure</span><span class="w"> </span><span class="n">check_amount</span><span class="p">();</span>
+</code></pre></div>
+<details class="question">
+<summary>שאלה למחשבה: למה משתמשים ב-<code>before</code> ולא <code>after</code> כאן?</summary>
+<p>כי אנחנו רוצים <em>למנוע</em> הכנסה לא-תקינה. רק ב-<code>before</code> החזרת <code>null</code> יכולה לחסום את הפעולה. ב-<code>after</code> הפעולה כבר בוצעה, אז אין מה לחסום — <code>after</code> מתאים לתופעות לוואי (למשל רישום ליומן) אחרי שהשינוי כבר קרה.</p>
+</details>
+<h2 id="-תרגילים--סדר-קושי-עולה">★ תרגילים — סדר קושי עולה<a class="headerlink" href="#-תרגילים--סדר-קושי-עולה" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<div class="highlight"><pre><span></span><code><span class="n">plant</span><span class="p">(</span><span class="n">p_name</span><span class="p">,</span><span class="w"> </span><span class="n">p_type</span><span class="p">,</span><span class="w"> </span><span class="n">p_diameter</span><span class="p">,</span><span class="w"> </span><span class="n">p_maxheight</span><span class="p">)</span><span class="w">   </span><span class="n">area</span><span class="p">(</span><span class="n">a_name</span><span class="p">,</span><span class="w"> </span><span class="n">a_size</span><span class="p">)</span><span class="w">   </span><span class="n">planting_map</span><span class="p">(</span><span class="n">p_name</span><span class="p">,</span><span class="w"> </span><span class="n">a_name</span><span class="p">,</span><span class="w"> </span><span class="n">amount</span><span class="p">)</span>
+</code></pre></div>
+<p>נסה כל תרגיל לבד; אם נתקעת — פתח קודם רמז, ורק אז פתרון.</p>
+</div>
+<h3 id="ex1">תרגיל 1<a class="headerlink" href="#ex1" title="Permanent link">&para;</a></h3>
+<p><em>קל · select/where</em></p>
+<p>שמות כל הצמחים מסוג "שיח".</p>
+<details class="tip">
+<summary>רמז</summary>
+<p>סינון פשוט ב-<code>where</code> על <code>p_type</code>.</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">p_name</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">plant</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">p_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;שיח&#39;</span><span class="p">;</span>
+</code></pre></div>
+</details>
+<h3 id="ex2">תרגיל 2<a class="headerlink" href="#ex2" title="Permanent link">&para;</a></h3>
+<p><em>קל–בינוני · group by</em></p>
+<p>כמה צמחים יש מכל סוג.</p>
+<details class="tip">
+<summary>רמז</summary>
+<p>קבץ לפי <code>p_type</code> וספור עם <code>count</code>.</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">p_type</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="n">p_name</span><span class="p">)</span>
+<span class="k">from</span><span class="w">   </span><span class="n">plant</span>
+<span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">p_type</span><span class="p">;</span>
+</code></pre></div>
+</details>
+<h3 id="ex3">תרגיל 3<a class="headerlink" href="#ex3" title="Permanent link">&para;</a></h3>
+<p><em>בינוני · having</em></p>
+<p>שמות החלקות שבהן סך השתילים (<code>sum(amount)</code>) הוא לפחות 500.</p>
+<details class="tip">
+<summary>רמז</summary>
+<p>קבץ לפי חלקה, ותנאי על ה-<code>sum</code> הולך ל-<code>having</code>.</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">a_name</span>
+<span class="k">from</span><span class="w">   </span><span class="n">planting_map</span>
+<span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">a_name</span>
+<span class="k">having</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">500</span><span class="p">;</span>
+</code></pre></div>
+</details>
+<h3 id="ex4">תרגיל 4<a class="headerlink" href="#ex4" title="Permanent link">&para;</a></h3>
+<p><em>בינוני · צירוף + distinct</em></p>
+<p>שם וסוג של כל הצמחים השתולים בחלקה "הכניסה" (בלי כפילויות).</p>
+<details class="tip">
+<summary>רמז</summary>
+<p>צרף <code>plant</code> ל-<code>planting_map</code> על <code>p_name</code>, סנן חלקה ב-<code>where</code>, והשתמש ב-<code>distinct</code>.</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="k">distinct</span><span class="w"> </span><span class="n">plant</span><span class="p">.</span><span class="n">p_name</span><span class="p">,</span><span class="w"> </span><span class="n">p_type</span>
+<span class="k">from</span><span class="w">   </span><span class="n">plant</span><span class="p">,</span><span class="w"> </span><span class="n">planting_map</span>
+<span class="k">where</span><span class="w">  </span><span class="n">plant</span><span class="p">.</span><span class="n">p_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">planting_map</span><span class="p">.</span><span class="n">p_name</span>
+<span class="w">  </span><span class="k">and</span><span class="w">  </span><span class="n">a_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;הכניסה&#39;</span><span class="p">;</span>
+</code></pre></div>
+</details>
+<h3 id="ex5">תרגיל 5<a class="headerlink" href="#ex5" title="Permanent link">&para;</a></h3>
+<p><em>קשה · "לכל" (double not exists)</em></p>
+<p>שמות הצמחים השתולים ב<strong>כל</strong> החלקות.</p>
+<details class="tip">
+<summary>רמז</summary>
+<p>צמח שתול בכל החלקות ⇔ <em>לא קיימת</em> חלקה שהצמח <em>אינו</em> שתול בה. שלילה חיצונית על "חלקה שחסרה לצמח".</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="k">distinct</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">p_name</span>
+<span class="k">from</span><span class="w">   </span><span class="n">plant</span><span class="w"> </span><span class="n">p</span>
+<span class="k">where</span><span class="w">  </span><span class="k">not</span><span class="w"> </span><span class="k">exists</span><span class="w"> </span><span class="p">(</span>
+<span class="w">         </span><span class="k">select</span><span class="w"> </span><span class="n">a_name</span>
+<span class="w">         </span><span class="k">from</span><span class="w">   </span><span class="n">area</span>
+<span class="w">         </span><span class="k">where</span><span class="w">  </span><span class="n">a_name</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">(</span>
+<span class="w">                  </span><span class="k">select</span><span class="w"> </span><span class="n">a_name</span>
+<span class="w">                  </span><span class="k">from</span><span class="w">   </span><span class="n">planting_map</span><span class="w"> </span><span class="n">pm</span>
+<span class="w">                  </span><span class="k">where</span><span class="w">  </span><span class="n">pm</span><span class="p">.</span><span class="n">p_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">p_name</span><span class="p">));</span>
+</code></pre></div>
+<p>הפנימית מחזירה חלקות שהצמח לא שתול בהן; אם היא ריקה — הצמח בכל החלקות.</p>
+</details>
+<h3 id="ex6">תרגיל 6<a class="headerlink" href="#ex6" title="Permanent link">&para;</a></h3>
+<p><em>קשה · Trigger</em></p>
+<p>כתוב הדק שחוסם הכנסה או עדכון של צמח ב-<code>plant</code> שגובהו המקסימלי אינו חיובי (<code>p_maxheight &lt;= 0</code>).</p>
+<details class="tip">
+<summary>רמז</summary>
+<p>פונקציה שמחזירה <code>trigger</code>: אם <code>new.p_maxheight &lt;= 0</code> → <code>return null</code> (חסום), אחרת <code>return new</code>. ואז הדק <code>before insert or update</code>.</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<div class="highlight"><pre><span></span><code><span class="k">create</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="k">replace</span><span class="w"> </span><span class="k">function</span><span class="w"> </span><span class="n">check_height</span><span class="p">()</span><span class="w"> </span><span class="k">returns</span><span class="w"> </span><span class="k">trigger</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="err">$$</span>
+<span class="k">begin</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="k">new</span><span class="p">.</span><span class="n">p_maxheight</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="n">raise</span><span class="w"> </span><span class="n">notice</span><span class="w"> </span><span class="s1">&#39;height must be positive&#39;</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">null</span><span class="p">;</span>
+<span class="w">  </span><span class="k">else</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="p">;</span>
+<span class="w">  </span><span class="k">end</span><span class="w"> </span><span class="k">if</span><span class="p">;</span>
+<span class="k">end</span><span class="p">;</span>
+<span class="err">$$</span><span class="w"> </span><span class="k">language</span><span class="w"> </span><span class="n">plpgsql</span><span class="p">;</span>
+
+<span class="k">create</span><span class="w"> </span><span class="k">trigger</span><span class="w"> </span><span class="n">validate_height</span>
+<span class="k">before</span><span class="w"> </span><span class="k">insert</span><span class="w"> </span><span class="k">or</span><span class="w"> </span><span class="k">update</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">plant</span>
+<span class="k">for</span><span class="w"> </span><span class="k">each</span><span class="w"> </span><span class="k">row</span>
+<span class="k">execute</span><span class="w"> </span><span class="k">procedure</span><span class="w"> </span><span class="n">check_height</span><span class="p">();</span>
+</code></pre></div>
+</details>
+<div class="admonition success">
+<p class="admonition-title">סיכום נקודות המפתח</p>
+<ul>
+<li><code>distinct</code> מסלק כפילויות; זכור אותו בספירות.</li>
+<li>צירוף ב-SQL = כמה יחסים ב-<code>from</code> + תנאי שוויון ב-<code>where</code>. אל תשכח את תנאי השוויון.</li>
+<li><code>where</code> מסנן שורות לפני ההקבצה; <code>having</code> מסנן קבוצות אחריה (עם פונקציות הקבצה).</li>
+<li>"לכל" ⇐ <code>double not exists</code> (או <code>except</code> ריק).</li>
+<li>הדק <code>before</code>: <code>return null</code> חוסם, <code>return new</code> מאפשר.</li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  חזרה למעלה
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.top", "navigation.indexes", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u05d4\u05d5\u05e2\u05ea\u05e7 \u05dc\u05dc\u05d5\u05d7", "clipboard.copy": "\u05d4\u05e2\u05ea\u05e7\u05d4 \u05dc\u05dc\u05d5\u05d7", "search.result.more.one": "\u05e2\u05d5\u05d3 \u05d0\u05d7\u05d3 \u05d1\u05d3\u05e3 \u05d4\u05d6\u05d4", "search.result.more.other": "\u05e2\u05d5\u05d3 # \u05d1\u05d3\u05e3 \u05d4\u05d6\u05d4", "search.result.none": "\u05d0\u05d9\u05df \u05de\u05e1\u05de\u05db\u05d9\u05dd \u05ea\u05d5\u05d0\u05de\u05d9\u05dd", "search.result.one": "\u05de\u05e1\u05de\u05da1 \u05ea\u05d5\u05d0\u05dd", "search.result.other": "# \u05de\u05e1\u05de\u05da \u05ea\u05d5\u05d0\u05dd", "search.result.placeholder": "\u05d9\u05e9 \u05dc\u05d4\u05e7\u05dc\u05d9\u05d3 \u05db\u05d3\u05d9 \u05dc\u05d4\u05ea\u05d7\u05d9\u05dc \u05dc\u05d7\u05e4\u05e9", "search.result.term.missing": "\u05d7\u05e1\u05e8", "select.version": "\u05d1\u05d7\u05d9\u05e8\u05ea \u05d2\u05e8\u05e1\u05d4"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../assets/katex/katex.min.js"></script>
+      
+        <script src="../assets/katex/contrib/auto-render.min.js"></script>
+      
+        <script src="../assets/katex-init.js"></script>
+      
+    
+  </body>
+</html>

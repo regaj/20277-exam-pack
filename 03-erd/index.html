@@ -1,0 +1,1446 @@
+
+<!doctype html>
+<html lang="he" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://regaj.github.io/20277-exam-pack/03-erd/">
+      
+      
+        <link rel="prev" href="../02-sql/">
+      
+      
+        <link rel="next" href="../04-normalization/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>3 · ERD - 20277 · מסדי נתונים — ערכת מבחן</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Rubik:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Rubik";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/extra.css">
+    
+      <link rel="stylesheet" href="../assets/katex/katex.min.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#3--erd--מודל-ישויות-קשרים" class="md-skip">
+          לדלג לתוכן
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="כותרת עליונה">
+    <a href=".." title="20277 · מסדי נתונים — ערכת מבחן" class="md-header__button md-logo" aria-label="20277 · מסדי נתונים — ערכת מבחן" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            20277 · מסדי נתונים — ערכת מבחן
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              3 · ERD
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="מצב לילה"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="מצב לילה" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="מצב יום"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="מצב יום" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="חיפוש" placeholder="חיפוש" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="חיפוש">
+        
+        <button type="reset" class="md-search__icon md-icon" title="ניקוי" aria-label="ניקוי" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            אתחול חיפוש
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/regaj/20277-exam-pack" title="לעבור אל המאגר" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ניווט" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="20277 · מסדי נתונים — ערכת מבחן" class="md-nav__button md-logo" aria-label="20277 · מסדי נתונים — ערכת מבחן" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    20277 · מסדי נתונים — ערכת מבחן
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/regaj/20277-exam-pack" title="לעבור אל המאגר" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    בית
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-relational-algebra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 · אלגברה רלציונית
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-sql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 · SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 · ERD
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 · ERD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="תוכן העניינים">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      תוכן העניינים
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#3א--מושגי-יסוד-ישויות-תכונות-קשרים" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3א · מושגי יסוד: ישויות, תכונות, קשרים
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3א · מושגי יסוד: ישויות, תכונות, קשרים">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#סוגי-תכונות" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        סוגי תכונות
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3ב--מידות-ריבוי-cardinality-ומפתחות-של-קשר" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3ב · מידות ריבוי (cardinality) ומפתחות של קשר
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3ג--ישויות-חלשות-weak-entities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3ג · ישויות חלשות (weak entities)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3ג · ישויות חלשות (weak entities)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#הסימון-הגרפי" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        הסימון הגרפי
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3ד--תרגום-erd-לסכימה-של-יחסים" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3ד · תרגום ERD לסכימה של יחסים
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3ד · תרגום ERD לסכימה של יחסים">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1--טיפוס-ישויות--יחס" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1 · טיפוס ישויות → יחס
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2--טיפוס-קשרים--יחס-או-מיזוג-לפי-מידת-הריבוי" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2 · טיפוס קשרים → יחס (או מיזוג), לפי מידת הריבוי
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3--ישות-חלשה--יחס" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3 · ישות חלשה → יחס
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-תרגילים--סדר-קושי-עולה" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ★ תרגילים — סדר קושי עולה
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="★ תרגילים — סדר קושי עולה">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ex1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 5
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 6
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · נרמול
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4 · נרמול
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-normalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · Normalization — תיכון במודל היחסים
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04a-closure-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    סגור של קבוצת תכונות — דוגמה 7.5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04b-closure-algorithm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    האלגוריתם לחישוב סגור — 7.7 + תרגול
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04c-canonical-cover/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    כיסוי קנוני
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-indexes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 · אינדקסים
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    דף מרוכז
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exercises/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    כל התרגילים
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="תוכן העניינים">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      תוכן העניינים
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#3א--מושגי-יסוד-ישויות-תכונות-קשרים" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3א · מושגי יסוד: ישויות, תכונות, קשרים
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3א · מושגי יסוד: ישויות, תכונות, קשרים">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#סוגי-תכונות" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        סוגי תכונות
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3ב--מידות-ריבוי-cardinality-ומפתחות-של-קשר" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3ב · מידות ריבוי (cardinality) ומפתחות של קשר
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3ג--ישויות-חלשות-weak-entities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3ג · ישויות חלשות (weak entities)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3ג · ישויות חלשות (weak entities)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#הסימון-הגרפי" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        הסימון הגרפי
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3ד--תרגום-erd-לסכימה-של-יחסים" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3ד · תרגום ERD לסכימה של יחסים
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3ד · תרגום ERD לסכימה של יחסים">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1--טיפוס-ישויות--יחס" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1 · טיפוס ישויות → יחס
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2--טיפוס-קשרים--יחס-או-מיזוג-לפי-מידת-הריבוי" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2 · טיפוס קשרים → יחס (או מיזוג), לפי מידת הריבוי
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3--ישות-חלשה--יחס" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3 · ישות חלשה → יחס
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-תרגילים--סדר-קושי-עולה" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ★ תרגילים — סדר קושי עולה
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="★ תרגילים — סדר קושי עולה">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ex1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 5
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 6
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="3--erd--מודל-ישויות-קשרים">3 · ERD — מודל ישויות-קשרים<a class="headerlink" href="#3--erd--מודל-ישויות-קשרים" title="Permanent link">&para;</a></h1>
+<p>מסמך לימוד ותרגול · קורס 20277 · מיושר לספר (פרק 6)</p>
+<div class="admonition note">
+<p class="admonition-title">הרעיון בגדול</p>
+<p>מודל ישויות-קשרים הוא <strong>כלי תכנוני</strong> (לא שפת חישוב): הוא מתאר בצורה גרפית את מבנה מערכת המידע — אילו <em>ישויות</em> קיימות ואילו <em>קשרים</em> ביניהן — לפני שממירים אותו לסכימה של יחסים. המודל מתאר מבנה, לא תוכן: הישויות עצמן לא מיוצגות בו.</p>
+</div>
+<h2 id="3א--מושגי-יסוד-ישויות-תכונות-קשרים">3א · מושגי יסוד: ישויות, תכונות, קשרים<a class="headerlink" href="#3א--מושגי-יסוד-ישויות-תכונות-קשרים" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>מושג</th>
+<th>הגדרה</th>
+<th>ייצוג גרפי</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>טיפוס ישויות</strong> (entity set)</td>
+<td>הפשטה של כל הישויות מאותו סוג (עצם ממשי/מופשט שרוצים לשמור עליו מידע).</td>
+<td>מלבן</td>
+</tr>
+<tr>
+<td><strong>טיפוס קשרים</strong> (relationship set)</td>
+<td>סוג של קשרים (זיקה) המתקיימים בין שני טיפוסי ישויות או יותר.</td>
+<td>מעוין, מחובר בקווים למלבנים</td>
+</tr>
+<tr>
+<td><strong>תכונה</strong> (attribute)</td>
+<td>מאפיין של ישות או של קשר.</td>
+<td>אליפסה (או רשומה בטבלה)</td>
+</tr>
+</tbody>
+</table>
+<div class="fig">
+  <svg viewBox="0 0 480 150" width="480" role="img" aria-label="דיאגרמת ישויות-קשרים בסיסית">
+    <rect x="330" y="55" width="110" height="46" rx="4" fill="#eff5ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="385" y="83" text-anchor="middle" font-size="17" fill="#1a2233">עובד</text>
+    <rect x="40" y="55" width="110" height="46" rx="4" fill="#eff5ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="95" y="83" text-anchor="middle" font-size="17" fill="#1a2233">מחלקה</text>
+    <polygon points="240,48 305,78 240,108 175,78" fill="#f3eefe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="240" y="84" text-anchor="middle" font-size="15" fill="#1a2233">שייך</text>
+    <line x1="330" y1="78" x2="305" y2="78" stroke="#5b6b82" stroke-width="2"/>
+    <line x1="175" y1="78" x2="150" y2="78" stroke="#5b6b82" stroke-width="2"/>
+    <text x="320" y="70" text-anchor="middle" font-size="15" fill="#b7791f" font-weight="bold">N</text>
+    <text x="162" y="70" text-anchor="middle" font-size="15" fill="#b7791f" font-weight="bold">1</text>
+  </svg>
+  <div class="cap">כל עובד שייך למחלקה אחת, ולמחלקה שייכים עובדים רבים — קשר רבים-לאחד (N:1) מ"עובד" ל"מחלקה".</div>
+</div>
+
+<h3 id="סוגי-תכונות">סוגי תכונות<a class="headerlink" href="#סוגי-תכונות" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>פשוטה (atomic):</strong> ערך יחיד ובלתי-מתחלק, למשל <code>id</code>.</li>
+<li><strong>מורכבת (composite):</strong> מורכבת מתת-תכונות, למשל <code>address</code> = רחוב + עיר + מיקוד.</li>
+<li><strong>מרובת ערכים (multivalued):</strong> יכולה להכיל כמה ערכים לישות אחת, למשל כמה מספרי טלפון.</li>
+<li><strong>נגזרת (derived):</strong> מחושבת מתכונות אחרות, למשל גיל מתאריך לידה.</li>
+</ul>
+<p>המפתח הראשי מסומן בדיאגרמה על ידי <strong>קו תחתון</strong> מתחת לשמות התכונות המרכיבות אותו.</p>
+<div class="admonition abstract">
+<p class="admonition-title">ההחלטה: ישות נפרדת או תכונה? (שאלת מבחן קלאסית)</p>
+<p>נמדל משהו כ<strong>ישות נפרדת</strong> (ולא כתכונה) כשמתקיים אחד מאלה:</p>
+<ul>
+<li>הוא <strong>מורכב</strong> (כמה פרטים) ו/או <strong>מרובה ערכים</strong> (הרבה מופעים לישות).</li>
+<li>יש בו <strong>עניין בפני עצמו</strong> — רוצים לשאול עליו שאילתות שאינן תלויות בישות המקורית.</li>
+</ul>
+<p>דוגמה מהספר: "חליבה" של פרה. כתכונה של "פרה" זה מסורבל (מורכב + מרובה ערכים), ויש עניין בחליבות עצמן — ולכן ממדלים אותה כישות נפרדת (ואף חלשה, ראו 3ג).</p>
+</div>
+<details class="question">
+<summary>שאלה למחשבה: איך מזהים קשר בדיאגרמה — לפי הפועל או לפי המבנה?</summary>
+<p>מזהים קשר ברמה ה<strong>מושגית</strong>: בדרך כלל <em>פועל</em> שמחבר שתי ישויות ("עובד <em>שייך</em> למחלקה", "מועמד <em>מתאים</em> למקצוע"). לא מזהים קשר על ידי הנדסה לאחור מהסכימה. בפרט, <strong>מפתח מורכב של שני מפתחות זרים אינו תנאי הכרחי ולא מספיק</strong> לכך שמדובר בקשר — הוא רק אחת התוצאות האפשריות של המרה.</p>
+</details>
+<h2 id="3ב--מידות-ריבוי-cardinality-ומפתחות-של-קשר">3ב · מידות ריבוי (cardinality) ומפתחות של קשר<a class="headerlink" href="#3ב--מידות-ריבוי-cardinality-ומפתחות-של-קשר" title="Permanent link">&para;</a></h2>
+<p>מידת הריבוי של קשר בינרי <span class="arithmatex">\(R\)</span> בין <span class="arithmatex">\(E_1\)</span> ל-<span class="arithmatex">\(E_2\)</span> קובעת לכמה ישויות של צד אחד יכולה להיקשר ישות של הצד השני. ארבע אפשרויות:</p>
+<table>
+<thead>
+<tr>
+<th>מידת ריבוי</th>
+<th>פירוש</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>רבים-לרבים (N:M)</strong></td>
+<td>כל <span class="arithmatex">\(E_1\)</span> יכולה להיקשר לכמה <span class="arithmatex">\(E_2\)</span>, ולהפך.</td>
+</tr>
+<tr>
+<td><strong>רבים-לאחד (N:1) מ-<span class="arithmatex">\(E_1\)</span> ל-<span class="arithmatex">\(E_2\)</span></strong></td>
+<td>כל <span class="arithmatex">\(E_1\)</span> נקשרת ל<strong>היותר לאחת</strong> <span class="arithmatex">\(E_2\)</span>; אבל <span class="arithmatex">\(E_2\)</span> יכולה להיקשר לרבים.</td>
+</tr>
+<tr>
+<td><strong>אחד-לרבים (1:N)</strong></td>
+<td>סימטרי לקודם, בחילופי תפקידים.</td>
+</tr>
+<tr>
+<td><strong>אחד-לאחד (1:1)</strong></td>
+<td>כל צד נקשר להיותר לישות אחת מהצד השני.</td>
+</tr>
+</tbody>
+</table>
+<p>איך קובעים? שואלים: "ישות בודדת מ-<span class="arithmatex">\(E_1\)</span> — לכמה ישויות מ-<span class="arithmatex">\(E_2\)</span> היא יכולה להיקשר?" אם לאחת → <span class="arithmatex">\(E_2\)</span> מופיע כ"אחד". ואז אותה שאלה בכיוון ההפוך.</p>
+<div class="admonition success">
+<p class="admonition-title">המפתח של טיפוס קשרים — לפי מידת הריבוי</p>
+<p>צירוף המפתחות הראשיים של <span class="arithmatex">\(E_1\)</span> ו-<span class="arithmatex">\(E_2\)</span> הוא <strong>תמיד superkey</strong> של הקשר. מה ה-candidate key?</p>
+<ul>
+<li><strong>N:M</strong> → צירוף שני המפתחות הוא גם candidate key (צריך את שניהם).</li>
+<li><strong>N:1 מ-<span class="arithmatex">\(E_1\)</span> ל-<span class="arithmatex">\(E_2\)</span></strong> → המפתח של <span class="arithmatex">\(E_1\)</span> <em>לבדו</em> הוא candidate key (כי כל <span class="arithmatex">\(E_1\)</span> משתתפת בהיותר במופע אחד).</li>
+<li><strong>1:1</strong> → כל אחד מהמפתחות (של <span class="arithmatex">\(E_1\)</span> או של <span class="arithmatex">\(E_2\)</span>) יכול לשמש candidate key.</li>
+</ul>
+<p>הכלל הכללי (גם ל-n-ארי): טיפוס ישות שמשתתף כ"אחד" — המפתח שלו <em>לא נחוץ</em> במפתח הקשר; מספיק איחוד המפתחות של המשתתפים כ"רבים". שים לב: מפתח הקשר <strong>אינו מסומן</strong> בדיאגרמה — הוא נגזר מהמפתחות של הישויות.</p>
+</div>
+<details class="question">
+<summary>שאלה למחשבה: למה ב-N:1 המפתח של צד ה"רבים" מספיק לבדו?</summary>
+<p>כי כל ישות של צד ה"רבים" (<span class="arithmatex">\(E_1\)</span>) נקשרת להיותר לישות <em>אחת</em> של הצד השני. לכן לא ייתכנו שני מופעים שונים של הקשר עם אותו ערך במפתח של <span class="arithmatex">\(E_1\)</span> — כלומר המפתח של <span class="arithmatex">\(E_1\)</span> כבר מזהה מופע יחיד של הקשר.</p>
+</details>
+<h2 id="3ג--ישויות-חלשות-weak-entities">3ג · ישויות חלשות (weak entities)<a class="headerlink" href="#3ג--ישויות-חלשות-weak-entities" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">ההגדרה</p>
+<p><strong>טיפוס ישויות חלש</strong> הוא כזה ש<strong>תכונותיו לבדן אינן מהוות superkey</strong> עבורו — אי אפשר לזהות ישות רק לפי התכונות שלה. (טיפוס ש<em>כן</em> יש לו מפתח מתכונותיו נקרא <strong>חזק</strong>.)</p>
+</div>
+<p>טיפוס חלש תלוי תמיד, לצורך זיהוי, בטיפוס ישויות <strong>חזק</strong> אחר, שאליו הוא קשור בקשר <strong>רבים-לאחד</strong>. המפתח שלו מורכב מ:</p>
+<div class="admonition success">
+<p class="admonition-title">Success</p>
+<p>המפתח הראשי של הישות החזקה + מזהה פנימי (partial key) של הישות החלשה</p>
+</div>
+<div class="fig">
+  <svg viewBox="0 0 480 150" width="480" role="img" aria-label="ישות חלשה">
+    <rect x="330" y="55" width="110" height="46" rx="4" fill="#eff5ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="385" y="83" text-anchor="middle" font-size="17" fill="#1a2233">פרה</text>
+    <rect x="35" y="50" width="120" height="56" rx="4" fill="#eaf7ef" stroke="#0f9d58" stroke-width="2"/>
+    <rect x="40" y="55" width="110" height="46" rx="3" fill="none" stroke="#0f9d58" stroke-width="1.5"/>
+    <text x="95" y="83" text-anchor="middle" font-size="17" fill="#1a2233">חליבה</text>
+    <polygon points="240,44 312,78 240,112 168,78" fill="#f3eefe" stroke="#7c3aed" stroke-width="2"/>
+    <polygon points="240,52 300,78 240,104 180,78" fill="none" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="240" y="84" text-anchor="middle" font-size="15" fill="#1a2233">של</text>
+    <line x1="330" y1="78" x2="312" y2="78" stroke="#5b6b82" stroke-width="2"/>
+    <line x1="168" y1="74" x2="155" y2="74" stroke="#5b6b82" stroke-width="2"/>
+    <line x1="168" y1="82" x2="155" y2="82" stroke="#5b6b82" stroke-width="2"/>
+    <text x="322" y="70" text-anchor="middle" font-size="15" fill="#b7791f" font-weight="bold">1</text>
+    <text x="164" y="66" text-anchor="middle" font-size="15" fill="#b7791f" font-weight="bold">N</text>
+  </svg>
+  <div class="cap">"חליבה" (ישות חלשה, מלבן כפול) תלויה ב"פרה" (חזקה) דרך מעוין כפול. הקו הכפול = השתתפות מלאה. המפתח: <strong>מספר פרה + תאריך</strong>.</div>
+</div>
+
+<h3 id="הסימון-הגרפי">הסימון הגרפי<a class="headerlink" href="#הסימון-הגרפי" title="Permanent link">&para;</a></h3>
+<ul>
+<li>הישות החלשה — <strong>מלבן בקו כפול</strong>.</li>
+<li>קשר הזיהוי — <strong>מעוין בקו כפול</strong>.</li>
+<li>הקו המחבר ביניהם — <strong>קו כפול</strong> (השתתפות מלאה / מחייבת).</li>
+<li>המזהה הפנימי (partial key) — מסומן ב<strong>קו תחתון מרוסק (מקווקו)</strong>.</li>
+</ul>
+<details class="question">
+<summary>שאלה למחשבה: בדוגמת החליבה, למה "תאריך" לבדו לא מספיק כמפתח?</summary>
+<p>כי ייתכנו חליבות של <em>פרות שונות</em> באותו תאריך. "תאריך" מבחין רק בין החליבות של <em>אותה</em> פרה. לכן צריך גם את "מספר פרה" (מהישות החזקה) — והמפתח המלא הוא הצירוף <strong>מספר פרה + תאריך</strong>.</p>
+</details>
+<h2 id="3ד--תרגום-erd-לסכימה-של-יחסים">3ד · תרגום ERD לסכימה של יחסים<a class="headerlink" href="#3ד--תרגום-erd-לסכימה-של-יחסים" title="Permanent link">&para;</a></h2>
+<p>כללי ההמרה, לפי סוג הרכיב:</p>
+<h3 id="1--טיפוס-ישויות--יחס">1 · טיפוס ישויות → יחס<a class="headerlink" href="#1--טיפוס-ישויות--יחס" title="Permanent link">&para;</a></h3>
+<p>יחס שתכונותיו הן תכונות הישות; המפתח הראשי מסומן בקו תחתון.</p>
+<div class="arithmatex">\[\text{employee}(\text{eid}, \text{ename}, \text{salary})\]</div>
+<h3 id="2--טיפוס-קשרים--יחס-או-מיזוג-לפי-מידת-הריבוי">2 · טיפוס קשרים → יחס (או מיזוג), לפי מידת הריבוי<a class="headerlink" href="#2--טיפוס-קשרים--יחס-או-מיזוג-לפי-מידת-הריבוי" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>N:M</strong> → יחס נפרד עם המפתחות של שתי הישויות + תכונות הקשר. המפתח = <strong>צירוף שני המפתחות</strong>.</li>
+<li><strong>N:1 מ-<span class="arithmatex">\(E_1\)</span> ל-<span class="arithmatex">\(E_2\)</span></strong> → אפשר <strong>למזג לתוך יחס <span class="arithmatex">\(E_1\)</span></strong> (צד ה"רבים") על ידי הוספת המפתח של <span class="arithmatex">\(E_2\)</span> כמפתח זר. המפתח נשאר של <span class="arithmatex">\(E_1\)</span>.</li>
+<li><strong>1:1</strong> → מיזוג לאחד הצדדים; המפתח של כל אחד מהם יכול לשמש.</li>
+</ul>
+<p><strong>דוגמה (N:M):</strong> קשר <code>works_on</code> בין <code>employee</code> ל-<code>project</code> עם תכונה <code>hours</code>:</p>
+<div class="arithmatex">\[\text{works\_on}(\text{eid}, \text{pid}, \text{hours})\]</div>
+<h3 id="3--ישות-חלשה--יחס">3 · ישות חלשה → יחס<a class="headerlink" href="#3--ישות-חלשה--יחס" title="Permanent link">&para;</a></h3>
+<p>יחס עם תכונות הישות החלשה + <strong>המפתח הראשי של הישות החזקה</strong>. המפתח = מפתח הישות החזקה + המזהה הפנימי.</p>
+<div class="arithmatex">\[\text{milking}(\text{cow\_id}, \text{date}, \text{station}, \text{quantity})\]</div>
+<div class="admonition warning">
+<p class="admonition-title">אזהרה: אל תזהה קשר לפי מבנה הסכימה</p>
+<p>אחרי ההמרה, קשר N:M הופך ליחס עם מפתח מורכב משני מפתחות זרים — אבל <strong>ההפך אינו נכון</strong>: לא כל יחס עם מפתח כזה מייצג קשר, ולא כל קשר מיוצג כך (קשר N:1 נבלע לתוך ישות). זיהוי קשרים נעשה תמיד ברמה המושגית של ה-ERD, לא בהנדסה לאחור מהיחסים.</p>
+</div>
+<details class="question">
+<summary>שאלה למחשבה: למה ב-N:1 אפשר "לבלוע" את הקשר לתוך הישות, אבל ב-N:M לא?</summary>
+<p>ב-N:1 כל ישות של צד ה"רבים" קשורה להיותר לאחת מהצד השני — אז אפשר לשמור את המפתח הזר כעמודה בשורה של אותה ישות (ערך יחיד). ב-N:M ישות אחת קשורה ל<em>רבים</em>, ולא ניתן לשמור רשימה בעמודה יחידה — ולכן חייבים יחס נפרד עם שורה לכל זוג.</p>
+</details>
+<h2 id="-תרגילים--סדר-קושי-עולה">★ תרגילים — סדר קושי עולה<a class="headerlink" href="#-תרגילים--סדר-קושי-עולה" title="Permanent link">&para;</a></h2>
+<h3 id="ex1">תרגיל 1<a class="headerlink" href="#ex1" title="Permanent link">&para;</a></h3>
+<p><em>קל · זיהוי ישויות וקשר</em></p>
+<p>במערכת של אוניברסיטה: סטודנטים נרשמים לקורסים. זהה את טיפוסי הישויות ואת טיפוס הקשר, וקבע את מידת הריבוי.</p>
+<details class="tip">
+<summary>רמז</summary>
+<p>שני שמות-עצם = ישויות; הפועל "נרשם" = קשר. סטודנט אחד יכול להירשם לכמה קורסים, וקורס אחד — לכמה סטודנטים.</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<p><strong>ישויות: <code>student</code>, <code>course</code>. קשר: <code>enrolls</code>, מידת ריבוי <strong>N:M</strong> (רבים-לרבים).</strong></p>
+</details>
+<h3 id="ex2">תרגיל 2<a class="headerlink" href="#ex2" title="Permanent link">&para;</a></h3>
+<p><em>קל–בינוני · קביעת מידת ריבוי</em></p>
+<p>כל עובד עובד בדיוק במחלקה אחת; במחלקה עובדים עובדים רבים. מהי מידת הריבוי של הקשר "עובד במחלקה"?</p>
+<details class="tip">
+<summary>רמז</summary>
+<p>עובד → כמה מחלקות? אחת. מחלקה → כמה עובדים? רבים.</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<p><strong>רבים-לאחד (N:1) מ-<code>employee</code> ל-<code>department</code>.</strong></p>
+</details>
+<h3 id="ex3">תרגיל 3<a class="headerlink" href="#ex3" title="Permanent link">&para;</a></h3>
+<p><em>בינוני · מפתח של קשר</em></p>
+<p>הקשר "מנהל" בין <code>employee</code> ל-<code>department</code> הוא 1:1 (כל עובד מנהל היותר מחלקה אחת, ולכל מחלקה מנהל יחיד). מהו ה-candidate key של הקשר?</p>
+<details class="tip">
+<summary>רמז</summary>
+<p>ב-1:1 כל צד לבדו מזהה מופע יחיד של הקשר.</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<p><strong>כל אחד מהם: המפתח של <code>employee</code> לבדו, <em>או</em> המפתח של <code>department</code> לבדו.</strong></p>
+</details>
+<h3 id="ex4">תרגיל 4<a class="headerlink" href="#ex4" title="Permanent link">&para;</a></h3>
+<p><em>בינוני · זיהוי ישות חלשה</em></p>
+<p>הזמנה (<code>order</code>) מכילה כמה שורות-הזמנה, שכל אחת מזוהה במספר סידורי <em>בתוך</em> ההזמנה בלבד. האם שורת-הזמנה היא ישות חלשה? מהו מפתחה?</p>
+<details class="tip">
+<summary>רמז</summary>
+<p>האם המספר הסידורי לבדו מזהה שורה ביחיד בכל המערכת, או רק בתוך הזמנה נתונה?</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<p><strong>כן — ישות חלשה, תלויה ב-<code>order</code> (חזקה). המפתח: <code>order_id + line_no</code> (מפתח ההזמנה + מזהה פנימי).</strong></p>
+</details>
+<h3 id="ex5">תרגיל 5<a class="headerlink" href="#ex5" title="Permanent link">&para;</a></h3>
+<p><em>קשה · המרת ERD ל-N:M</em></p>
+<p>נתון: <span class="arithmatex">\(\text{employee}(\text{eid}, \text{ename})\)</span>, <span class="arithmatex">\(\text{project}(\text{pid}, \text{pname})\)</span>, וקשר <code>works_on</code> ביניהם במידת ריבוי N:M עם תכונה <code>hours</code>. כתוב את סכימת היחסים.</p>
+<details class="tip">
+<summary>רמז</summary>
+<p>שני יחסי ישות + יחס נפרד לקשר N:M, שהמפתח שלו הוא צירוף שני המפתחות.</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<div class="arithmatex">\[\begin{aligned}
+&amp;\text{employee}(\text{eid}, \text{ename}) \\
+&amp;\text{project}(\text{pid}, \text{pname}) \\
+&amp;\text{works\_on}(\text{eid}, \text{pid}, \text{hours})
+\end{aligned}\]</div>
+</details>
+<h3 id="ex6">תרגיל 6<a class="headerlink" href="#ex6" title="Permanent link">&para;</a></h3>
+<p><em>קשה · המרת ישות חלשה</em></p>
+<p>נתון: ישות חזקה <span class="arithmatex">\(\text{building}(\text{bid}, \text{bname})\)</span>, וישות חלשה <code>room</code> עם תכונות <code>room_no</code> (מזהה פנימי) ו-<code>capacity</code>, התלויה ב-<code>building</code>. כתוב את סכימת היחסים.</p>
+<details class="tip">
+<summary>רמז</summary>
+<p>יחס החדר יורש את המפתח של הבניין; המפתח שלו = מפתח הבניין + המזהה הפנימי.</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<div class="arithmatex">\[\begin{aligned}
+&amp;\text{building}(\text{bid}, \text{bname}) \\
+&amp;\text{room}(\text{bid}, \text{room\_no}, \text{capacity})
+\end{aligned}\]</div>
+<p><code>bid</code> ב-<code>room</code> הוא גם מפתח זר ל-<code>building</code> וגם חלק מהמפתח.</p>
+</details>
+<div class="admonition success">
+<p class="admonition-title">סיכום נקודות המפתח</p>
+<ul>
+<li>ישות = מלבן; קשר = מעוין; תכונת מפתח = קו תחתון.</li>
+<li>מידות ריבוי: N:M / N:1 / 1:N / 1:1 — נקבעות בשאלה "לכמה ישויות מהצד השני".</li>
+<li>מפתח קשר: N:M → שני המפתחות; N:1 → המפתח של צד ה"רבים" לבדו; 1:1 → כל אחד.</li>
+<li>ישות חלשה: אין לה מפתח מתכונותיה; מפתחה = מפתח הישות החזקה + מזהה פנימי; מלבן+מעוין כפולים.</li>
+<li>המרה: N:M → יחס נפרד; N:1 → מיזוג לצד ה"רבים"; ישות חלשה → יורשת את מפתח החזקה.</li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  חזרה למעלה
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.top", "navigation.indexes", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u05d4\u05d5\u05e2\u05ea\u05e7 \u05dc\u05dc\u05d5\u05d7", "clipboard.copy": "\u05d4\u05e2\u05ea\u05e7\u05d4 \u05dc\u05dc\u05d5\u05d7", "search.result.more.one": "\u05e2\u05d5\u05d3 \u05d0\u05d7\u05d3 \u05d1\u05d3\u05e3 \u05d4\u05d6\u05d4", "search.result.more.other": "\u05e2\u05d5\u05d3 # \u05d1\u05d3\u05e3 \u05d4\u05d6\u05d4", "search.result.none": "\u05d0\u05d9\u05df \u05de\u05e1\u05de\u05db\u05d9\u05dd \u05ea\u05d5\u05d0\u05de\u05d9\u05dd", "search.result.one": "\u05de\u05e1\u05de\u05da1 \u05ea\u05d5\u05d0\u05dd", "search.result.other": "# \u05de\u05e1\u05de\u05da \u05ea\u05d5\u05d0\u05dd", "search.result.placeholder": "\u05d9\u05e9 \u05dc\u05d4\u05e7\u05dc\u05d9\u05d3 \u05db\u05d3\u05d9 \u05dc\u05d4\u05ea\u05d7\u05d9\u05dc \u05dc\u05d7\u05e4\u05e9", "search.result.term.missing": "\u05d7\u05e1\u05e8", "select.version": "\u05d1\u05d7\u05d9\u05e8\u05ea \u05d2\u05e8\u05e1\u05d4"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../assets/katex/katex.min.js"></script>
+      
+        <script src="../assets/katex/contrib/auto-render.min.js"></script>
+      
+        <script src="../assets/katex-init.js"></script>
+      
+    
+  </body>
+</html>

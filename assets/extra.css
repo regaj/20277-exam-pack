@@ -1,0 +1,35 @@
+/* נוסחאות ו-SQL הם LTR בתוך טקסט RTL */
+.md-typeset code,
+.md-typeset pre {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+/* KaTeX/arithmatex נוסחאות: אותו עיקרון — בלי זה ה-bidi של הדפדפן הופך
+   סדר איברים ברמה העליונה (למשל א ← ב או א − ב) כשהעמוד dir="rtl" */
+.md-typeset .arithmatex,
+.md-typeset .katex,
+.md-typeset .katex-display {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.md-typeset pre > code {
+  display: block;
+  text-align: left;
+}
+/* טבלאות במרכז, כמו בדפי המקור */
+.md-typeset table:not([class]) {
+  direction: rtl;
+}
+
+/* דיאגרמות SVG מדפי המקור */
+.md-typeset .fig {
+  text-align: center;
+  margin: 1em 0;
+}
+.md-typeset .fig svg { max-width: 100%; height: auto; }
+/* התאמת צבעי הדיאגרמות למצב לילה — CSS גובר על presentation attributes */
+[data-md-color-scheme="slate"] .md-typeset .fig svg [fill="#1a2233"] { fill: #e8eaf1; }
+[data-md-color-scheme="slate"] .md-typeset .fig svg [stroke="#5b6b82"] { stroke: #9aa6b8; }
+[data-md-color-scheme="slate"] .md-typeset .fig svg [fill="#eff5ff"] { fill: #1e2a45; }
+[data-md-color-scheme="slate"] .md-typeset .fig svg [fill="#f3eefe"] { fill: #251d38; }
+[data-md-color-scheme="slate"] .md-typeset .fig svg [fill="#eaf7ef"] { fill: #14291d; }

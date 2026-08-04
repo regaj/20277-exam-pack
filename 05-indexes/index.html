@@ -1,0 +1,1634 @@
+
+<!doctype html>
+<html lang="he" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://regaj.github.io/20277-exam-pack/05-indexes/">
+      
+      
+        <link rel="prev" href="../04c-canonical-cover/">
+      
+      
+        <link rel="next" href="../cheatsheet/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>5 · אינדקסים - 20277 · מסדי נתונים — ערכת מבחן</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Rubik:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Rubik";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/extra.css">
+    
+      <link rel="stylesheet" href="../assets/katex/katex.min.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#5--indexes--אינדקסים" class="md-skip">
+          לדלג לתוכן
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="כותרת עליונה">
+    <a href=".." title="20277 · מסדי נתונים — ערכת מבחן" class="md-header__button md-logo" aria-label="20277 · מסדי נתונים — ערכת מבחן" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            20277 · מסדי נתונים — ערכת מבחן
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              5 · אינדקסים
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="מצב לילה"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="מצב לילה" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="מצב יום"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="מצב יום" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="חיפוש" placeholder="חיפוש" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="חיפוש">
+        
+        <button type="reset" class="md-search__icon md-icon" title="ניקוי" aria-label="ניקוי" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            אתחול חיפוש
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/regaj/20277-exam-pack" title="לעבור אל המאגר" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ניווט" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="20277 · מסדי נתונים — ערכת מבחן" class="md-nav__button md-logo" aria-label="20277 · מסדי נתונים — ערכת מבחן" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    20277 · מסדי נתונים — ערכת מבחן
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/regaj/20277-exam-pack" title="לעבור אל המאגר" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    בית
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-relational-algebra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 · אלגברה רלציונית
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-sql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 · SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-erd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 · ERD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · נרמול
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4 · נרמול
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-normalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · Normalization — תיכון במודל היחסים
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04a-closure-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    סגור של קבוצת תכונות — דוגמה 7.5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04b-closure-algorithm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    האלגוריתם לחישוב סגור — 7.7 + תרגול
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04c-canonical-cover/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    כיסוי קנוני
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 · אינדקסים
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 · אינדקסים
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="תוכן העניינים">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      תוכן העניינים
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#5א--אינדקסים-ממוינים" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5א · אינדקסים ממוינים
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5א · אינדקסים ממוינים">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ראשי-מול-משני" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ראשי מול משני
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#צפוף-מול-דליל" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        צפוף מול דליל
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#אינדקס-רב-רמות" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        אינדקס רב-רמות
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5ב--עצי-b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5ב · עצי B+
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5ב · עצי B+">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#מבנה-הצומת" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        מבנה הצומת
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#עלים-מול-צמתים-פנימיים" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        עלים מול צמתים פנימיים
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#הכנסה-ופיצול" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        הכנסה ופיצול
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#דוגמה-מלאה-בניית-עץ-b-עם-n4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        דוגמה מלאה: בניית עץ B+ עם n=4
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5ג--גיבוב-hashing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5ג · גיבוב (hashing)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5ג · גיבוב (hashing)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#גיבוב-סטטי" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        גיבוב סטטי
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#גיבוב-מתרחב-extendible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        גיבוב מתרחב (extendible)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#דוגמה-מלאה-רוחב-סל--2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        דוגמה מלאה (רוחב סל = 2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5ד--מפות-סיביות-bitmap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5ד · מפות סיביות (bitmap)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5ד · מפות סיביות (bitmap)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#דוגמה" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        דוגמה
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-תרגילים--סדר-קושי-עולה" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ★ תרגילים — סדר קושי עולה
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="★ תרגילים — סדר קושי עולה">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ex1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 5
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    דף מרוכז
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exercises/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    כל התרגילים
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="תוכן העניינים">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      תוכן העניינים
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#5א--אינדקסים-ממוינים" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5א · אינדקסים ממוינים
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5א · אינדקסים ממוינים">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ראשי-מול-משני" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ראשי מול משני
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#צפוף-מול-דליל" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        צפוף מול דליל
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#אינדקס-רב-רמות" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        אינדקס רב-רמות
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5ב--עצי-b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5ב · עצי B+
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5ב · עצי B+">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#מבנה-הצומת" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        מבנה הצומת
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#עלים-מול-צמתים-פנימיים" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        עלים מול צמתים פנימיים
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#הכנסה-ופיצול" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        הכנסה ופיצול
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#דוגמה-מלאה-בניית-עץ-b-עם-n4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        דוגמה מלאה: בניית עץ B+ עם n=4
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5ג--גיבוב-hashing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5ג · גיבוב (hashing)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5ג · גיבוב (hashing)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#גיבוב-סטטי" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        גיבוב סטטי
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#גיבוב-מתרחב-extendible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        גיבוב מתרחב (extendible)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#דוגמה-מלאה-רוחב-סל--2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        דוגמה מלאה (רוחב סל = 2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5ד--מפות-סיביות-bitmap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5ד · מפות סיביות (bitmap)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5ד · מפות סיביות (bitmap)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#דוגמה" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        דוגמה
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-תרגילים--סדר-קושי-עולה" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ★ תרגילים — סדר קושי עולה
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="★ תרגילים — סדר קושי עולה">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ex1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 5
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="5--indexes--אינדקסים">5 · Indexes — אינדקסים<a class="headerlink" href="#5--indexes--אינדקסים" title="Permanent link">&para;</a></h1>
+<p>מסמך לימוד ותרגול · קורס 20277 · מיושר לספר (פרק 10)</p>
+<div class="admonition note">
+<p class="admonition-title">הרעיון בגדול</p>
+<p>אינדקס הוא <strong>מבנה עזר</strong> שמאיץ איתור רשומות בקובץ לפי ערך ב<strong>שדה חיפוש</strong>, במקום סריקה סדרתית של כל הקובץ. שלוש משפחות עיקריות: אינדקסים <strong>ממוינים</strong> (כולל עצי B+), אינדקסים מבוססי <strong>גיבוב</strong>, ואינדקסים מבוססי <strong>מפות סיביות</strong>. לכל אחד יתרונות לסוגי שאילתות שונים.</p>
+</div>
+<h2 id="5א--אינדקסים-ממוינים">5א · אינדקסים ממוינים<a class="headerlink" href="#5א--אינדקסים-ממוינים" title="Permanent link">&para;</a></h2>
+<p>אינדקס ממוין = קובץ ממוין של <strong>תאים</strong>, שכל תא מכיל ערך של שדה החיפוש ומצביע לרשומה בקובץ העיקרי (או לסל מצביעים). ממוין לפי שדה החיפוש.</p>
+<h3 id="ראשי-מול-משני">ראשי מול משני<a class="headerlink" href="#ראשי-מול-משני" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>אינדקס ראשי (primary):</strong> הקובץ העיקרי <strong>ממוין</strong> לפי שדה החיפוש של האינדקס (לרוב זה גם המפתח הראשי).</li>
+<li><strong>אינדקס משני (secondary):</strong> הקובץ <strong>אינו</strong> ממוין לפי שדה החיפוש. אם שדה החיפוש אינו מפתח, תא באינדקס מצביע ל<strong>סל של מצביעים</strong> (bucket), כי כמה רשומות יכולות לחלוק אותו ערך.</li>
+</ul>
+<h3 id="צפוף-מול-דליל">צפוף מול דליל<a class="headerlink" href="#צפוף-מול-דליל" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>צפוף (dense):</strong> תא אחד לכל <em>ערך</em> של שדה החיפוש.</li>
+<li><strong>דליל (sparse):</strong> תא אחד לכל <em>גוש</em> של רשומות (אפשרי רק כשהקובץ ממוין). קטן יותר — מאתר את הגוש, ואז סורקים בתוכו.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">נקודה כמותית שחוזרת בשאלות</p>
+<p>קובץ עם <code>R</code> רשומות ו-<code>B</code> רשומות בכל גוש: אינדקס <strong>צפוף</strong> = <code>R</code> תאים; אינדקס <strong>דליל</strong> (תא לגוש) = <code>R / B</code> תאים. הדליל קטן בהרבה, אבל דורש סריקה נוספת בתוך הגוש.</p>
+</div>
+<h3 id="אינדקס-רב-רמות">אינדקס רב-רמות<a class="headerlink" href="#אינדקס-רב-רמות" title="Permanent link">&para;</a></h3>
+<p>כשהאינדקס עצמו גדול מדי, בונים <strong>אינדקס דליל מעל האינדקס הצפוף</strong> — וכך הלאה, רמה מעל רמה. התוצאה היא מבנה עץ ששורשו בזיכרון הפנימי. <strong>זה בדיוק הרעיון שמאחורי עצי B+.</strong></p>
+<details class="question">
+<summary>שאלה למחשבה: למה אי אפשר לבנות אינדקס דליל על שדה שהקובץ לא ממוין לפיו?</summary>
+<p>כי אינדקס דליל מסתמך על כך שאחרי שמצאת את הגוש הנכון, הרשומה המבוקשת נמצאת <em>בתוכו</em> (או בגוש סמוך), הודות למיון. אם הקובץ לא ממוין לפי השדה, רשומה עם ערך נתון יכולה להיות בכל מקום — ואין דרך "לדלג" לגוש הנכון. לכן אינדקס משני על שדה כזה חייב להיות <strong>צפוף</strong>.</p>
+</details>
+<h2 id="5ב--עצי-b">5ב · עצי B+<a class="headerlink" href="#5ב--עצי-b" title="Permanent link">&para;</a></h2>
+<p>עץ B+ הוא המבנה הנפוץ לאינדקס רב-רמות. הוא <strong>מאוזן</strong> (כל הענפים באותו אורך), קצר (הרבה ערכים בכל צומת), ומתאים את עצמו לשינויים בקובץ בלי ארגון מחדש.</p>
+<h3 id="מבנה-הצומת">מבנה הצומת<a class="headerlink" href="#מבנה-הצומת" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>[ P1 | V1 | P2 | V2 | ... | V(k-1) | Pk ]
+</code></pre></div>
+<p>מצביעים (<code>Pi</code>) וערכי חיפוש (<code>Vi</code>) לסירוגין. הערכים ממוינים בסדר עולה. <strong>מספר המצביעים גדול באחד ממספר הערכים.</strong></p>
+<div class="admonition abstract">
+<p class="admonition-title">הפרמטר n — לב הנושא</p>
+<p>לכל עץ יש פרמטר <code>n</code> = החסם על מספר המצביעים בצומת. לכל צומת (פרט לשורש):</p>
+<ul>
+<li>מספר <strong>מצביעים</strong>: בין <code>⌈n/2⌉</code> ל-<code>n</code>.</li>
+<li>מספר <strong>ערכים</strong>: בין <code>⌈n/2⌉ − 1</code> ל-<code>n − 1</code>.</li>
+<li><strong>השורש</strong> הוא היוצא מן הכלל: מותר לו פחות מ-<code>⌈n/2⌉</code> מצביעים (לפחות 2, אם אינו עלה).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>n</th>
+<th>מצביעים</th>
+<th>ערכים</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>2–4</td>
+<td>1–3</td>
+</tr>
+<tr>
+<td>6</td>
+<td>3–6</td>
+<td>2–5</td>
+</tr>
+<tr>
+<td>7</td>
+<td>4–7</td>
+<td>3–6</td>
+</tr>
+<tr>
+<td>8</td>
+<td>4–8</td>
+<td>3–7</td>
+</tr>
+</tbody>
+</table>
+<p><code>⌈n/2⌉</code> = עיגול כלפי מעלה. הקורס משתמש בווריאציה שמתעלמת מההבדל בין מינימום בעלה למינימום בצומת פנימי.</p>
+</div>
+<h3 id="עלים-מול-צמתים-פנימיים">עלים מול צמתים פנימיים<a class="headerlink" href="#עלים-מול-צמתים-פנימיים" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>עלה:</strong> המצביעים <code>P1…P(k-1)</code> מצביעים לקובץ העיקרי (או לסלים, אם משני). <code>Pk</code> מצביע לעלה הבא (האח הימני) — כך אפשר סריקה סדרתית. בעלה הימני ביותר <code>Pk = null</code>.</li>
+<li><strong>צומת פנימי:</strong> המצביעים משמשים ל<strong>ניווט בלבד</strong>. הכלל: המצביע <em>משמאל</em> לערך <code>V</code> מוביל לתת-עץ שכל ערכיו <code>&lt; V</code>; המצביע <em>מימין</em> ל-<code>V</code> מוביל לתת-עץ שכל ערכיו <code>≥ V</code>.</li>
+</ul>
+<p>כל ערכי החיפוש מופיעים בעלים; חלקם מופיעים שוב בצמתים פנימיים רק לצורך ניווט.</p>
+<h3 id="הכנסה-ופיצול">הכנסה ופיצול<a class="headerlink" href="#הכנסה-ופיצול" title="Permanent link">&para;</a></h3>
+<p>מכניסים ערך לעלה המתאים. אם העלה חורג מהמקסימום (<code>n−1</code> ערכים), <strong>מפצלים</strong>: מחלקים את הערכים לשני עלים, ומעלים מעלה (copy up) את הערך הקטן ביותר של העלה הימני, שישמש מפריד בצומת האב. אם גם האב חורג — מפצלים אותו וכן הלאה, ואם השורש מתפצל — העץ גדל ברמה.</p>
+<div class="admonition warning">
+<p class="admonition-title">מוסכמת הפיצול בתרגילים</p>
+<p>אם אפשר לפצל את הערכים <strong>שווה בשווה</strong> — עושים כך. אחרת, <strong>הצומת הימני מקבל את מספר הערכים הגדול יותר</strong>.</p>
+</div>
+<h3 id="דוגמה-מלאה-בניית-עץ-b-עם-n4">דוגמה מלאה: בניית עץ B+ עם <code>n=4</code><a class="headerlink" href="#דוגמה-מלאה-בניית-עץ-b-עם-n4" title="Permanent link">&para;</a></h3>
+<p>נכניס בזה אחר זה: <code>1, 4, 7, 10, 17, 21</code> (מקסימום 3 ערכים לעלה).</p>
+<ol>
+<li>
+<p>אחרי <code>1, 4, 7</code> — עלה יחיד:</p>
+<div class="highlight"><pre><span></span><code>[ 1  4  7 ]
+</code></pre></div>
+</li>
+<li>
+<p>מכניסים <code>10</code>: העלה חורג ל-<code>[1 4 7 10]</code> → פיצול שווה (2:2), מעלים את <code>7</code>:</p>
+<div class="highlight"><pre><span></span><code>       [ 7 ]
+      /       \
+  [ 1 4 ]   [ 7 10 ]
+</code></pre></div>
+</li>
+<li>
+<p>מכניסים <code>17</code> (ימינה, כי <code>17 ≥ 7</code>):</p>
+<div class="highlight"><pre><span></span><code>       [ 7 ]
+      /       \
+  [ 1 4 ]  [ 7 10 17 ]
+</code></pre></div>
+</li>
+<li>
+<p>מכניסים <code>21</code>: <code>[7 10 17 21]</code> חורג → פיצול, מעלים <code>17</code>:</p>
+<div class="highlight"><pre><span></span><code>        [ 7 , 17 ]
+       /     |      \
+  [ 1 4 ] [ 7 10 ] [ 17 21 ]
+</code></pre></div>
+</li>
+</ol>
+<details class="question">
+<summary>שאלה למחשבה: למה הערך 7 מופיע גם בעלה וגם בשורש?</summary>
+<p>כי <strong>כל ערכי החיפוש חייבים להופיע בעלים</strong> (שם המצביעים לרשומות). הערך 7 בשורש הוא רק <em>מפריד ניווט</em> — הוא אומר "שמאלה אם &lt;7, ימינה אם ≥7". הוא לא מצביע לרשומה בעצמו. לכן הוא מופיע פעמיים: פעם כמפריד, פעם (בעלה) כמצביע אמיתי לנתונים.</p>
+</details>
+<h2 id="5ג--גיבוב-hashing">5ג · גיבוב (hashing)<a class="headerlink" href="#5ג--גיבוב-hashing" title="Permanent link">&para;</a></h2>
+<h3 id="גיבוב-סטטי">גיבוב סטטי<a class="headerlink" href="#גיבוב-סטטי" title="Permanent link">&para;</a></h3>
+<p>פונקציית גיבוב <code>h</code> ממפה ערך חיפוש לסל. מספר הסלים <strong>קבוע</strong>. פשוט ומהיר לאיתור לפי ערך מדויק, אבל בעייתי כשהקובץ גדל — סלים מתמלאים וצריך סלי גלישה (overflow).</p>
+<h3 id="גיבוב-מתרחב-extendible">גיבוב מתרחב (extendible)<a class="headerlink" href="#גיבוב-מתרחב-extendible" title="Permanent link">&para;</a></h3>
+<p>מתמודד עם גידול הקובץ על ידי <strong>פיצול סלים</strong> (ואיחוד בהצטמצמות), בלי ארגון מחדש. הרעיון:</p>
+<ul>
+<li><code>h</code> מחזירה ערך בינרי ברוחב <code>b</code> סיביות, אבל בכל שלב משתמשים רק ב-<strong>רישא של <code>i</code> סיביות</strong> (ה-<code>i</code> הראשונות).</li>
+<li>כל הרשומות שערכי הגיבוב שלהן זהים ב-<code>i</code> הסיביות הראשונות → אותו סל.</li>
+<li><strong>טבלת מדריך (directory)</strong> ממפה כל רישא לכתובת סל. יש בה <code>2^i</code> שורות. <code>i</code> = <strong>העומק הכללי</strong>.</li>
+<li>לכל סל יש <strong>עומק מקומי</strong> — כמה סיביות באמת מבחינות את הרשומות בו (<code>≤ i</code>).</li>
+<li>כשסל מלא ומנסים להכניס אליו: <strong>מפצלים</strong>. אם עומק הסל = <code>i</code> → צריך גם <strong>להכפיל את הטבלה</strong> (<code>i</code> גדל ב-1). אם עומק הסל <code>&lt; i</code> → מפצלים בלי להכפיל.</li>
+</ul>
+<h3 id="דוגמה-מלאה-רוחב-סל--2">דוגמה מלאה (רוחב סל = 2)<a class="headerlink" href="#דוגמה-מלאה-רוחב-סל--2" title="Permanent link">&para;</a></h3>
+<p>מכניסים מפתחות שערכי הגיבוב שלהם (3 סיביות ראשונות) הם: <code>k1=000, k2=010, k3=100, k4=110, k5=001</code>. מתחילים ב-<code>i=1</code>, ושני הסלים מתמלאים:</p>
+<div class="highlight"><pre><span></span><code>i=1:   0 → [ k1 k2 ]    1 → [ k3 k4 ]
+</code></pre></div>
+<p>מכניסים <code>k5</code> (רישא 0). הסל '0' מלא ועומקו המקומי <code>1 = i</code> → מכפילים את הטבלה ל-<code>i=2</code>, ומפצלים לפי 2 סיביות (<code>k1=00, k2=01, k5=00</code>):</p>
+<div class="highlight"><pre><span></span><code>i=2:
+ 00 → [ k1 k5 ]
+ 01 → [ k2 ]
+ 10 ┐
+ 11 ┘─→ [ k3 k4 ]
+</code></pre></div>
+<p>הסל <code>[k3 k4]</code> עומקו המקומי 1, ולכן שתי שורות המדריך (<code>10, 11</code>) מצביעות אליו. הסלים שפוצלו קיבלו עומק מקומי 2.</p>
+<h2 id="5ד--מפות-סיביות-bitmap">5ד · מפות סיביות (bitmap)<a class="headerlink" href="#5ד--מפות-סיביות-bitmap" title="Permanent link">&para;</a></h2>
+<p>אינדקס מפת סיביות הוא <strong>סריג דו-ממדי של סיביות</strong>: כל <strong>שורה</strong> = ערך אפשרי של שדה החיפוש; כל <strong>עמודה</strong> = רשומה בקובץ. הסיבית ב-<code>(i, j)</code> היא 1 אם רשומה <code>j</code> מכילה את הערך <code>i</code>, אחרת 0. מתאים כשקבוצת הערכים האפשריים <strong>סופית וקטנה</strong>.</p>
+<h3 id="דוגמה">דוגמה<a class="headerlink" href="#דוגמה" title="Permanent link">&para;</a></h3>
+<p>שדה <code>color</code> ב-6 רשומות: <code>1:red, 2:blue, 3:red, 4:green, 5:blue, 6:red</code>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>r1</th>
+<th>r2</th>
+<th>r3</th>
+<th>r4</th>
+<th>r5</th>
+<th>r6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>red</strong></td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>blue</strong></td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>green</strong></td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>בכל <strong>עמודה</strong> יש בדיוק 1 אחד (לכל רשומה ערך יחיד). מספר ה-1 ב<strong>שורה</strong> = כמה רשומות עם אותו ערך.</p>
+<div class="admonition success">
+<p class="admonition-title">שאילתות עם מפת סיביות</p>
+<p><strong>שוויון:</strong> <code>color = 'red'</code> → קוראים את שורת <code>red</code>; העמודות עם 1 (כאן 1, 3, 6) הן הרשומות בתשובה.</p>
+<p><strong>תנאי מורכב:</strong> מבצעים <strong>AND / OR ברמת הסיביות</strong> בין שורות. אם נוסיף שדה <code>size</code> עם <code>L</code> ברשומות 2,3,6, אז <code>color='red' AND size='L'</code>:</p>
+<div class="highlight"><pre><span></span><code>red :  1 0 1 0 0 1
+L   :  0 1 1 0 0 1
+AND :  0 0 1 0 0 1
+</code></pre></div>
+<p>העמודות עם 1 בתוצאה → <strong>רשומות 3, 6</strong>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">השוואה בין המבנים (שאלת סיכום נפוצה)</p>
+<table>
+<thead>
+<tr>
+<th>משימה</th>
+<th>המבנה המתאים</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>איתור לפי ערך מדויק (שוויון)</td>
+<td>גיבוב — הכי מהיר</td>
+</tr>
+<tr>
+<td>שאילתת טווח (<code>&lt;, &gt;, between</code>)</td>
+<td>עץ B+ (העלים ממוינים ומקושרים); גיבוב <strong>לא</strong> מתאים</td>
+</tr>
+<tr>
+<td>כמויות נתונים ענקיות, תנאים מורכבים</td>
+<td>מפת סיביות (קומפקטית, AND/OR מהיר)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<details class="question">
+<summary>שאלה למחשבה: למה גיבוב לא מתאים לשאילתות טווח?</summary>
+<p>כי פונקציית הגיבוב <strong>מפזרת</strong> ערכים סמוכים לסלים אקראיים ורחוקים — הקרבה המספרית לא נשמרת. אין דרך "לסרוק את כל הערכים בין 10 ל-20" כי הם עלולים להיות בכל הסלים. בעץ B+, לעומת זאת, הערכים ממוינים והעלים מקושרים, אז טווח = מציאת ההתחלה וסריקה סדרתית של העלים.</p>
+</details>
+<h2 id="-תרגילים--סדר-קושי-עולה">★ תרגילים — סדר קושי עולה<a class="headerlink" href="#-תרגילים--סדר-קושי-עולה" title="Permanent link">&para;</a></h2>
+<h3 id="ex1">תרגיל 1<a class="headerlink" href="#ex1" title="Permanent link">&para;</a></h3>
+<p><em>קל · צפוף מול דליל</em></p>
+<p>קובץ ממוין עם 1000 רשומות, 10 רשומות בכל גוש. כמה תאים באינדקס צפוף? וכמה באינדקס דליל (תא לגוש)?</p>
+<details class="tip">
+<summary>רמז</summary>
+<p>צפוף = תא לכל רשומה; דליל = תא לכל גוש.</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<p><strong>צפוף: 1000 תאים. דליל: 1000 / 10 = 100 תאים.</strong></p>
+</details>
+<h3 id="ex2">תרגיל 2<a class="headerlink" href="#ex2" title="Permanent link">&para;</a></h3>
+<p><em>קל–בינוני · פרמטרים של B+</em></p>
+<p>עבור <code>n = 6</code>, מה טווח מספר המצביעים ומספר הערכים בצומת (שאינו שורש)?</p>
+<details class="tip">
+<summary>רמז</summary>
+<p>מצביעים: <code>⌈n/2⌉</code> עד <code>n</code>. ערכים: אחד פחות.</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<p><strong>מצביעים: 3–6. ערכים: 2–5.</strong></p>
+</details>
+<h3 id="ex3">תרגיל 3<a class="headerlink" href="#ex3" title="Permanent link">&para;</a></h3>
+<p><em>בינוני · בניית עץ B+</em></p>
+<p>בנה עץ B+ עם <code>n=4</code> על ידי הכנסת: <code>2, 5, 8, 12, 15</code>.</p>
+<details class="tip">
+<summary>רמז</summary>
+<p>מקסימום 3 ערכים לעלה. אחרי 4 ערכים — פיצול שווה 2:2, מעלים את הערך הקטן של העלה הימני.</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<p>אחרי <code>2, 5, 8</code>: עלה <code>[2 5 8]</code>. מכניסים <code>12</code> → חורג → פיצול, מעלים <code>8</code>:</p>
+<div class="highlight"><pre><span></span><code>       [ 8 ]
+      /       \
+  [ 2 5 ]   [ 8 12 ]
+</code></pre></div>
+<p>מכניסים <code>15</code> (ימינה):</p>
+<div class="highlight"><pre><span></span><code>       [ 8 ]
+      /       \
+  [ 2 5 ]  [ 8 12 15 ]
+</code></pre></div>
+<p><strong>התוצאה: שורש <code>[8]</code>, עלים <code>[2 5]</code> ו-<code>[8 12 15]</code>.</strong></p>
+</details>
+<h3 id="ex4">תרגיל 4<a class="headerlink" href="#ex4" title="Permanent link">&para;</a></h3>
+<p><em>קשה · גיבוב מתרחב</em></p>
+<p>רוחב סל = 2. מכניסים מפתחות שרישת הגיבוב שלהם: <code>a=00, b=11, c=01, d=10, e=00, f=11</code>. מתחילים <code>i=1</code>. בנה את טבלת המדריך והסלים.</p>
+<details class="tip">
+<summary>רמז</summary>
+<p>סל מלא שעומקו = <code>i</code> → הכפל את הטבלה. סל מלא שעומקו <code>&lt; i</code> → פצל בלי להכפיל.</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<p>מתחילים <code>i=1</code>; שני הסלים מתמלאים:</p>
+<div class="highlight"><pre><span></span><code>i=1:   0 → [ a c ]    1 → [ b d ]
+</code></pre></div>
+<p>מכניסים <code>e</code> (רישא 0): הסל '0' מלא ועומקו <code>1 = i</code> → מכפילים ל-<code>i=2</code> ומפצלים (<code>a=00, c=01, e=00</code>).</p>
+<p>מכניסים <code>f</code> (רישא 11): מצביע לסל <code>[b d]</code> שעומקו <code>1 &lt; i=2</code> → מפצלים <strong>בלי להכפיל</strong> (<code>b=11, d=10</code>). התוצאה:</p>
+<div class="highlight"><pre><span></span><code>i=2:
+ 00 → [ a e ]
+ 01 → [ c ]
+ 10 → [ d ]
+ 11 → [ b f ]
+</code></pre></div>
+<p><strong>כל הסלים בעומק מקומי 2.</strong></p>
+</details>
+<h3 id="ex5">תרגיל 5<a class="headerlink" href="#ex5" title="Permanent link">&para;</a></h3>
+<p><em>קשה · מפת סיביות + תנאי מורכב</em></p>
+<p>5 רשומות. שדה <code>A</code>: <code>1:x, 2:y, 3:x, 4:x, 5:y</code>. שדה <code>B</code>: <code>1:p, 2:p, 3:q, 4:p, 5:q</code>. בנה את שתי מפות הסיביות, וענה על <code>A='x' AND B='p'</code>.</p>
+<details class="tip">
+<summary>רמז</summary>
+<p>בנה שורה לכל ערך, ואז בצע AND ברמת הסיביות בין שורת <code>x</code> לשורת <code>p</code>.</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<p>מפות הסיביות (<code>A</code> משמאל, <code>B</code> מימין בכל שורה):</p>
+<div class="highlight"><pre><span></span><code>x : 1 0 1 1 0       p : 1 1 0 1 0
+y : 0 1 0 0 1       q : 0 0 1 0 1
+</code></pre></div>
+<p>מבצעים AND בין שורת <code>x</code> לשורת <code>p</code>:</p>
+<div class="highlight"><pre><span></span><code>x   :  1 0 1 1 0
+p   :  1 1 0 1 0
+AND :  1 0 0 1 0
+</code></pre></div>
+<p><strong>התשובה: רשומות 1 ו-4.</strong></p>
+</details>
+<div class="admonition success">
+<p class="admonition-title">סיכום נקודות המפתח</p>
+<ul>
+<li>ראשי = הקובץ ממוין לפי שדה החיפוש; משני = לא (ואם לא-מפתח, דרך סל מצביעים).</li>
+<li>צפוף = תא לערך; דליל = תא לגוש (רק בקובץ ממוין).</li>
+<li>B+: מצביעים <code>⌈n/2⌉…n</code>, ערכים אחד פחות; כל הערכים בעלים; פנימי = ניווט.</li>
+<li>גיבוב מתרחב: רישא של <code>i</code> סיביות; טבלה בגודל <code>2^i</code>; עומק סל = <code>i</code> ⇐ הכפלה בפיצול.</li>
+<li>מפת סיביות: שורה=ערך, עמודה=רשומה; שוויון = קריאת שורה; תנאי מורכב = AND/OR סיביתי.</li>
+<li>טווח → B+; שוויון מהיר → גיבוב; נתונים ענקיים ותנאים מורכבים → bitmap.</li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  חזרה למעלה
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.top", "navigation.indexes", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u05d4\u05d5\u05e2\u05ea\u05e7 \u05dc\u05dc\u05d5\u05d7", "clipboard.copy": "\u05d4\u05e2\u05ea\u05e7\u05d4 \u05dc\u05dc\u05d5\u05d7", "search.result.more.one": "\u05e2\u05d5\u05d3 \u05d0\u05d7\u05d3 \u05d1\u05d3\u05e3 \u05d4\u05d6\u05d4", "search.result.more.other": "\u05e2\u05d5\u05d3 # \u05d1\u05d3\u05e3 \u05d4\u05d6\u05d4", "search.result.none": "\u05d0\u05d9\u05df \u05de\u05e1\u05de\u05db\u05d9\u05dd \u05ea\u05d5\u05d0\u05de\u05d9\u05dd", "search.result.one": "\u05de\u05e1\u05de\u05da1 \u05ea\u05d5\u05d0\u05dd", "search.result.other": "# \u05de\u05e1\u05de\u05da \u05ea\u05d5\u05d0\u05dd", "search.result.placeholder": "\u05d9\u05e9 \u05dc\u05d4\u05e7\u05dc\u05d9\u05d3 \u05db\u05d3\u05d9 \u05dc\u05d4\u05ea\u05d7\u05d9\u05dc \u05dc\u05d7\u05e4\u05e9", "search.result.term.missing": "\u05d7\u05e1\u05e8", "select.version": "\u05d1\u05d7\u05d9\u05e8\u05ea \u05d2\u05e8\u05e1\u05d4"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../assets/katex/katex.min.js"></script>
+      
+        <script src="../assets/katex/contrib/auto-render.min.js"></script>
+      
+        <script src="../assets/katex-init.js"></script>
+      
+    
+  </body>
+</html>

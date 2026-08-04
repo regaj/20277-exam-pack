@@ -1,0 +1,1054 @@
+
+<!doctype html>
+<html lang="he" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://regaj.github.io/20277-exam-pack/cheatsheet/">
+      
+      
+        <link rel="prev" href="../05-indexes/">
+      
+      
+        <link rel="next" href="../exercises/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>דף מרוכז - 20277 · מסדי נתונים — ערכת מבחן</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Rubik:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Rubik";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/extra.css">
+    
+      <link rel="stylesheet" href="../assets/katex/katex.min.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#דף-מרוכז--נוסחאות-כללים-ואלגוריתמים" class="md-skip">
+          לדלג לתוכן
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="כותרת עליונה">
+    <a href=".." title="20277 · מסדי נתונים — ערכת מבחן" class="md-header__button md-logo" aria-label="20277 · מסדי נתונים — ערכת מבחן" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            20277 · מסדי נתונים — ערכת מבחן
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              דף מרוכז
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="מצב לילה"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="מצב לילה" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="מצב יום"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="מצב יום" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="חיפוש" placeholder="חיפוש" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="חיפוש">
+        
+        <button type="reset" class="md-search__icon md-icon" title="ניקוי" aria-label="ניקוי" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            אתחול חיפוש
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/regaj/20277-exam-pack" title="לעבור אל המאגר" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ניווט" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="20277 · מסדי נתונים — ערכת מבחן" class="md-nav__button md-logo" aria-label="20277 · מסדי נתונים — ערכת מבחן" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    20277 · מסדי נתונים — ערכת מבחן
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/regaj/20277-exam-pack" title="לעבור אל המאגר" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    בית
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-relational-algebra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 · אלגברה רלציונית
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-sql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 · SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-erd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 · ERD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · נרמול
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4 · נרמול
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-normalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · Normalization — תיכון במודל היחסים
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04a-closure-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    סגור של קבוצת תכונות — דוגמה 7.5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04b-closure-algorithm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    האלגוריתם לחישוב סגור — 7.7 + תרגול
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04c-canonical-cover/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    כיסוי קנוני
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-indexes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 · אינדקסים
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    דף מרוכז
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    דף מרוכז
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="תוכן העניינים">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      תוכן העניינים
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#אלגברה-רלציונית--אופרטורים" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        אלגברה רלציונית — אופרטורים
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sql--שלד-שאילתה-וסדר-לוגי" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SQL — שלד שאילתה וסדר לוגי
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erd--עוצמות-ומיפוי" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ERD — עוצמות ומיפוי
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#תלויות-פונקציונליות-וצורות-נרמול" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תלויות פונקציונליות וצורות נרמול
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#אינדקסים--החלטות-מהירות" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        אינדקסים — החלטות מהירות
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exercises/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    כל התרגילים
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="תוכן העניינים">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      תוכן העניינים
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#אלגברה-רלציונית--אופרטורים" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        אלגברה רלציונית — אופרטורים
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sql--שלד-שאילתה-וסדר-לוגי" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SQL — שלד שאילתה וסדר לוגי
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#erd--עוצמות-ומיפוי" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ERD — עוצמות ומיפוי
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#תלויות-פונקציונליות-וצורות-נרמול" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תלויות פונקציונליות וצורות נרמול
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#אינדקסים--החלטות-מהירות" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        אינדקסים — החלטות מהירות
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="דף-מרוכז--נוסחאות-כללים-ואלגוריתמים">דף מרוכז — נוסחאות, כללים ואלגוריתמים<a class="headerlink" href="#דף-מרוכז--נוסחאות-כללים-ואלגוריתמים" title="Permanent link">&para;</a></h1>
+<p>עמוד ריכוז מהיר: שורה אחת לכל אופרטור/כלל/צעד אלגוריתם. כל שורה מסתיימת בקישור (⤶) לסעיף המלא עם ההסברים והדוגמאות.</p>
+<h2 id="אלגברה-רלציונית--אופרטורים">אלגברה רלציונית — אופרטורים<a class="headerlink" href="#אלגברה-רלציונית--אופרטורים" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>אופרטור</th>
+<th>סימון</th>
+<th>מה עושה</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>בחירה (selection)</td>
+<td><span class="arithmatex">\(\sigma_{\text{condition}}(R)\)</span></td>
+<td>בוחרת <strong>שורות</strong> המקיימות תנאי לוגי (<span class="arithmatex">\(\land\)</span>,<span class="arithmatex">\(\lor\)</span>,<span class="arithmatex">\(\neg\)</span>)</td>
+<td><a href="../01-relational-algebra/#בחירה--σ-selection">⤶</a></td>
+</tr>
+<tr>
+<td>הטלה (projection)</td>
+<td><span class="arithmatex">\(\pi_{A_1,\dots,A_k}(R)\)</span></td>
+<td>בוחרת <strong>עמודות</strong>; מסלקת שורות כפולות מהתוצאה — מקור נפוץ לטעויות בספירה</td>
+<td><a href="../01-relational-algebra/#הטלה--π-projection">⤶</a></td>
+</tr>
+<tr>
+<td>איחוד (union)</td>
+<td><span class="arithmatex">\(R \cup S\)</span></td>
+<td>כל השורות שב-R או ב-S; דורש <strong>יחסים תואמים</strong> (אותה דרגה ותחומי תכונות)</td>
+<td><a href="../01-relational-algebra/#פעולות-קבוצה-----">⤶</a></td>
+</tr>
+<tr>
+<td>חיתוך (intersection)</td>
+<td><span class="arithmatex">\(R \cap S\)</span></td>
+<td>שורות שקיימות גם ב-R וגם ב-S; דורש יחסים תואמים</td>
+<td><a href="../01-relational-algebra/#פעולות-קבוצה-----">⤶</a></td>
+</tr>
+<tr>
+<td>הפרש (difference)</td>
+<td><span class="arithmatex">\(R - S\)</span></td>
+<td>שורות שב-R ולא ב-S; דורש יחסים תואמים</td>
+<td><a href="../01-relational-algebra/#פעולות-קבוצה-----">⤶</a></td>
+</tr>
+<tr>
+<td>מכפלה קרטזית</td>
+<td><span class="arithmatex">\(R \times S\)</span></td>
+<td>כל השרשורים האפשריים של שורה מ-R עם שורה מ-S: <span class="arithmatex">\(n_r \cdot n_s\)</span> שורות, <span class="arithmatex">\(k+m\)</span> עמודות</td>
+<td><a href="../01-relational-algebra/#מכפלה-קרטזית---cartesian-product">⤶</a></td>
+</tr>
+<tr>
+<td>צירוף טבעי (natural join)</td>
+<td><span class="arithmatex">\(R \bowtie S\)</span></td>
+<td>משרשר שורות שמסכימות על <strong>כל</strong> התכונות המשותפות; עמודה משותפת נשארת עותק יחיד</td>
+<td><a href="../01-relational-algebra/#צירוף-טבעי---natural-join">⤶</a></td>
+</tr>
+<tr>
+<td>שינוי שם (rename)</td>
+<td><span class="arithmatex">\(\rho_S(R)\)</span></td>
+<td>נותן ל-R שם חדש S (ואפשר גם עמודות) — נחוץ כששני עותקים מאותו יחס צריכים "זהות" נפרדת (self-join)</td>
+<td><a href="../01-relational-algebra/#שינוי-שם--ρ-rename">⤶</a></td>
+</tr>
+<tr>
+<td>חילוק (division)</td>
+<td><span class="arithmatex">\(R \div S\)</span></td>
+<td>שאילתות "לכל": R בתבנית <span class="arithmatex">\((X,Y)\)</span>, S בתבנית <span class="arithmatex">\((Y)\)</span> → מחזיר <span class="arithmatex">\(X\)</span> שמקושר ל<strong>כל</strong> <span class="arithmatex">\(Y\)</span> שב-S</td>
+<td><a href="../01-relational-algebra/#חילוק---division-שאילתות-לכל--for-all">⤶</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>מפתחות:</strong> superkey (קובע ייחודית) ⊇ candidate key (superkey <strong>מינימלי</strong>) ⊇ primary key (candidate key <em>אחד</em> שנבחר). <a href="../01-relational-algebra/#1ג--מפתחות-superkey--candidate--primary">⤶</a></p>
+<p><strong>מקסימום/מינימום באלגברה (אין אופרטור MAX):</strong> self-join עם ρ, ואז הפרש:</p>
+<div class="arithmatex">\[\text{not\_max} \leftarrow \pi_{\text{e1.eid}}(\sigma_{\text{e1.salary} &lt; \text{e2.salary}}(\rho_{\text{e1}}(\text{emp}) \times \rho_{\text{e2}}(\text{emp}))) \quad ; \quad \text{answer} \leftarrow \pi_{\text{eid}}(\text{emp}) - \text{not\_max}\]</div>
+<p><a href="../01-relational-algebra/#self-join--הפרש-שאילתות-מקסימום--מינימום">⤶</a></p>
+<h2 id="sql--שלד-שאילתה-וסדר-לוגי">SQL — שלד שאילתה וסדר לוגי<a class="headerlink" href="#sql--שלד-שאילתה-וסדר-לוגי" title="Permanent link">&para;</a></h2>
+<p><strong>סדר ההרצה הלוגי:</strong> <code>FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY</code>. הבסיס לכך מפורש בחומר: <code>where</code> מסנן <strong>שורות בודדות</strong> <em>לפני</em> ההקבצה; <code>having</code> מסנן <strong>קבוצות שלמות</strong> <em>אחרי</em> ההקבצה (ותנאיו חייבים פונקציות הקבצה). <a href="../02-sql/#2ב--הקבצה-group-by-having">⤶</a></p>
+<ul>
+<li>שלד בסיסי: <code>select [distinct] columns from tables where condition</code>. <a href="../02-sql/#2א--שאילתות-בסיס-select--from--where">⤶</a></li>
+<li><code>distinct</code> מסלק כפילויות — בניגוד לאלגברה, ב-SQL התוצאה עשויה להכיל שורות כפולות; קריטי בספירות (<code>count(x)</code> מול <code>count(distinct x)</code>). <a href="../02-sql/#2א--שאילתות-בסיס-select--from--where">⤶</a></li>
+<li>צירוף = כמה יחסים ב-<code>from</code> + תנאי שוויון ב-<code>where</code>; בלעדיו — מכפלה קרטזית חסרת משמעות. <a href="../02-sql/#צירוף-בין-יחסים-join-דרך-where">⤶</a></li>
+<li>על שתי שאילתות בתבנית תוצאה זהה: <code>union</code> / <code>intersect</code> / <code>except</code>. <a href="../02-sql/#פעולות-קבוצה-union--intersect--except">⤶</a></li>
+<li><code>group by</code> מחלקת שורות לתת-קבוצות; חמש פונקציות הקבצה: <code>count, min, max, sum, avg</code>. <a href="../02-sql/#group-by--חלוקה-לתת-קבוצות">⤶</a></li>
+<li>תת-שאילתות: <code>v in r</code> (הופכי <code>not in</code>) · <code>v = some r</code> (=<code>any</code>) · <code>v &gt; all r</code> · <code>exists(...)</code> (הופכי <code>not exists</code>). <a href="../02-sql/#2ג--קינון-שאילתות-subqueries">⤶</a></li>
+<li>"לכל" (universal) — ל-SQL אין אופרטור ישיר ⇐ <code>double not exists</code> (או <code>except</code> שהתוצאה שלו ריקה); מקביל לחילוק (÷) באלגברה. <a href="../02-sql/#2ד--שאילתות-לכל-universal-quantification">⤶</a></li>
+<li>הדק (trigger) = אירוע (<code>insert</code>/<code>update</code>/<code>delete</code>) + תנאי + פעולה; <code>old</code>=השורה לפני השינוי, <code>new</code>=השורה המוכנסת/אחרי העדכון; ב-<code>before</code>: <code>return null</code> <strong>חוסם</strong> את הפעולה, <code>return new</code> <strong>מאפשר</strong>. <a href="../02-sql/#2ה--הדקים-triggers">⤶</a></li>
+</ul>
+<h2 id="erd--עוצמות-ומיפוי">ERD — עוצמות ומיפוי<a class="headerlink" href="#erd--עוצמות-ומיפוי" title="Permanent link">&para;</a></h2>
+<ul>
+<li>ישות = מלבן; קשר = מעוין (מחובר בקווים לישויות); תכונה = אליפסה; תכונת מפתח = קו תחתון. <a href="../03-erd/#3א--מושגי-יסוד-ישויות-תכונות-קשרים">⤶</a></li>
+<li>ממדלים כ<strong>ישות נפרדת</strong> (לא תכונה) כאשר: התכונה מורכבת ו/או מרובת-ערכים, ו/או יש בה עניין בפני עצמה לשאילתות. <a href="../03-erd/#סוגי-תכונות">⤶</a></li>
+<li>ארבע מידות ריבוי לקשר בינרי: N:M (רבים-לרבים) · N:1 (רבים-לאחד) · 1:N (אחד-לרבים) · 1:1 (אחד-לאחד) — נקבעות בשאלה "ישות בודדת מצד אחד נקשרת לכמה מהצד השני". <a href="../03-erd/#3ב--מידות-ריבוי-cardinality-ומפתחות-של-קשר">⤶</a></li>
+<li>מפתח הקשר: N:M → <strong>צירוף</strong> שני המפתחות; N:1 מ-E1 ל-E2 → מפתח E1 (צד ה"רבים") <strong>לבדו</strong>; 1:1 → כל אחד מהמפתחות. <a href="../03-erd/#3ב--מידות-ריבוי-cardinality-ומפתחות-של-קשר">⤶</a></li>
+<li>ישות חלשה: תכונותיה לבדן <strong>אינן</strong> superkey; תלויה בישות חזקה בקשר רבים-לאחד; מפתחה = מפתח הישות החזקה + מזהה פנימי (partial key); מסומנת במלבן+מעוין בקו כפול. <a href="../03-erd/#3ג--ישויות-חלשות-weak-entities">⤶</a></li>
+<li>מיפוי טיפוס ישויות → יחס עם תכונותיו. <a href="../03-erd/#1--טיפוס-ישויות--יחס">⤶</a></li>
+<li>מיפוי טיפוס קשרים: N:M → יחס נפרד (מפתחות שתי הישויות + תכונות הקשר); N:1 → מיזוג לתוך יחס צד ה"רבים" (המפתח השני הופך למפתח זר); 1:1 → מיזוג לאחד הצדדים. <a href="../03-erd/#2--טיפוס-קשרים--יחס-או-מיזוג-לפי-מידת-הריבוי">⤶</a></li>
+<li>מיפוי ישות חלשה → יחס עם תכונותיה + <strong>המפתח הראשי של הישות החזקה</strong>. <a href="../03-erd/#3--ישות-חלשה--יחס">⤶</a></li>
+<li>אזהרה: אין לזהות קשר לפי מבנה הסכימה (למשל מפתח מורכב משני מפתחות זרים) — הזיהוי תמיד ברמה המושגית של ה-ERD. <a href="../03-erd/#3ד--תרגום-erd-לסכימה-של-יחסים">⤶</a></li>
+</ul>
+<h2 id="תלויות-פונקציונליות-וצורות-נרמול">תלויות פונקציונליות וצורות נרמול<a class="headerlink" href="#תלויות-פונקציונליות-וצורות-נרמול" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>צורה</th>
+<th>תנאי</th>
+<th>איך בודקים</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BCNF</td>
+<td>לכל תלות לא-טריוויאלית <span class="arithmatex">\(X \to Y\)</span> ב-<span class="arithmatex">\(F^+\)</span>: <span class="arithmatex">\(X\)</span> הוא <strong>superkey</strong> של R</td>
+<td>מספיק לבדוק את התלויות ב-<span class="arithmatex">\(F\)</span> (או בכיסוי הקנוני)</td>
+<td><a href="../04-normalization/#4ה--bcnf-boycecodd">⤶</a></td>
+</tr>
+<tr>
+<td>3NF</td>
+<td>לכל תלות לא-טריוויאלית <span class="arithmatex">\(X \to Y\)</span>: <span class="arithmatex">\(X\)</span> superkey — <strong>או</strong> כל תכונה ב-<span class="arithmatex">\(Y-X\)</span> ראשית (מוכלת במפתח קביל כלשהו)</td>
+<td>התנאי השלישי הוא ההקלה מול BCNF</td>
+<td><a href="../04-normalization/#4ו--3nf-וההשוואה-ל-bcnf">⤶</a></td>
+</tr>
+</tbody>
+</table>
+<p><em>(החומר שנסקר מתמקד ב-3NF וב-BCNF; 1NF/2NF אינן מכוסות בפרקים המקוריים.)</em></p>
+<p><strong>סגור של קבוצת תכונות <span class="arithmatex">\(X^+\)</span> — האלגוריתם:</strong></p>
+<ol>
+<li>אתחל <span class="arithmatex">\(\text{CX} := X\)</span>.</li>
+<li>חפש תלות <span class="arithmatex">\(Y \to Z\)</span> כך ש-<span class="arithmatex">\(Y \subseteq \text{CX}\)</span> אבל <span class="arithmatex">\(Z\)</span> עדיין לא ב-<span class="arithmatex">\(\text{CX}\)</span>, והוסף את <span class="arithmatex">\(Z\)</span> ל-<span class="arithmatex">\(\text{CX}\)</span>.</li>
+<li>חזור על 2 כל עוד אפשר להוסיף.</li>
+<li><span class="arithmatex">\(\text{CX}\)</span> הוא <span class="arithmatex">\(X^+\)</span>.</li>
+</ol>
+<p><a href="../04b-closure-algorithm/#האלגוריתם">⤶</a></p>
+<ul>
+<li><span class="arithmatex">\(X\)</span> הוא <strong>superkey</strong> אם <span class="arithmatex">\(X^+ = R\)</span> (כל התבנית); <strong>candidate key</strong> = superkey מינימלי; תכונה שלא מופיעה באגף ימין של אף תלות ⇐ חייבת להיות בכל מפתח קביל. <a href="../04-normalization/#4ב--מפתחות-קבילים">⤶</a></li>
+</ul>
+<p><strong>כיסוי קנוני <span class="arithmatex">\(F_c\)</span> — האלגוריתם:</strong></p>
+<ol>
+<li>אתחל <span class="arithmatex">\(F_c := F\)</span>.</li>
+<li><strong>איחוד:</strong> אחד תלויות בעלות אגף שמאל זהה (<span class="arithmatex">\(X \to Y\)</span> ו-<span class="arithmatex">\(X \to Z\)</span> ⇒ <span class="arithmatex">\(X \to YZ\)</span>).</li>
+<li><strong>הסרת עודפות:</strong> שמאל — <span class="arithmatex">\(A \in X\)</span> עודפת אם <span class="arithmatex">\(Y \subseteq (X-A)^+\)</span> תחת כל <span class="arithmatex">\(F_c\)</span>; ימין — <span class="arithmatex">\(B \in Y\)</span> עודפת אם אחרי הסרתה מ-<span class="arithmatex">\(Y\)</span>, <span class="arithmatex">\(B \in X^+\)</span>.</li>
+<li>חזור על 2–3 כל עוד יש שינוי.</li>
+</ol>
+<p><a href="../04c-canonical-cover/#האלגוריתם-בדיוק-כמו-בספר">⤶</a></p>
+<ul>
+<li><strong>שימור מידע</strong> (פירוק ל-2 תבניות בלבד): משמר מידע אם"ם <span class="arithmatex">\((R_1 \cap R_2) \to R_1\)</span> או <span class="arithmatex">\((R_1 \cap R_2) \to R_2\)</span> — התכונות המשותפות הן superkey של לפחות אחת. <a href="../04-normalization/#שימור-מידע-lossless-join">⤶</a></li>
+<li><strong>שימור תלויות:</strong> כל תלות מקורית ניתנת לבדיקה על התבניות שלאחר הפירוק, בלי לצרף אותן חזרה. <a href="../04-normalization/#שימור-תלויות-dependency-preservation">⤶</a></li>
+<li><strong>פירוק ל-BCNF:</strong> מוצאים <span class="arithmatex">\(X \to Y\)</span> שמפרה (<span class="arithmatex">\(X\)</span> אינו superkey), מפרקים ל-<span class="arithmatex">\(R_1 = X \cup Y\)</span>, <span class="arithmatex">\(R_2 = R - Y\)</span>, וממשיכים על כל תבנית שעדיין מפרה — תמיד משמר מידע, <strong>לא תמיד</strong> משמר תלויות. <a href="../04-normalization/#אלגוריתם-הפירוק-ל-bcnf">⤶</a></li>
+<li><strong>סינתזה ל-3NF</strong> (מכיסוי קנוני): תבנית <span class="arithmatex">\(X \cup Y\)</span> לכל תלות <span class="arithmatex">\(X \to Y\)</span>; אם אין מפתח קביל בתוך אף תבנית — מוסיפים תבנית מפתח נפרדת — תמיד משמרת <strong>גם</strong> מידע וגם תלויות. <a href="../04-normalization/#אלגוריתם-הסינתזה-ל-3nf-מכיסוי-קנוני">⤶</a></li>
+</ul>
+<h2 id="אינדקסים--החלטות-מהירות">אינדקסים — החלטות מהירות<a class="headerlink" href="#אינדקסים--החלטות-מהירות" title="Permanent link">&para;</a></h2>
+<ul>
+<li>שאילתת טווח (<code>&lt;, &gt;, between</code>) → <strong>עץ B+</strong> (העלים ממוינים ומקושרים לסריקה סדרתית); גיבוב <strong>לא</strong> מתאים (מפזר ערכים סמוכים לסלים רחוקים). <a href="../05-indexes/#5ב--עצי-b">⤶</a></li>
+<li>איתור לפי ערך מדויק (שוויון) → <strong>גיבוב</strong> — הכי מהיר. <a href="../05-indexes/#5ג--גיבוב-hashing">⤶</a></li>
+<li>כמויות נתונים ענקיות + תנאים מורכבים (<code>AND</code>/<code>OR</code>) → <strong>מפת סיביות</strong> (שורה=ערך, עמודה=רשומה; תנאי מורכב = AND/OR ברמת הסיביות). <a href="../05-indexes/#5ד--מפות-סיביות-bitmap">⤶</a></li>
+<li><strong>ראשי (primary):</strong> הקובץ העיקרי ממוין לפי שדה החיפוש. <strong>משני (secondary):</strong> הקובץ אינו ממוין; אם שדה החיפוש אינו מפתח — תא מצביע לסל מצביעים (bucket). <a href="../05-indexes/#ראשי-מול-משני">⤶</a></li>
+<li><strong>צפוף (dense):</strong> תא לכל <em>ערך</em> (<span class="arithmatex">\(R\)</span> תאים). <strong>דליל (sparse):</strong> תא לכל <em>גוש</em> (<span class="arithmatex">\(R/B\)</span> תאים) — אפשרי <strong>רק</strong> כשהקובץ ממוין לפי שדה החיפוש. <a href="../05-indexes/#צפוף-מול-דליל">⤶</a></li>
+<li>אינדקס רב-רמות = אינדקס דליל מעל אינדקס צפוף, רמה מעל רמה — הרעיון שמאחורי עצי B+. <a href="../05-indexes/#אינדקס-רב-רמות">⤶</a></li>
+<li>עץ B+ עם פרמטר <span class="arithmatex">\(n\)</span>: בצומת שאינו שורש — מצביעים <span class="arithmatex">\(\lceil n/2 \rceil \dots n\)</span>, ערכים אחד פחות; כל ערכי החיפוש מופיעים בעלים; צומת פנימי משמש לניווט בלבד. <a href="../05-indexes/#מבנה-הצומת">⤶</a></li>
+<li>הכנסה שגורמת לעלה לחרוג → <strong>פיצול</strong>: מחלקים לשני עלים ומעלים (copy up) לאב את הערך הקטן ביותר של העלה הימני כמפריד; מפצלים שווה־בשווה אם אפשר, אחרת הימני מקבל יותר. <a href="../05-indexes/#הכנסה-ופיצול">⤶</a></li>
+<li>גיבוב מתרחב: משתמשים ברישא של <span class="arithmatex">\(i\)</span> סיביות (העומק הכללי); טבלת מדריך בגודל <span class="arithmatex">\(2^i\)</span>; סל מלא שעומקו המקומי <span class="arithmatex">\(= i\)</span> ⇒ <strong>מכפילים</strong> את הטבלה; עומק <span class="arithmatex">\(&lt; i\)</span> ⇒ מפצלים <strong>בלי</strong> להכפיל. <a href="../05-indexes/#גיבוב-מתרחב-extendible">⤶</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  חזרה למעלה
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.top", "navigation.indexes", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u05d4\u05d5\u05e2\u05ea\u05e7 \u05dc\u05dc\u05d5\u05d7", "clipboard.copy": "\u05d4\u05e2\u05ea\u05e7\u05d4 \u05dc\u05dc\u05d5\u05d7", "search.result.more.one": "\u05e2\u05d5\u05d3 \u05d0\u05d7\u05d3 \u05d1\u05d3\u05e3 \u05d4\u05d6\u05d4", "search.result.more.other": "\u05e2\u05d5\u05d3 # \u05d1\u05d3\u05e3 \u05d4\u05d6\u05d4", "search.result.none": "\u05d0\u05d9\u05df \u05de\u05e1\u05de\u05db\u05d9\u05dd \u05ea\u05d5\u05d0\u05de\u05d9\u05dd", "search.result.one": "\u05de\u05e1\u05de\u05da1 \u05ea\u05d5\u05d0\u05dd", "search.result.other": "# \u05de\u05e1\u05de\u05da \u05ea\u05d5\u05d0\u05dd", "search.result.placeholder": "\u05d9\u05e9 \u05dc\u05d4\u05e7\u05dc\u05d9\u05d3 \u05db\u05d3\u05d9 \u05dc\u05d4\u05ea\u05d7\u05d9\u05dc \u05dc\u05d7\u05e4\u05e9", "search.result.term.missing": "\u05d7\u05e1\u05e8", "select.version": "\u05d1\u05d7\u05d9\u05e8\u05ea \u05d2\u05e8\u05e1\u05d4"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../assets/katex/katex.min.js"></script>
+      
+        <script src="../assets/katex/contrib/auto-render.min.js"></script>
+      
+        <script src="../assets/katex-init.js"></script>
+      
+    
+  </body>
+</html>

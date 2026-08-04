@@ -1,0 +1,1479 @@
+
+<!doctype html>
+<html lang="he" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://regaj.github.io/20277-exam-pack/04-normalization/">
+      
+      
+        <link rel="prev" href="../03-erd/">
+      
+      
+        <link rel="next" href="../04a-closure-example/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>4 · Normalization — תיכון במודל היחסים - 20277 · מסדי נתונים — ערכת מבחן</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Rubik:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Rubik";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/extra.css">
+    
+      <link rel="stylesheet" href="../assets/katex/katex.min.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#4--normalization--תיכון-במודל-היחסים" class="md-skip">
+          לדלג לתוכן
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="כותרת עליונה">
+    <a href=".." title="20277 · מסדי נתונים — ערכת מבחן" class="md-header__button md-logo" aria-label="20277 · מסדי נתונים — ערכת מבחן" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            20277 · מסדי נתונים — ערכת מבחן
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              4 · Normalization — תיכון במודל היחסים
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="מצב לילה"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="מצב לילה" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="מצב יום"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="מצב יום" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="חיפוש" placeholder="חיפוש" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="חיפוש">
+        
+        <button type="reset" class="md-search__icon md-icon" title="ניקוי" aria-label="ניקוי" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            אתחול חיפוש
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/regaj/20277-exam-pack" title="לעבור אל המאגר" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ניווט" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="20277 · מסדי נתונים — ערכת מבחן" class="md-nav__button md-logo" aria-label="20277 · מסדי נתונים — ערכת מבחן" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    20277 · מסדי נתונים — ערכת מבחן
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/regaj/20277-exam-pack" title="לעבור אל המאגר" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    בית
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-relational-algebra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 · אלגברה רלציונית
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-sql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 · SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-erd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 · ERD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · נרמול
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4 · נרמול
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · Normalization — תיכון במודל היחסים
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · Normalization — תיכון במודל היחסים
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="תוכן העניינים">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      תוכן העניינים
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#4א--תלויות-פונקציונליות-וסגור" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4א · תלויות פונקציונליות וסגור
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4ב--מפתחות-קבילים" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4ב · מפתחות קבילים
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4ג--כיסוי-קנוני-canonical-cover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4ג · כיסוי קנוני (Canonical Cover)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4ד--פירוק-שימור-מידע-ושימור-תלויות" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4ד · פירוק: שימור מידע ושימור תלויות
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4ד · פירוק: שימור מידע ושימור תלויות">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#שימור-מידע-lossless-join" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        שימור מידע (lossless join)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#שימור-תלויות-dependency-preservation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        שימור תלויות (dependency preservation)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4ה--bcnf-boycecodd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4ה · BCNF (Boyce–Codd)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4ה · BCNF (Boyce–Codd)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#אלגוריתם-הפירוק-ל-bcnf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        אלגוריתם הפירוק ל-BCNF
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#דוגמה-מלאה-722" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        דוגמה מלאה (7.22)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4ו--3nf-וההשוואה-ל-bcnf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4ו · 3NF וההשוואה ל-BCNF
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4ו · 3NF וההשוואה ל-BCNF">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#אלגוריתם-הסינתזה-ל-3nf-מכיסוי-קנוני" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        אלגוריתם הסינתזה ל-3NF (מכיסוי קנוני)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#דוגמה-מלאה-726" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        דוגמה מלאה (7.26)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-תרגילים--סדר-קושי-עולה" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ★ תרגילים — סדר קושי עולה
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="★ תרגילים — סדר קושי עולה">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ex1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 5
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#נספחים-לפרק-זה" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        נספחים לפרק זה
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04a-closure-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    סגור של קבוצת תכונות — דוגמה 7.5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04b-closure-algorithm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    האלגוריתם לחישוב סגור — 7.7 + תרגול
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04c-canonical-cover/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    כיסוי קנוני
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-indexes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 · אינדקסים
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    דף מרוכז
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exercises/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    כל התרגילים
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="תוכן העניינים">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      תוכן העניינים
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#4א--תלויות-פונקציונליות-וסגור" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4א · תלויות פונקציונליות וסגור
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4ב--מפתחות-קבילים" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4ב · מפתחות קבילים
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4ג--כיסוי-קנוני-canonical-cover" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4ג · כיסוי קנוני (Canonical Cover)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4ד--פירוק-שימור-מידע-ושימור-תלויות" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4ד · פירוק: שימור מידע ושימור תלויות
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4ד · פירוק: שימור מידע ושימור תלויות">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#שימור-מידע-lossless-join" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        שימור מידע (lossless join)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#שימור-תלויות-dependency-preservation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        שימור תלויות (dependency preservation)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4ה--bcnf-boycecodd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4ה · BCNF (Boyce–Codd)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4ה · BCNF (Boyce–Codd)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#אלגוריתם-הפירוק-ל-bcnf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        אלגוריתם הפירוק ל-BCNF
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#דוגמה-מלאה-722" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        דוגמה מלאה (7.22)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4ו--3nf-וההשוואה-ל-bcnf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4ו · 3NF וההשוואה ל-BCNF
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4ו · 3NF וההשוואה ל-BCNF">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#אלגוריתם-הסינתזה-ל-3nf-מכיסוי-קנוני" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        אלגוריתם הסינתזה ל-3NF (מכיסוי קנוני)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#דוגמה-מלאה-726" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        דוגמה מלאה (7.26)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-תרגילים--סדר-קושי-עולה" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ★ תרגילים — סדר קושי עולה
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="★ תרגילים — סדר קושי עולה">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ex1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 5
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#נספחים-לפרק-זה" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        נספחים לפרק זה
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="4--normalization--תיכון-במודל-היחסים">4 · Normalization — תיכון במודל היחסים<a class="headerlink" href="#4--normalization--תיכון-במודל-היחסים" title="Permanent link">&para;</a></h1>
+<p>מסמך לימוד ותרגול · קורס 20277 · מיושר לספר (פרק 7)</p>
+<div class="admonition note">
+<p class="admonition-title">הרעיון בגדול</p>
+<p>מטרת הנרמול: לתכנן תבניות <strong>ללא כפילויות מיותרות</strong> ואנומליות עדכון, תוך שמירה על כל המידע ועל היכולת לבדוק את כל האילוצים. הכלים: תלויות פונקציונליות (מבטאות את האילוצים), סגור ומפתחות (מזהים מבנה), וצורות נורמליות BCNF/3NF (קריטריון לאיכות הפירוק).</p>
+<p>לתרגול מעמיק של סגור וכיסוי קנוני יש מסמכים נפרדים; כאן נסקור אותם בקצרה ונתמקד בפירוקים וב-BCNF/3NF.</p>
+</div>
+<h2 id="4א--תלויות-פונקציונליות-וסגור">4א · תלויות פונקציונליות וסגור<a class="headerlink" href="#4א--תלויות-פונקציונליות-וסגור" title="Permanent link">&para;</a></h2>
+<p>תלות <span class="arithmatex">\(X \to Y\)</span> אומרת: כל שתי שורות שמסכימות על <span class="arithmatex">\(X\)</span> חייבות להסכים גם על <span class="arithmatex">\(Y\)</span>. היא <strong>טריוויאלית</strong> אם <span class="arithmatex">\(Y \subseteq X\)</span>.</p>
+<p><strong>סגור של קבוצת תכונות</strong> <span class="arithmatex">\(X^+\)</span> = כל התכונות ש-<span class="arithmatex">\(X\)</span> קובע. האלגוריתם: מתחילים מ-<span class="arithmatex">\(X\)</span>, וכל תלות <span class="arithmatex">\(Y \to Z\)</span> ש-<span class="arithmatex">\(Y \subseteq\)</span> הצרור מוסיפה את <span class="arithmatex">\(Z\)</span>, עד שאין מה להוסיף.</p>
+<div class="admonition warning">
+<p class="admonition-title">המלכודת מספר 1</p>
+<p>כדי להפעיל <span class="arithmatex">\(Y \to Z\)</span> צריך את <strong>כל</strong> <span class="arithmatex">\(Y\)</span> בצרור, לא רק תכונה אחת ממנו. והחץ עובד רק בכיוון אחד — אף פעם לא מסיקים את אגף שמאל מאגף ימין.</p>
+</div>
+<h2 id="4ב--מפתחות-קבילים">4ב · מפתחות קבילים<a class="headerlink" href="#4ב--מפתחות-קבילים" title="Permanent link">&para;</a></h2>
+<p><span class="arithmatex">\(X\)</span> הוא <strong>superkey</strong> אם <span class="arithmatex">\(X^+ =\)</span> כל התבנית. הוא <strong>candidate key</strong> אם הוא superkey מינימלי (הסרת תכונה כלשהי הורסת זאת).</p>
+<div class="admonition success">
+<p class="admonition-title">קיצורי דרך למציאת מפתחות</p>
+<ul>
+<li>תכונה שלא מופיעה באגף ימין של אף תלות — חייבת להיות ב<strong>כל</strong> מפתח קביל.</li>
+<li>אם קבוצה כבר מפתח — אין טעם לבדוק קבוצות שמכילות אותה (הן superkeys, לא candidates).</li>
+</ul>
+</div>
+<h2 id="4ג--כיסוי-קנוני-canonical-cover">4ג · כיסוי קנוני (Canonical Cover)<a class="headerlink" href="#4ג--כיסוי-קנוני-canonical-cover" title="Permanent link">&para;</a></h2>
+<p><span class="arithmatex">\(F_c\)</span> הוא הגרסה הרזה של <span class="arithmatex">\(F\)</span>: שקולה לה (<span class="arithmatex">\(F_c^+ = F^+\)</span>), בלי תכונות עודפות, בלי שני אגפי שמאל זהים. האלגוריתם: <strong>מאחדים</strong> אגפי שמאל זהים, ומסירים <strong>תכונות עודפות</strong> (שמאל וימין) — חוזרים עד יציבות.</p>
+<ul>
+<li><strong>עודפת שמאל</strong> ב-<span class="arithmatex">\(X \to Y\)</span>: אם <span class="arithmatex">\(Y \subseteq (X - A)^+\)</span> (תחת כל <span class="arithmatex">\(F_c\)</span>) → <span class="arithmatex">\(A\)</span> עודפת.</li>
+<li><strong>עודפת ימין</strong> ב-<span class="arithmatex">\(X \to Y\)</span>: מסירים את <span class="arithmatex">\(B\)</span> ומחשבים <span class="arithmatex">\(X^+\)</span>; אם <span class="arithmatex">\(B \in X^+\)</span> → <span class="arithmatex">\(B\)</span> עודפת.</li>
+</ul>
+<p>הכיסוי הקנוני הוא נקודת הפתיחה של אלגוריתם הפירוק ל-3NF (4ו), אז חשוב לחשב אותו נכון.</p>
+<h2 id="4ד--פירוק-שימור-מידע-ושימור-תלויות">4ד · פירוק: שימור מידע ושימור תלויות<a class="headerlink" href="#4ד--פירוק-שימור-מידע-ושימור-תלויות" title="Permanent link">&para;</a></h2>
+<p>כשמפרקים תבנית <span class="arithmatex">\(R\)</span> לכמה תבניות, שתי תכונות רצויות:</p>
+<h3 id="שימור-מידע-lossless-join">שימור מידע (lossless join)<a class="headerlink" href="#שימור-מידע-lossless-join" title="Permanent link">&para;</a></h3>
+<p>הפירוק לא "מאבד" מידע: הצירוף הטבעי של התבניות מחזיר בדיוק את <span class="arithmatex">\(R\)</span>, בלי שורות מזויפות.</p>
+<div class="admonition success">
+<p class="admonition-title">הקריטריון (לפירוק לשתי תבניות בלבד!)</p>
+<p>פירוק של <span class="arithmatex">\(R\)</span> ל-<span class="arithmatex">\(\{R_1, R_2\}\)</span> משמר מידע אם"ם מתקיים לפחות אחד:</p>
+<p><span class="arithmatex">\((R_1 \cap R_2) \to R_1\)</span>  או  <span class="arithmatex">\((R_1 \cap R_2) \to R_2\)</span></p>
+<p>כלומר: <strong>התכונות המשותפות חייבות להיות superkey של לפחות אחת</strong> משתי התבניות. הקריטריון תקף רק לפירוק ל-2 תבניות; לפירוק ל-3+ בודקים שלב-שלב.</p>
+</div>
+<p><strong>דוגמה:</strong> <span class="arithmatex">\(R=(A,B,C)\)</span> עם <span class="arithmatex">\(A \to B\)</span>, פירוק ל-<span class="arithmatex">\(\{(A,B), (A,C)\}\)</span>. החיתוך הוא <span class="arithmatex">\(\{A\}\)</span>, ו-<span class="arithmatex">\(A \to AB\)</span> (מפתח של הראשונה) → <strong>משמר מידע</strong>. לעומת זאת פירוק ל-<span class="arithmatex">\(\{(A,B), (B,C)\}\)</span>: החיתוך <span class="arithmatex">\(\{B\}\)</span>, ו-<span class="arithmatex">\(B^+ = \{B\}\)</span> אינו מפתח של אף תבנית → <strong>מאבד מידע</strong>.</p>
+<h3 id="שימור-תלויות-dependency-preservation">שימור תלויות (dependency preservation)<a class="headerlink" href="#שימור-תלויות-dependency-preservation" title="Permanent link">&para;</a></h3>
+<p>אפשר לבדוק את <strong>כל</strong> התלויות המקוריות על התבניות שלאחר הפירוק, <em>בלי</em> לצרף אותן חזרה. פורמלית: אם <span class="arithmatex">\(F_i\)</span> הוא הצמצום של <span class="arithmatex">\(F\)</span> לתבנית <span class="arithmatex">\(R_i\)</span> (התלויות מ-<span class="arithmatex">\(F^+\)</span> שכל תכונותיהן ב-<span class="arithmatex">\(R_i\)</span>), אז הפירוק משמר תלויות אם"ם:</p>
+<div class="arithmatex">\[(F_1 \cup \dots \cup F_k)^+ = F^+\]</div>
+<p>כלל אצבע מעשי: כל תלות מקורית "מכוסה" אם כל תכונותיה נמצאות יחד באחת התבניות (או נובעת מהצמצומים).</p>
+<h2 id="4ה--bcnf-boycecodd">4ה · BCNF (Boyce–Codd)<a class="headerlink" href="#4ה--bcnf-boycecodd" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">ההגדרה</p>
+<p><span class="arithmatex">\(R\)</span> היא ב-BCNF אם עבור <strong>כל</strong> תלות לא-טריוויאלית <span class="arithmatex">\(X \to Y\)</span> ב-<span class="arithmatex">\(F^+\)</span>, אגף שמאל <span class="arithmatex">\(X\)</span> הוא <strong>superkey</strong> של <span class="arithmatex">\(R\)</span>.</p>
+<p>במילים: כל תלות לא-טריוויאלית היא "תלות במפתח". מספיק לבדוק את התלויות ב-<span class="arithmatex">\(F\)</span> (או בכיסוי קנוני) — אם כולן מקיימות, כל <span class="arithmatex">\(F^+\)</span> מקיים.</p>
+</div>
+<h3 id="אלגוריתם-הפירוק-ל-bcnf">אלגוריתם הפירוק ל-BCNF<a class="headerlink" href="#אלגוריתם-הפירוק-ל-bcnf" title="Permanent link">&para;</a></h3>
+<p>מוצאים תלות <span class="arithmatex">\(X \to Y\)</span> שמפרה את BCNF (<span class="arithmatex">\(X\)</span> אינו superkey), ומפרקים:</p>
+<div class="arithmatex">\[R_1 = X \cup Y \quad ; \quad R_2 = R - Y\]</div>
+<p>הפירוק משמר מידע (החיתוך הוא <span class="arithmatex">\(X\)</span>, שהוא מפתח של <span class="arithmatex">\(R_1\)</span>). ממשיכים לפרק כל תבנית שעדיין מפרה, עד שכולן ב-BCNF.</p>
+<h3 id="דוגמה-מלאה-722">דוגמה מלאה (7.22)<a class="headerlink" href="#דוגמה-מלאה-722" title="Permanent link">&para;</a></h3>
+<div class="arithmatex">\[R = (A,B,C,D,E) \quad F = \{ C \to ABE, AB \to D, BD \to E \}\]</div>
+<p>המפתח הקביל היחיד הוא <span class="arithmatex">\(\{C\}\)</span>. התלות <span class="arithmatex">\(AB \to D\)</span> מפרה BCNF (<span class="arithmatex">\(AB\)</span> אינו מפתח). מפרקים לפיה:</p>
+<div class="arithmatex">\[R_1 = (A,B,D) \quad ; \quad R_2 = (A,B,C,E)\]</div>
+<p><span class="arithmatex">\(R_1\)</span> ב-BCNF (התלות היחידה עליה, <span class="arithmatex">\(AB \to D\)</span>, היא תלות במפתח). על <span class="arithmatex">\(R_2\)</span> חלה <span class="arithmatex">\(AB \to E\)</span> שאינה תלות במפתח — מפרה. מפרקים שוב:</p>
+<div class="arithmatex">\[R_{21} = (A,B,E) \quad ; \quad R_{22} = (A,B,C)\]</div>
+<p>שתיהן ב-BCNF (<span class="arithmatex">\(AB\)</span> מפתח של <span class="arithmatex">\(R_{21}\)</span>, <span class="arithmatex">\(C\)</span> מפתח של <span class="arithmatex">\(R_{22}\)</span>). הפירוק הושלם.</p>
+<div class="admonition warning">
+<p class="admonition-title">העובדה החשובה ביותר על BCNF</p>
+<p>אלגוריתם הפירוק ל-BCNF <strong>תמיד משמר מידע</strong>, אבל <strong>לא תמיד משמר תלויות</strong>. יש תבניות שאין להן פירוק BCNF שהוא גם משמר-מידע וגם משמר-תלויות. זו בדיוק הסיבה שקיים 3NF.</p>
+</div>
+<h2 id="4ו--3nf-וההשוואה-ל-bcnf">4ו · 3NF וההשוואה ל-BCNF<a class="headerlink" href="#4ו--3nf-וההשוואה-ל-bcnf" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">ההגדרה</p>
+<p><span class="arithmatex">\(R\)</span> היא ב-3NF אם עבור כל תלות לא-טריוויאלית <span class="arithmatex">\(X \to Y\)</span> ב-<span class="arithmatex">\(F^+\)</span>, מתקיים <strong>לפחות אחד</strong>:</p>
+<ol>
+<li><span class="arithmatex">\(X \to Y\)</span> טריוויאלית, או</li>
+<li><span class="arithmatex">\(X\)</span> הוא superkey של <span class="arithmatex">\(R\)</span> (כמו ב-BCNF), או</li>
+<li>כל תכונה <span class="arithmatex">\(A\)</span> ב-<span class="arithmatex">\(Y - X\)</span> מוכלת ב<strong>מפתח קביל כלשהו</strong> של <span class="arithmatex">\(R\)</span> (תכונה ראשית / prime).</li>
+</ol>
+<p>התנאי השלישי הוא ה<strong>הקלה</strong> ש-BCNF לא מתירה. לכן: כל תבנית ב-BCNF היא גם ב-3NF, אבל יש תבניות ב-3NF שאינן ב-BCNF.</p>
+</div>
+<h3 id="אלגוריתם-הסינתזה-ל-3nf-מכיסוי-קנוני">אלגוריתם הסינתזה ל-3NF (מכיסוי קנוני)<a class="headerlink" href="#אלגוריתם-הסינתזה-ל-3nf-מכיסוי-קנוני" title="Permanent link">&para;</a></h3>
+<p>נתון כיסוי קנוני <span class="arithmatex">\(F_c\)</span>:</p>
+<ol>
+<li>אתחל <span class="arithmatex">\(D = \emptyset\)</span>.</li>
+<li>לכל תלות <span class="arithmatex">\(f_i = (X \to Y)\)</span> ב-<span class="arithmatex">\(F_c\)</span>: צור תבנית עם התכונות <span class="arithmatex">\(X \cup Y\)</span>, והוסף ל-<span class="arithmatex">\(D\)</span> — אלא אם כבר יש ב-<span class="arithmatex">\(D\)</span> תבנית שמכילה תכונות אלה.</li>
+<li>אם אף תבנית ב-<span class="arithmatex">\(D\)</span> לא מכילה מפתח קביל של <span class="arithmatex">\(R\)</span>, הוסף תבנית עם תכונות של מפתח קביל אחד.</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">העובדה החשובה ביותר על 3NF</p>
+<p>אלגוריתם הסינתזה <strong>תמיד משמר גם מידע וגם תלויות</strong>, וכל התבניות בו לפחות ב-3NF. זה היתרון על פני פירוק BCNF.</p>
+</div>
+<h3 id="דוגמה-מלאה-726">דוגמה מלאה (7.26)<a class="headerlink" href="#דוגמה-מלאה-726" title="Permanent link">&para;</a></h3>
+<div class="arithmatex">\[R = (A,B,C,D,E) \quad F = \{ C \to ABE, AB \to D, BD \to E \}\]</div>
+<p>כיסוי קנוני: ב-<span class="arithmatex">\(C \to ABE\)</span> התכונה <span class="arithmatex">\(E\)</span> עודפת מימין (כי <span class="arithmatex">\(C \to AB \to D\)</span>, ו-<span class="arithmatex">\(BD \to E\)</span> נותנים <span class="arithmatex">\(C \to E\)</span>). אז:</p>
+<div class="arithmatex">\[F_c = \{ C \to AB, AB \to D, BD \to E \}\]</div>
+<p>תבנית לכל תלות:</p>
+<div class="highlight"><pre><span></span><code>R1=(A,B,C) R2=(A,B,D) R3=(B,D,E)
+</code></pre></div>
+<p>המפתח הקביל <span class="arithmatex">\(\{C\}\)</span> כלול ב-<span class="arithmatex">\(R_1\)</span>, אז אין צורך להוסיף תבנית מפתח. זהו הפירוק הסופי — והפעם כל התבניות אף יצאו ב-BCNF.</p>
+<div class="admonition abstract">
+<p class="admonition-title">הטרייד-אוף שכל השאלות סובבות סביבו</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>BCNF</th>
+<th>3NF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>דרישה</strong></td>
+<td>אגף שמאל של כל תלות = superkey</td>
+<td>גם, או שאגף ימין הוא תכונה ראשית</td>
+</tr>
+<tr>
+<td><strong>כפילויות</strong></td>
+<td>נקי יותר</td>
+<td>מעט יותר יתירות</td>
+</tr>
+<tr>
+<td><strong>שימור מידע</strong></td>
+<td>תמיד</td>
+<td>תמיד</td>
+</tr>
+<tr>
+<td><strong>שימור תלויות</strong></td>
+<td>לא תמיד</td>
+<td><strong>תמיד</strong></td>
+</tr>
+</tbody>
+</table>
+<p>בקצרה: <strong>BCNF נקי יותר אבל לפעמים מאבד תלויות; 3NF שומר הכל אבל מרשה קצת יותר יתירות.</strong></p>
+</div>
+<details class="question">
+<summary>שאלה למחשבה: תבנית עם תלות <span class="arithmatex">\(X \to A\)</span> ש-<span class="arithmatex">\(X\)</span> אינו מפתח — מתי היא בכל זאת 3NF?</summary>
+<p>כאשר <span class="arithmatex">\(A\)</span> היא תכונה ראשית — כלומר <span class="arithmatex">\(A\)</span> מוכלת באיזשהו מפתח קביל של התבנית. אז התנאי השלישי של 3NF מתקיים, גם אם <span class="arithmatex">\(X\)</span> אינו מפתח (וזה בדיוק המצב שבו התבנית 3NF אבל לא BCNF).</p>
+</details>
+<h2 id="-תרגילים--סדר-קושי-עולה">★ תרגילים — סדר קושי עולה<a class="headerlink" href="#-תרגילים--סדר-קושי-עולה" title="Permanent link">&para;</a></h2>
+<h3 id="ex1">תרגיל 1<a class="headerlink" href="#ex1" title="Permanent link">&para;</a></h3>
+<p><em>קל · סגור ומפתח</em></p>
+<p><span class="arithmatex">\(R=(A,B,C,D)\)</span>, <span class="arithmatex">\(F=\{ A \to B, B \to C, C \to D \}\)</span>. חשב את <span class="arithmatex">\(A^+\)</span>. האם <span class="arithmatex">\(A\)</span> מפתח?</p>
+<details class="tip">
+<summary>רמז</summary>
+<p>עקוב אחר השרשרת <span class="arithmatex">\(A \to B \to C \to D\)</span>.</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<p><strong><span class="arithmatex">\(A^+ = \{A,B,C,D\} = R\)</span> → כן, <span class="arithmatex">\(A\)</span> מפתח (ואף candidate key יחיד).</strong></p>
+</details>
+<h3 id="ex2">תרגיל 2<a class="headerlink" href="#ex2" title="Permanent link">&para;</a></h3>
+<p><em>בינוני · כל המפתחות הקבילים</em></p>
+<p><span class="arithmatex">\(R=(A,B,C,D)\)</span>, <span class="arithmatex">\(F=\{ AB \to C, C \to D, D \to A \}\)</span>. מצא את כל המפתחות הקבילים.</p>
+<details class="tip">
+<summary>רמז</summary>
+<p><span class="arithmatex">\(B\)</span> לא מופיע באף אגף ימין → חייב להיות בכל מפתח. בדוק אילו תכונות בודדות, יחד עם <span class="arithmatex">\(B\)</span>, סוגרות ל-<span class="arithmatex">\(R\)</span>.</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<p><span class="arithmatex">\(B\)</span> חובה בכל מפתח. בודקים:</p>
+<ul>
+<li><span class="arithmatex">\((AB)^+ = \{A,B,C,D\}\)</span> ✓ (AB→C, C→D)</li>
+<li><span class="arithmatex">\((BC)^+ = \{A,B,C,D\}\)</span> ✓ (C→D, D→A)</li>
+<li><span class="arithmatex">\((BD)^+ = \{A,B,C,D\}\)</span> ✓ (D→A, AB→C)</li>
+</ul>
+<p><strong>שלושה מפתחות קבילים: <span class="arithmatex">\(\{AB\}, \{BC\}, \{BD\}\)</span>.</strong></p>
+</details>
+<h3 id="ex3">תרגיל 3<a class="headerlink" href="#ex3" title="Permanent link">&para;</a></h3>
+<p><em>בינוני · בדיקת שימור מידע</em></p>
+<p>לכל אחד — האם הפירוק לשתי התבניות משמר מידע?</p>
+<p>(א) <span class="arithmatex">\(R=(A,B,C)\)</span>, <span class="arithmatex">\(F=\{ A \to B \}\)</span>, פירוק ל-<span class="arithmatex">\(\{(A,B), (B,C)\}\)</span>.<br />
+(ב) <span class="arithmatex">\(R=(A,B,C,D)\)</span>, <span class="arithmatex">\(F=\{ A \to B, A \to C \}\)</span>, פירוק ל-<span class="arithmatex">\(\{(A,B,C), (A,D)\}\)</span>.</p>
+<details class="tip">
+<summary>רמז</summary>
+<p>מצא את החיתוך, ובדוק אם הוא superkey של אחת התבניות.</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<p>(א) חיתוך <span class="arithmatex">\(\{B\}\)</span>. <span class="arithmatex">\(B^+ = \{B\}\)</span> — אינו מפתח של אף תבנית. <strong>מאבד מידע.</strong></p>
+<p>(ב) חיתוך <span class="arithmatex">\(\{A\}\)</span>. <span class="arithmatex">\(A^+ \supseteq \{A,B,C\}\)</span> = <span class="arithmatex">\((A,B,C)\)</span> → <span class="arithmatex">\(A\)</span> מפתח של התבנית הראשונה. <strong>משמר מידע.</strong></p>
+</details>
+<h3 id="ex4">תרגיל 4<a class="headerlink" href="#ex4" title="Permanent link">&para;</a></h3>
+<p><em>קשה · פירוק ל-BCNF</em></p>
+<p><span class="arithmatex">\(R=(A,B,C)\)</span>, <span class="arithmatex">\(F=\{ AB \to C, C \to A \}\)</span>. מצא מפתחות, קבע אם ב-BCNF, ואם לא — פרק.</p>
+<details class="tip">
+<summary>רמז</summary>
+<p><span class="arithmatex">\(B\)</span> בכל מפתח. בדוק <span class="arithmatex">\(\{AB\}\)</span> ו-<span class="arithmatex">\(\{BC\}\)</span>. אחר כך בדוק אם <span class="arithmatex">\(C \to A\)</span> היא תלות במפתח.</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<p>מפתחות קבילים: <span class="arithmatex">\(\{AB\}\)</span> ו-<span class="arithmatex">\(\{BC\}\)</span> (שניהם superkeys מינימליים). התלות <span class="arithmatex">\(C \to A\)</span>: <span class="arithmatex">\(C^+ = \{A,C\} \neq R\)</span> → <span class="arithmatex">\(C\)</span> אינו superkey → <strong>מפרה BCNF</strong>. מפרקים לפי <span class="arithmatex">\(C \to A\)</span>:</p>
+<div class="highlight"><pre><span></span><code>R1 = (A,C)  R2 = (B,C)
+</code></pre></div>
+<p><strong>שתיהן ב-BCNF.</strong></p>
+<p>שים לב: הפירוק הזה <strong>אינו משמר תלויות</strong> — את <span class="arithmatex">\(AB \to C\)</span> אי אפשר לבדוק על אף אחת מהתבניות. זו בדיוק הסיבה שלפעמים מעדיפים 3NF.</p>
+</details>
+<h3 id="ex5">תרגיל 5<a class="headerlink" href="#ex5" title="Permanent link">&para;</a></h3>
+<p><em>קשה · סינתזה ל-3NF</em></p>
+<p><span class="arithmatex">\(R=(A,B,C,D)\)</span>, <span class="arithmatex">\(F=\{ A \to B, C \to D \}\)</span>. בצע פירוק משמר-מידע ומשמר-תלויות שכל תבניותיו לפחות ב-3NF.</p>
+<details class="tip">
+<summary>רמז</summary>
+<p><span class="arithmatex">\(F\)</span> כבר כיסוי קנוני. צור תבנית לכל תלות, ואז בדוק אם מפתח קביל כלול באחת מהן.</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<p>כיסוי קנוני: <span class="arithmatex">\(F_c = \{ A \to B, C \to D \}\)</span>. תבנית לכל תלות:</p>
+<div class="highlight"><pre><span></span><code>R1=(A,B) R2=(C,D)
+</code></pre></div>
+<p>המפתח הקביל של <span class="arithmatex">\(R\)</span> הוא <span class="arithmatex">\(\{A,C\}\)</span> (כי <span class="arithmatex">\((AC)^+ = R\)</span>, ואף אחת מהן לבדה לא). הוא <strong>לא</strong> כלול ב-<span class="arithmatex">\(R_1\)</span> או ב-<span class="arithmatex">\(R_2\)</span>, אז מוסיפים תבנית מפתח:</p>
+<div class="highlight"><pre><span></span><code>R1=(A,B) R2=(C,D) R3=(A,C)
+</code></pre></div>
+<p><strong>הפירוק הסופי: <span class="arithmatex">\(\{(A,B), (C,D), (A,C)\}\)</span> — משמר מידע ותלויות, וכל התבניות ב-3NF.</strong></p>
+</details>
+<div class="admonition success">
+<p class="admonition-title">סיכום נקודות המפתח</p>
+<ul>
+<li>סגור: להפעיל תלות צריך את כל אגף שמאל; החץ בכיוון אחד.</li>
+<li>מפתח קביל = superkey מינימלי; תכונה שלא באף אגף ימין ⇐ בכל מפתח.</li>
+<li>שימור מידע (2 תבניות): החיתוך הוא superkey של אחת מהן.</li>
+<li>שימור תלויות: כל תלות מקורית ניתנת לבדיקה בלי צירוף.</li>
+<li>BCNF: אגף שמאל של כל תלות = superkey. תמיד משמר מידע, לא תמיד תלויות.</li>
+<li>3NF: מקל — אגף ימין ראשי מותר. סינתזה מכיסוי קנוני משמרת מידע <em>ותלויות</em>.</li>
+</ul>
+</div>
+<h2 id="נספחים-לפרק-זה">נספחים לפרק זה<a class="headerlink" href="#נספחים-לפרק-זה" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../04a-closure-example/">סגור של קבוצת תכונות — דוגמה 7.5</a></li>
+<li><a href="../04b-closure-algorithm/">האלגוריתם לחישוב סגור — דוגמה 7.7 + תרגול</a></li>
+<li><a href="../04c-canonical-cover/">כיסוי קנוני</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  חזרה למעלה
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.top", "navigation.indexes", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u05d4\u05d5\u05e2\u05ea\u05e7 \u05dc\u05dc\u05d5\u05d7", "clipboard.copy": "\u05d4\u05e2\u05ea\u05e7\u05d4 \u05dc\u05dc\u05d5\u05d7", "search.result.more.one": "\u05e2\u05d5\u05d3 \u05d0\u05d7\u05d3 \u05d1\u05d3\u05e3 \u05d4\u05d6\u05d4", "search.result.more.other": "\u05e2\u05d5\u05d3 # \u05d1\u05d3\u05e3 \u05d4\u05d6\u05d4", "search.result.none": "\u05d0\u05d9\u05df \u05de\u05e1\u05de\u05db\u05d9\u05dd \u05ea\u05d5\u05d0\u05de\u05d9\u05dd", "search.result.one": "\u05de\u05e1\u05de\u05da1 \u05ea\u05d5\u05d0\u05dd", "search.result.other": "# \u05de\u05e1\u05de\u05da \u05ea\u05d5\u05d0\u05dd", "search.result.placeholder": "\u05d9\u05e9 \u05dc\u05d4\u05e7\u05dc\u05d9\u05d3 \u05db\u05d3\u05d9 \u05dc\u05d4\u05ea\u05d7\u05d9\u05dc \u05dc\u05d7\u05e4\u05e9", "search.result.term.missing": "\u05d7\u05e1\u05e8", "select.version": "\u05d1\u05d7\u05d9\u05e8\u05ea \u05d2\u05e8\u05e1\u05d4"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../assets/katex/katex.min.js"></script>
+      
+        <script src="../assets/katex/contrib/auto-render.min.js"></script>
+      
+        <script src="../assets/katex-init.js"></script>
+      
+    
+  </body>
+</html>

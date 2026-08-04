@@ -1,0 +1,1527 @@
+
+<!doctype html>
+<html lang="he" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://regaj.github.io/20277-exam-pack/01-relational-algebra/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../02-sql/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>1 · אלגברה רלציונית - 20277 · מסדי נתונים — ערכת מבחן</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Rubik:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Rubik";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/extra.css">
+    
+      <link rel="stylesheet" href="../assets/katex/katex.min.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="rtl" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1--relational-algebra" class="md-skip">
+          לדלג לתוכן
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="כותרת עליונה">
+    <a href=".." title="20277 · מסדי נתונים — ערכת מבחן" class="md-header__button md-logo" aria-label="20277 · מסדי נתונים — ערכת מבחן" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            20277 · מסדי נתונים — ערכת מבחן
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1 · אלגברה רלציונית
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="מצב לילה"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="מצב לילה" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="מצב יום"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="מצב יום" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="חיפוש" placeholder="חיפוש" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="חיפוש">
+        
+        <button type="reset" class="md-search__icon md-icon" title="ניקוי" aria-label="ניקוי" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            אתחול חיפוש
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/regaj/20277-exam-pack" title="לעבור אל המאגר" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ניווט" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="20277 · מסדי נתונים — ערכת מבחן" class="md-nav__button md-logo" aria-label="20277 · מסדי נתונים — ערכת מבחן" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    20277 · מסדי נתונים — ערכת מבחן
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/regaj/20277-exam-pack" title="לעבור אל המאגר" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    בית
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 · אלגברה רלציונית
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 · אלגברה רלציונית
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="תוכן העניינים">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      תוכן העניינים
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1א--אופרטורים-בסיסיים-σ-π-ופעולות-קבוצה" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1א · אופרטורים בסיסיים: σ, π, ופעולות קבוצה
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1א · אופרטורים בסיסיים: σ, π, ופעולות קבוצה">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#בחירה--σ-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        בחירה — σ (selection)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#הטלה--π-projection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        הטלה — π (projection)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#הרכבה-σ-ו-π-יחד" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        הרכבה: σ ו-π יחד
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#פעולות-קבוצה-----" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        פעולות קבוצה: ∪ , ∩ , −
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#מכפלה-קרטזית---cartesian-product" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        מכפלה קרטזית — × (cartesian product)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1ב--צירוף--ושינוי-שם-ρ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1ב · צירוף (⋈) ושינוי שם (ρ)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1ב · צירוף (⋈) ושינוי שם (ρ)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#צירוף-טבעי---natural-join" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        צירוף טבעי — ⋈ (natural join)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#שינוי-שם--ρ-rename" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        שינוי שם — ρ (rename)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1ג--מפתחות-superkey--candidate--primary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1ג · מפתחות: superkey / candidate / primary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1ד--תבניות-מתקדמות-חילוק--ו-self-join" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1ד · תבניות מתקדמות: חילוק (÷) ו-self-join
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1ד · תבניות מתקדמות: חילוק (÷) ו-self-join">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#חילוק---division-שאילתות-לכל--for-all" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        חילוק — ÷ (division): שאילתות "לכל / for all"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#self-join--הפרש-שאילתות-מקסימום--מינימום" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Self-join + הפרש: שאילתות "מקסימום / מינימום"
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-תרגילים--סדר-קושי-עולה" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ★ תרגילים — סדר קושי עולה
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="★ תרגילים — סדר קושי עולה">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ex1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 5
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 6
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-sql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 · SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-erd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 · ERD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · נרמול
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4 · נרמול
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-normalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · Normalization — תיכון במודל היחסים
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04a-closure-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    סגור של קבוצת תכונות — דוגמה 7.5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04b-closure-algorithm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    האלגוריתם לחישוב סגור — 7.7 + תרגול
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04c-canonical-cover/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    כיסוי קנוני
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-indexes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 · אינדקסים
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    דף מרוכז
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exercises/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    כל התרגילים
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="תוכן העניינים">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      תוכן העניינים
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1א--אופרטורים-בסיסיים-σ-π-ופעולות-קבוצה" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1א · אופרטורים בסיסיים: σ, π, ופעולות קבוצה
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1א · אופרטורים בסיסיים: σ, π, ופעולות קבוצה">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#בחירה--σ-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        בחירה — σ (selection)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#הטלה--π-projection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        הטלה — π (projection)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#הרכבה-σ-ו-π-יחד" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        הרכבה: σ ו-π יחד
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#פעולות-קבוצה-----" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        פעולות קבוצה: ∪ , ∩ , −
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#מכפלה-קרטזית---cartesian-product" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        מכפלה קרטזית — × (cartesian product)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1ב--צירוף--ושינוי-שם-ρ" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1ב · צירוף (⋈) ושינוי שם (ρ)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1ב · צירוף (⋈) ושינוי שם (ρ)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#צירוף-טבעי---natural-join" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        צירוף טבעי — ⋈ (natural join)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#שינוי-שם--ρ-rename" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        שינוי שם — ρ (rename)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1ג--מפתחות-superkey--candidate--primary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1ג · מפתחות: superkey / candidate / primary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1ד--תבניות-מתקדמות-חילוק--ו-self-join" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1ד · תבניות מתקדמות: חילוק (÷) ו-self-join
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1ד · תבניות מתקדמות: חילוק (÷) ו-self-join">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#חילוק---division-שאילתות-לכל--for-all" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        חילוק — ÷ (division): שאילתות "לכל / for all"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#self-join--הפרש-שאילתות-מקסימום--מינימום" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Self-join + הפרש: שאילתות "מקסימום / מינימום"
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-תרגילים--סדר-קושי-עולה" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ★ תרגילים — סדר קושי עולה
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="★ תרגילים — סדר קושי עולה">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ex1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 5
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ex6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        תרגיל 6
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="1--relational-algebra">1 · Relational Algebra<a class="headerlink" href="#1--relational-algebra" title="Permanent link">&para;</a></h1>
+<p>אלגברה של יחסים · מסמך לימוד ותרגול · קורס 20277 · מיושר לסימוני הספר (פרק 2)</p>
+<div class="admonition note">
+<p class="admonition-title">הרעיון בגדול</p>
+<p>אלגברה של יחסים היא "שפת החישוב" של בסיסי הנתונים: אוסף של <strong>אופרטורים שכל אחד מקבל יחס (טבלה) ומחזיר יחס</strong>. מכיוון שהתוצאה היא תמיד יחס, אפשר <em>להרכיב</em> אותם — פלט של אחד הופך לקלט של הבא — וכך לבנות שאילתות מורכבות מפעולות פשוטות. זו הבסיס התיאורטי מאחורי SQL.</p>
+</div>
+<h2 id="1א--אופרטורים-בסיסיים-σ-π-ופעולות-קבוצה">1א · אופרטורים בסיסיים: σ, π, ופעולות קבוצה<a class="headerlink" href="#1א--אופרטורים-בסיסיים-σ-π-ופעולות-קבוצה" title="Permanent link">&para;</a></h2>
+<h3 id="בחירה--σ-selection">בחירה — σ (selection)<a class="headerlink" href="#בחירה--σ-selection" title="Permanent link">&para;</a></h3>
+<p>פעולה אונרית (על יחס יחיד) שבוחרת <strong>שורות</strong> המקיימות תנאי לוגי. סימון:</p>
+<div class="arithmatex">\[\sigma_{\text{condition}}(R)\]</div>
+<p>התנאי יכול להיות תנאי בסיסי (השוואת תכונה לקבוע, או תכונה לתכונה) או צירוף שלהם ב-<span class="arithmatex">\(\land\)</span> (and), <span class="arithmatex">\(\lor\)</span> (or), <span class="arithmatex">\(\neg\)</span> (not). התכונות בתנאי חייבות להיות מתבנית היחס.</p>
+<p><strong>דוגמה:</strong> כל הצמחים מסוג "עץ פרי" בבסיס הגינון:</p>
+<div class="arithmatex">\[\sigma_{\text{p\_type}=\text{'עץ פרי'}}(\text{plant})\]</div>
+<p><strong>דוגמה עם תנאי מורכב:</strong> אתרים בחיפה שסוגם מגורים:</p>
+<div class="arithmatex">\[\sigma_{\text{city}=\text{'haifa'} \land \text{site\_type}=\text{'residential'}}(\text{site})\]</div>
+<h3 id="הטלה--π-projection">הטלה — π (projection)<a class="headerlink" href="#הטלה--π-projection" title="Permanent link">&para;</a></h3>
+<p>פעולה אונרית שבוחרת <strong>עמודות</strong> (לפי רשימת תכונות). סימון:</p>
+<div class="arithmatex">\[\pi_{A_1,\dots,A_k}(R)\]</div>
+<div class="admonition warning">
+<p class="admonition-title">נקודה קריטית: הטלה מסלקת כפילויות</p>
+<p>התוצאה היא <strong>יחס</strong>, ולכן אין בה שורות חוזרות. אם הקרנת רק על <span class="arithmatex">\(\text{p\_type}\)</span>, כל סוג יופיע פעם אחת — גם אם ביחס המקורי היו מאה צמחים מאותו סוג. זה מקור נפוץ מאוד לטעויות בספירה.</p>
+</div>
+<p><strong>דוגמה:</strong> רשימת שמות הסוגים השונים של הצמחים:</p>
+<div class="arithmatex">\[\pi_{\text{p\_type}}(\text{plant})\]</div>
+<h3 id="הרכבה-σ-ו-π-יחד">הרכבה: σ ו-π יחד<a class="headerlink" href="#הרכבה-σ-ו-π-יחד" title="Permanent link">&para;</a></h3>
+<p>מכיוון שכל פעולה מחזירה יחס, מרכיבים אותן. <strong>שמות</strong> האתרים בחיפה:</p>
+<div class="arithmatex">\[\pi_{\text{sname}}(\sigma_{\text{city}=\text{'haifa'}}(\text{site}))\]</div>
+<p>שים לב לסדר: בוחרים קודם את השורות (σ בפנים), ואז מקרינים את העמודה (π בחוץ). זה יעיל יותר — מצמצמים שורות לפני שמטפלים בעמודות.</p>
+<h3 id="פעולות-קבוצה-----">פעולות קבוצה: ∪ , ∩ , −<a class="headerlink" href="#פעולות-קבוצה-----" title="Permanent link">&para;</a></h3>
+<p>שלוש פעולות בינריות מתורת הקבוצות: <span class="arithmatex">\(\cup\)</span> (איחוד/union), <span class="arithmatex">\(\cap\)</span> (חיתוך/intersection), <span class="arithmatex">\(-\)</span> (הפרש/difference).</p>
+<div class="admonition abstract">
+<p class="admonition-title">התנאי: יחסים תואמים (compatible relations)</p>
+<p>אפשר להפעיל את שלושתן <strong>רק</strong> על שני יחסים <strong>תואמים</strong> — כלומר בעלי אותה דרגה (מספר עמודות זהה) ותחומי תכונות זהים בהתאמה. אחרת התוצאה לא תהיה יחס תקין.</p>
+<p>טריק שימושי: <span class="arithmatex">\(\pi\)</span> מאפשרת "ליישר" שני יחסים לאותה תבנית לפני פעולת קבוצה.</p>
+</div>
+<p><strong>דוגמה (הפרש):</strong> משרות שלא נמצא להן אף מועמד מתאים — כל המשרות פחות אלה שכן מופיעות ב-<span class="arithmatex">\(\text{qualified}\)</span>:</p>
+<div class="arithmatex">\[\pi_{\text{j\_no}}(\text{job}) - \pi_{\text{j\_no}}(\text{qualified})\]</div>
+<p>שים לב שהקרנו את שני האגפים ל-<span class="arithmatex">\((\text{j\_no})\)</span> קודם — כדי שיהיו תואמים.</p>
+<details class="question">
+<summary>שאלה למחשבה: האם σ, π ופעולות הקבוצה יכולות אי-פעם להגדיל את התבנית?</summary>
+<p>לא. σ, ∪, ∩, − מחזירות יחס באותה תבנית של הארגומנטים, ו-π מחזירה תבנית <em>חלקית</em>. אף הרכבה שלהן לא יכולה להוסיף עמודה שלא הייתה. כדי להרחיב תבנית (לצרף עמודות משני יחסים) צריך <strong>מכפלה קרטזית או צירוף</strong> — נושא 1ב.</p>
+</details>
+<h3 id="מכפלה-קרטזית---cartesian-product">מכפלה קרטזית — × (cartesian product)<a class="headerlink" href="#מכפלה-קרטזית---cartesian-product" title="Permanent link">&para;</a></h3>
+<p>פעולה בינרית שמייצרת את <strong>כל השרשורים</strong> האפשריים של שורה מ-<span class="arithmatex">\(R\)</span> עם שורה מ-<span class="arithmatex">\(S\)</span>. אם ל-<span class="arithmatex">\(R\)</span> יש <span class="arithmatex">\(n_r\)</span> שורות ו-<span class="arithmatex">\(k\)</span> עמודות, ול-<span class="arithmatex">\(S\)</span> יש <span class="arithmatex">\(n_s\)</span> שורות ו-<span class="arithmatex">\(m\)</span> עמודות, לתוצאה יש <span class="arithmatex">\(n_r \cdot n_s\)</span> שורות ו-<span class="arithmatex">\(k+m\)</span> עמודות.</p>
+<p>לבדה × כמעט אף פעם לא מה שרוצים — היא יוצרת המון שורות חסרות משמעות. היא שימושית רק בשילוב עם σ (וזה בדיוק מה שצירוף עושה — נושא 1ב).</p>
+<h2 id="1ב--צירוף--ושינוי-שם-ρ">1ב · צירוף (⋈) ושינוי שם (ρ)<a class="headerlink" href="#1ב--צירוף--ושינוי-שם-ρ" title="Permanent link">&para;</a></h2>
+<h3 id="צירוף-טבעי---natural-join">צירוף טבעי — ⋈ (natural join)<a class="headerlink" href="#צירוף-טבעי---natural-join" title="Permanent link">&para;</a></h3>
+<p>הפעולה השימושית ביותר. <span class="arithmatex">\(R \bowtie S\)</span> משרשרת שורות מ-<span class="arithmatex">\(R\)</span> ו-<span class="arithmatex">\(S\)</span> ש<strong>מסכימות על כל התכונות המשותפות</strong>, ומשאירה עותק יחיד של כל תכונה משותפת. פורמלית, צירוף טבעי = מכפלה קרטזית + בחירה על שוויון בעמודות המשותפות + הטלה שמסלקת את העמודה הכפולה.</p>
+<p><strong>דוגמה:</strong> שם כל עובד יחד עם מנהל המחלקה שלו, כאשר <span class="arithmatex">\(\text{emp}(\text{eid}, \text{ename}, \text{dept})\)</span> ו-<span class="arithmatex">\(\text{dept}(\text{dept}, \text{mgr})\)</span> חולקים את <span class="arithmatex">\(\text{dept}\)</span>:</p>
+<div class="arithmatex">\[\pi_{\text{ename},\text{mgr}}(\text{emp} \bowtie \text{dept})\]</div>
+<h3 id="שינוי-שם--ρ-rename">שינוי שם — ρ (rename)<a class="headerlink" href="#שינוי-שם--ρ-rename" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex">\(\rho_S(R)\)</span> נותן ליחס <span class="arithmatex">\(R\)</span> שם חדש <span class="arithmatex">\(S\)</span> (ואפשר גם לשנות שמות עמודות). זה חיוני כשצריכים <strong>שני עותקים של אותו יחס</strong> באותו ביטוי — למשל בצירוף עצמי (self-join).</p>
+<div class="admonition warning">
+<p class="admonition-title">מלכודת ה-collision של הצירוף הטבעי ⚠️ (הכי חשוב בנושא הזה)</p>
+<p>צירוף טבעי משווה על <strong>כל</strong> התכונות בעלות אותו שם. אם לשני יחסים יש שם עמודה משותף <em>שלא התכוונת שיושווה</em>, תקבל תוצאה שגויה.</p>
+<p><strong>דוגמה מהחומר:</strong> <span class="arithmatex">\(\text{site}(\text{sno}, \text{sname}, \text{city}, \text{sid})\)</span> ו-<span class="arithmatex">\(\text{supervisor}(\text{sid}, \text{sname}, \text{city}, \text{email})\)</span>. שניהם חולקים <span class="arithmatex">\(\text{sid}\)</span>, אבל גם <span class="arithmatex">\(\text{sname}\)</span> ו-<span class="arithmatex">\(\text{city}\)</span>! צירוף טבעי ישיר <span class="arithmatex">\(\text{site} \bowtie \text{supervisor}\)</span> ידרוש בטעות ש<em>שם האתר = שם המפקח</em> ו<em>עיר האתר = עיר המפקח</em> — שטות.</p>
+<p><strong>הפתרון:</strong> הקרן (π) קודם רק את התכונה שרצית לצרף עליה. למשל, כדי לצרף לפי <span class="arithmatex">\(\text{sid}\)</span> בלבד:</p>
+<div class="arithmatex">\[\text{supervisor} \bowtie \pi_{\text{sid}}(\sigma_{\text{city}=\text{'beer sheva'}}(\text{site}))\]</div>
+<p>הכלל: כשיש יותר מעמודה משותפת אחת, <strong>תמיד</strong> הקרן קודם לתכונות שאתה באמת צריך, לפני הצירוף.</p>
+</div>
+<details class="question">
+<summary>שאלה למחשבה: מה קורה אם ל-R ו-S אין אף עמודה משותפת?</summary>
+<p>אז <span class="arithmatex">\(R \bowtie S\)</span> מתנוון ל<strong>מכפלה קרטזית</strong> <span class="arithmatex">\(R \times S\)</span> — אין תנאי שוויון להשוות עליו, אז כל שורה מצטרפת לכל שורה.</p>
+</details>
+<h2 id="1ג--מפתחות-superkey--candidate--primary">1ג · מפתחות: superkey / candidate / primary<a class="headerlink" href="#1ג--מפתחות-superkey--candidate--primary" title="Permanent link">&para;</a></h2>
+<p>שלוש רמות, וחשוב לא לבלבל ביניהן:</p>
+<ul>
+<li><strong>Superkey:</strong> קבוצת תכונות ש<strong>קובעת ייחודית</strong> כל שורה — אין שתי שורות שונות עם אותם ערכים בקבוצה. (מותר שיהיו בה תכונות מיותרות.)</li>
+<li><strong>Candidate key (מפתח קביל):</strong> superkey <strong>מינימלי</strong> — אם תסיר ממנו תכונה כלשהי, הוא כבר לא superkey. ליחס יכולים להיות כמה מפתחות קבילים.</li>
+<li><strong>Primary key (מפתח ראשי):</strong> מפתח קביל <em>אחד</em> שנבחר לייצג את היחס.</li>
+</ul>
+<div class="admonition success">
+<p class="admonition-title">ההיררכיה במשפט אחד</p>
+<p>כל primary key הוא candidate key, וכל candidate key הוא superkey — אבל לא להפך. candidate key = superkey בלי שומן.</p>
+</div>
+<p><strong>דוגמה:</strong> ב-<span class="arithmatex">\(\text{supervisor}(\text{sid}, \text{sname}, \text{city}, \text{email})\)</span>, נניח ש-<span class="arithmatex">\(\text{sid}\)</span> ייחודי וגם <span class="arithmatex">\(\text{email}\)</span> ייחודי. אז:</p>
+<ul>
+<li>candidate keys: <span class="arithmatex">\(\{\text{sid}\}\)</span> וגם <span class="arithmatex">\(\{\text{email}\}\)</span> (שניים!).</li>
+<li><span class="arithmatex">\(\{\text{sid}, \text{city}\}\)</span> הוא superkey — אבל לא candidate key (יש בו תכונה מיותרת, <span class="arithmatex">\(\text{city}\)</span>).</li>
+<li>נבחר את <span class="arithmatex">\(\{\text{sid}\}\)</span> להיות primary key.</li>
+</ul>
+<details class="question">
+<summary>שאלה למחשבה: ההבדל בין "מפתח מורכב" ל"כמה מפתחות קבילים"?</summary>
+<p><strong>מפתח מורכב (composite):</strong> candidate key <em>אחד</em> שמורכב מכמה תכונות יחד (למשל <span class="arithmatex">\(\{\text{sno}, \text{eid}\}\)</span> ב-<span class="arithmatex">\(\text{audit}\)</span> — צריך את שתיהן כדי לזהות שורה). <strong>כמה מפתחות קבילים:</strong> כמה קבוצות <em>נפרדות</em>, שכל אחת לבדה מספיקה (כמו <span class="arithmatex">\(\{\text{sid}\}\)</span> ו-<span class="arithmatex">\(\{\text{email}\}\)</span> למעלה). אל תבלבל — composite הוא "וגם", multiple candidates הוא "או".</p>
+</details>
+<h2 id="1ד--תבניות-מתקדמות-חילוק--ו-self-join">1ד · תבניות מתקדמות: חילוק (÷) ו-self-join<a class="headerlink" href="#1ד--תבניות-מתקדמות-חילוק--ו-self-join" title="Permanent link">&para;</a></h2>
+<h3 id="חילוק---division-שאילתות-לכל--for-all">חילוק — ÷ (division): שאילתות "לכל / for all"<a class="headerlink" href="#חילוק---division-שאילתות-לכל--for-all" title="Permanent link">&para;</a></h3>
+<p>החילוק עונה על שאלות מהצורה "מצא X ש<strong>מקושר לכל</strong> Y". אם <span class="arithmatex">\(R\)</span> בתבנית <span class="arithmatex">\((X, Y)\)</span> ו-<span class="arithmatex">\(S\)</span> בתבנית <span class="arithmatex">\((Y)\)</span>, אז <span class="arithmatex">\(R \div S\)</span> בתבנית <span class="arithmatex">\((X)\)</span>, ומכיל כל ערך <span class="arithmatex">\(x\)</span> כך ש<strong>לכל</strong> <span class="arithmatex">\(y\)</span> ב-<span class="arithmatex">\(S\)</span> מתקיים <span class="arithmatex">\((x, y) \in R\)</span>.</p>
+<p><strong>דוגמה עם נתונים.</strong> נניח <span class="arithmatex">\(\text{works\_on}(\text{eid}, \text{pid})\)</span> = מי עובד על איזה פרויקט, ו-<span class="arithmatex">\(\text{project}(\text{pid})\)</span> = כל הפרויקטים. "מצא עובדים שעובדים על <em>כל</em> הפרויקטים":</p>
+<div class="arithmatex">\[\pi_{\text{eid},\text{pid}}(\text{works\_on}) \div \pi_{\text{pid}}(\text{project})\]</div>
+<p>works_on</p>
+<table>
+<thead>
+<tr>
+<th>eid</th>
+<th>pid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>P1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>P2</td>
+</tr>
+</tbody>
+</table>
+<p>project</p>
+<table>
+<thead>
+<tr>
+<th>pid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+</tr>
+<tr>
+<td>P2</td>
+</tr>
+</tbody>
+</table>
+<p>התוצאה (÷)</p>
+<table>
+<thead>
+<tr>
+<th>eid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>עובד 1 ועובד 3 מקושרים לשני הפרויקטים; עובד 2 רק ל-P1, ולכן נופל.</p>
+<p>ב-SQL אותה שאילתה מבוטאת ב-<code>double NOT EXISTS</code> או ב-<code>EXCEPT</code> — נראה בנושא 2.</p>
+<h3 id="self-join--הפרש-שאילתות-מקסימום--מינימום">Self-join + הפרש: שאילתות "מקסימום / מינימום"<a class="headerlink" href="#self-join--הפרש-שאילתות-מקסימום--מינימום" title="Permanent link">&para;</a></h3>
+<p>אין באלגברה אופרטור <code>MAX</code>. הטריק: מצא קודם את כל האיברים ש<strong>יש</strong> מישהו גדול מהם, ואז חסר אותם מהכול — מה שנשאר הוא המקסימום.</p>
+<p><strong>דוגמה:</strong> העובד(ים) עם השכר הגבוה ביותר ב-<span class="arithmatex">\(\text{emp}(\text{eid}, \text{ename}, \text{salary})\)</span>. יוצרים שני עותקים ב-ρ ומשווים:</p>
+<div class="arithmatex">\[\text{not\_max} \leftarrow \pi_{\text{e1.eid}}(\sigma_{\text{e1.salary} &lt; \text{e2.salary}}(\rho_{\text{e1}}(\text{emp}) \times \rho_{\text{e2}}(\text{emp})))\]</div>
+<div class="arithmatex">\[\text{answer} \leftarrow \pi_{\text{eid}}(\text{emp}) - \text{not\_max}\]</div>
+<p><span class="arithmatex">\(\text{not\_max}\)</span> = כל עובד שקיים עובד אחר עם שכר גבוה ממנו. מה שנשאר אחרי החיסור = מי שאף אחד לא גבוה ממנו = בעל(י) השכר המקסימלי.</p>
+<details class="question">
+<summary>שאלה למחשבה: למה צריך את ρ (שני העותקים)?</summary>
+<p>כי אנחנו משווים את היחס <em>לעצמו</em> — כל שורה מול כל שורה אחרת. בלי לתת שני שמות (<span class="arithmatex">\(\text{e1}\)</span>, <span class="arithmatex">\(\text{e2}\)</span>) לא היינו יכולים להבחין ב-<span class="arithmatex">\(\sigma\)</span> בין "השכר של השורה הזאת" ל"השכר של השורה ההיא". ה-ρ נותן לנו שתי "זהויות" נפרדות לאותו יחס.</p>
+</details>
+<h2 id="-תרגילים--סדר-קושי-עולה">★ תרגילים — סדר קושי עולה<a class="headerlink" href="#-תרגילים--סדר-קושי-עולה" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>סכימה לכל התרגילים:</p>
+<div class="highlight"><pre><span></span><code>emp(eid, ename, dept, salary)   dept(dept, mgr, budget)   project(pid, pname)   works_on(eid, pid)
+</code></pre></div>
+<p>נסה כל תרגיל לבד. אם נתקעת — פתח קודם את הרמז, ורק אז את הפתרון.</p>
+</div>
+<h3 id="ex1">תרגיל 1<a class="headerlink" href="#ex1" title="Permanent link">&para;</a></h3>
+<p><em>קל · σ + π</em></p>
+<p>מצא את שמות העובדים במחלקה <span class="arithmatex">\(\text{'Sales'}\)</span>.</p>
+<details class="tip">
+<summary>רמז</summary>
+<p>קודם בחירת השורות (σ) על המחלקה, ואז הטלה (π) על השם.</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<p><strong><span class="arithmatex">\(\pi_{\text{ename}}(\sigma_{\text{dept}=\text{'Sales'}}(\text{emp}))\)</span></strong></p>
+</details>
+<h3 id="ex2">תרגיל 2<a class="headerlink" href="#ex2" title="Permanent link">&para;</a></h3>
+<p><em>קל–בינוני · תנאי מורכב</em></p>
+<p>שמות העובדים במחלקת <span class="arithmatex">\(\text{'IT'}\)</span> שמשתכרים יותר מ-10000.</p>
+<details class="tip">
+<summary>רמז</summary>
+<p>שני תנאים ב-σ מחוברים ב-<span class="arithmatex">\(\land\)</span>.</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<p><strong><span class="arithmatex">\(\pi_{\text{ename}}(\sigma_{\text{dept}=\text{'IT'} \land \text{salary}&gt;10000}(\text{emp}))\)</span></strong></p>
+</details>
+<h3 id="ex3">תרגיל 3<a class="headerlink" href="#ex3" title="Permanent link">&para;</a></h3>
+<p><em>בינוני · צירוף</em></p>
+<p>לכל עובד, שמו ושם המנהל של המחלקה שלו.</p>
+<details class="tip">
+<summary>רמז</summary>
+<p><span class="arithmatex">\(\text{emp}\)</span> ו-<span class="arithmatex">\(\text{dept}\)</span> חולקים את <span class="arithmatex">\(\text{dept}\)</span> — צרף עליו, ואז הקרן.</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<p><strong><span class="arithmatex">\(\pi_{\text{ename},\text{mgr}}(\text{emp} \bowtie \text{dept})\)</span></strong></p>
+<p>כאן הצירוף הטבעי בטוח, כי העמודה המשותפת היחידה היא <span class="arithmatex">\(\text{dept}\)</span> — בדיוק זו שרוצים.</p>
+</details>
+<h3 id="ex4">תרגיל 4<a class="headerlink" href="#ex4" title="Permanent link">&para;</a></h3>
+<p><em>בינוני · שרשרת צירופים</em></p>
+<p>שמות העובדים שעובדים על הפרויקט ששמו <span class="arithmatex">\(\text{'Alpha'}\)</span>.</p>
+<details class="tip">
+<summary>רמז</summary>
+<p>קודם צמצם את <span class="arithmatex">\(\text{project}\)</span> ל-Alpha (σ), ואז צרף עם <span class="arithmatex">\(\text{works\_on}\)</span> (משותף: <span class="arithmatex">\(\text{pid}\)</span>), ואז עם <span class="arithmatex">\(\text{emp}\)</span> (משותף: <span class="arithmatex">\(\text{eid}\)</span>).</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<p><strong><span class="arithmatex">\(\pi_{\text{ename}}(\text{emp} \bowtie (\text{works\_on} \bowtie \sigma_{\text{pname}=\text{'Alpha'}}(\text{project})))\)</span></strong></p>
+<p>אפשר גם בלי הצמצום המוקדם, אבל צמצום קודם יעיל יותר.</p>
+</details>
+<h3 id="ex5">תרגיל 5<a class="headerlink" href="#ex5" title="Permanent link">&para;</a></h3>
+<p><em>קשה · חילוק (for all)</em></p>
+<p>שמות העובדים שעובדים על <strong>כל</strong> הפרויקטים.</p>
+<details class="tip">
+<summary>רמז</summary>
+<p>זו שאילתת "לכל" → חילוק. חלק את <span class="arithmatex">\(\pi_{\text{eid},\text{pid}}(\text{works\_on})\)</span> ב-<span class="arithmatex">\(\pi_{\text{pid}}(\text{project})\)</span>, ואז צרף חזרה ל-<span class="arithmatex">\(\text{emp}\)</span> כדי לקבל שמות.</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<p><strong><span class="arithmatex">\(\pi_{\text{ename}}(\text{emp} \bowtie (\pi_{\text{eid},\text{pid}}(\text{works\_on}) \div \pi_{\text{pid}}(\text{project})))\)</span></strong></p>
+<p>החילוק מחזיר את ה-<span class="arithmatex">\(\text{eid}\)</span>-ים שמכסים את כל הפרויקטים; הצירוף עם <span class="arithmatex">\(\text{emp}\)</span> מתרגם אותם לשמות.</p>
+</details>
+<h3 id="ex6">תרגיל 6<a class="headerlink" href="#ex6" title="Permanent link">&para;</a></h3>
+<p><em>קשה · self-join + הפרש (max)</em></p>
+<p>שם העובד(ים) בעל(י) השכר הגבוה ביותר.</p>
+<details class="tip">
+<summary>רמז</summary>
+<p>מצא קודם את ה-<span class="arithmatex">\(\text{eid}\)</span>-ים שיש מישהו עם שכר גבוה מהם (self-join עם ρ), חסר אותם מכל ה-<span class="arithmatex">\(\text{eid}\)</span>-ים, ואז צרף ל-<span class="arithmatex">\(\text{emp}\)</span> לשם.</p>
+</details>
+<details class="success">
+<summary>פתרון</summary>
+<p><span class="arithmatex">\(\text{not\_max} \leftarrow \pi_{\text{e1.eid}}(\sigma_{\text{e1.salary} &lt; \text{e2.salary}}(\rho_{\text{e1}}(\text{emp}) \times \rho_{\text{e2}}(\text{emp})))\)</span></p>
+<p><span class="arithmatex">\(\text{max\_ids} \leftarrow \pi_{\text{eid}}(\text{emp}) - \text{not\_max}\)</span></p>
+<p><strong><span class="arithmatex">\(\text{answer} \leftarrow \pi_{\text{ename}}(\text{emp} \bowtie \text{max\_ids})\)</span></strong></p>
+<p>אם יש כמה עובדים עם אותו שכר מקסימלי — כולם יופיעו, וזה נכון.</p>
+</details>
+<div class="admonition success">
+<p class="admonition-title">סיכום נקודות המפתח</p>
+<ul>
+<li>π מסלקת כפילויות — היזהר בספירות.</li>
+<li>פעולות קבוצה דורשות יחסים תואמים — הקרן קודם ליישור.</li>
+<li>צירוף טבעי משווה על <em>כל</em> העמודות המשותפות — הקרן קודם כדי למנוע collision.</li>
+<li>candidate key = superkey מינימלי; composite ("וגם") ≠ מספר candidates ("או").</li>
+<li>"לכל" → חילוק (÷); "מקסימום/מינימום" → self-join עם ρ ואז הפרש.</li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  חזרה למעלה
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.top", "navigation.indexes", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u05d4\u05d5\u05e2\u05ea\u05e7 \u05dc\u05dc\u05d5\u05d7", "clipboard.copy": "\u05d4\u05e2\u05ea\u05e7\u05d4 \u05dc\u05dc\u05d5\u05d7", "search.result.more.one": "\u05e2\u05d5\u05d3 \u05d0\u05d7\u05d3 \u05d1\u05d3\u05e3 \u05d4\u05d6\u05d4", "search.result.more.other": "\u05e2\u05d5\u05d3 # \u05d1\u05d3\u05e3 \u05d4\u05d6\u05d4", "search.result.none": "\u05d0\u05d9\u05df \u05de\u05e1\u05de\u05db\u05d9\u05dd \u05ea\u05d5\u05d0\u05de\u05d9\u05dd", "search.result.one": "\u05de\u05e1\u05de\u05da1 \u05ea\u05d5\u05d0\u05dd", "search.result.other": "# \u05de\u05e1\u05de\u05da \u05ea\u05d5\u05d0\u05dd", "search.result.placeholder": "\u05d9\u05e9 \u05dc\u05d4\u05e7\u05dc\u05d9\u05d3 \u05db\u05d3\u05d9 \u05dc\u05d4\u05ea\u05d7\u05d9\u05dc \u05dc\u05d7\u05e4\u05e9", "search.result.term.missing": "\u05d7\u05e1\u05e8", "select.version": "\u05d1\u05d7\u05d9\u05e8\u05ea \u05d2\u05e8\u05e1\u05d4"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../assets/katex/katex.min.js"></script>
+      
+        <script src="../assets/katex/contrib/auto-render.min.js"></script>
+      
+        <script src="../assets/katex-init.js"></script>
+      
+    
+  </body>
+</html>
