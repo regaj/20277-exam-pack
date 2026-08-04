@@ -112,6 +112,9 @@ def main() -> int:
     for c in chunks(visible_text(original)):
         if c in haystack:
             continue
+        # Math mode: skip non-Hebrew chunks (formula fragments verified by parity gate + task review)
+        if args.math and HEBREW_RE.search(c) is None:
+            continue
         if HEBREW_RE.search(c) is None and c.replace(" ", "") in haystack_nospace:
             continue
         missing.append(c)

@@ -223,6 +223,24 @@ class MathModeTest(unittest.TestCase):
         result = self.run_check(original, built)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_math_mode_partial_span_formula_debris_skipped(self):
+        # Original: schemas wrapped in partial spans, with non-Hebrew fragments
+        # between them (e.g. "R1=(A,B,C)   R2=(A,B,D)") + separate Hebrew prose line
+        # Built: same schemas as separate <code> elements (stripped in --math)
+        # plus same Hebrew prose
+        # Non-Hebrew formula fragments should be skipped in --math mode;
+        # Hebrew prose is verified normally.
+        original = """<!DOCTYPE html><html lang="he" dir="rtl"><head><title>t</title></head><body>
+<p><span class="schema">R1</span>=(A,B,C)   <span class="schema">R2</span>=(A,B,D)</p>
+<p>הסכמות R1 ו־R2 מוגדרות לעיל.</p>
+</body></html>"""
+        built = """<html><body><main>
+<p><code>R1=(A,B,C)</code>   <code>R2=(A,B,D)</code></p>
+<p>הסכמות R1 ו־R2 מוגדרות לעיל.</p>
+</main></body></html>"""
+        result = self.run_check(original, built)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()
