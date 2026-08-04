@@ -4,6 +4,14 @@
   direction: ltr;
   unicode-bidi: isolate;
 }
+/* KaTeX/arithmatex נוסחאות: אותו עיקרון — בלי זה ה-bidi של הדפדפן הופך
+   סדר איברים ברמה העליונה (למשל א ← ב או א − ב) כשהעמוד dir="rtl" */
+.md-typeset .arithmatex,
+.md-typeset .katex,
+.md-typeset .katex-display {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
 .md-typeset pre > code {
   display: block;
   text-align: left;
