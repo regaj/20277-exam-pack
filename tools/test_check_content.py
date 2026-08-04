@@ -195,6 +195,34 @@ class MathModeTest(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("parity", result.stdout.lower())
 
+    def test_math_mode_schema_div_converted_to_math_passes(self):
+        # Original: <div class="schema">employee(eid, ename)</div> + Hebrew prose
+        # Built: same prose + content as <span class="arithmatex">
+        original = """<!DOCTYPE html><html lang="he" dir="rtl"><head><title>t</title></head><body>
+<p>הסכמה יחסית למעמד עובדים:</p>
+<div class="schema">employee(eid, ename)</div>
+</body></html>"""
+        built = """<html><body><main>
+<p>הסכמה יחסית למעמד עובדים:</p>
+<p><span class="arithmatex">\\(\\text{employee}(\\text{eid}, \\text{ename})\\)</span></p>
+</main></body></html>"""
+        result = self.run_check(original, built)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_math_mode_schema_span_kept_as_code_passes(self):
+        # Original: <span class="schema">R1=(A,B,C)</span> + Hebrew prose
+        # Built: same prose + content wrapped in <code> inside <pre>
+        original = """<!DOCTYPE html><html lang="he" dir="rtl"><head><title>t</title></head><body>
+<p>סכמת היחס R1 מוגדרת כך:</p>
+<span class="schema">R1=(A,B,C)</span>
+</body></html>"""
+        built = """<html><body><main>
+<p>סכמת היחס R1 מוגדרת כך:</p>
+<pre><code>R1=(A,B,C)</code></pre>
+</main></body></html>"""
+        result = self.run_check(original, built)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

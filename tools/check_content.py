@@ -14,7 +14,7 @@ from pathlib import Path
 MIN_CHUNK = 15  # קטעים קצרים מזה הם רעש (מספרים, סימנים)
 HEBREW_RE = re.compile(r"[א-ת]")  # קטע עם אות עברית = פרוזה — השוואה מחמירה בלבד
 
-EXPR_SPAN_RE = re.compile(r'<span class="expr[^"]*">.*?</span>', re.S)
+EXPR_SPAN_RE = re.compile(r'<(span|div) class="(?:expr|schema)[^"]*">.*?</\1>', re.S)
 MATH_SPAN_RE = re.compile(r'<(span|div) class="arithmatex">.*?</\1>', re.S)
 CODE_RE = re.compile(r"<code[^>]*>.*?</code>", re.S)
 
@@ -89,7 +89,7 @@ def main() -> int:
 
     parity_failed = False
     if args.math:
-        orig_exprs = len(re.findall(r'<span class="expr[^"]*"', original))
+        orig_exprs = len(re.findall(r'<(?:span|div) class="(?:expr|schema)[^"]*"', original))
         built_math = len(re.findall(r'class="arithmatex"', built))
         built_code = len(re.findall(r"<code[\s>]", built))
         parity_failed = built_math + built_code < orig_exprs
