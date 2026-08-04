@@ -148,5 +148,53 @@ class CheckContentTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
 
+MATH_ORIGINAL = """<!DOCTYPE html><html lang="he" dir="rtl"><head><title>t</title></head><body>
+<p>אופרטור הבחירה <span class="expr">σ<sub>dept</sub>(emp)</span> בוחר שורות מן היחס.</p>
+<p>ההטלה <span class="expr">π_a(R)</span> בוחרת עמודות לפי רשימה נתונה.</p>
+</body></html>"""
+
+MATH_BUILT_OK = """<html><body><main>
+<p>אופרטור הבחירה <span class="arithmatex">\\(\\sigma_{\\text{dept}}(\\text{emp})\\)</span> בוחר שורות מן היחס.</p>
+<p>ההטלה <span class="arithmatex">\\(\\pi_a(R)\\)</span> בוחרת עמודות לפי רשימה נתונה.</p>
+</main></body></html>"""
+
+MATH_BUILT_PROSE_MISSING = """<html><body><main>
+<p>אופרטור הבחירה <span class="arithmatex">\\(\\sigma_{\\text{dept}}(\\text{emp})\\)</span> בוחר שורות מן היחס.</p>
+</main></body></html>"""
+
+MATH_BUILT_EXPR_VANISHED = """<html><body><main>
+<p>אופרטור הבחירה <span class="arithmatex">\\(\\sigma_{\\text{dept}}(\\text{emp})\\)</span> בוחר שורות מן היחס.</p>
+<p>ההטלה  בוחרת עמודות לפי רשימה נתונה.</p>
+</main></body></html>"""
+
+
+class MathModeTest(unittest.TestCase):
+    def run_check(self, original: str, built: str, math: bool = True):
+        with tempfile.TemporaryDirectory() as d:
+            orig = Path(d) / "orig.html"
+            page = Path(d) / "built.html"
+            orig.write_text(original, encoding="utf-8")
+            page.write_text(built, encoding="utf-8")
+            cmd = [sys.executable, str(SCRIPT)]
+            if math:
+                cmd.append("--math")
+            cmd += [str(orig), str(page)]
+            return subprocess.run(cmd, capture_output=True, text=True)
+
+    def test_math_mode_converted_page_passes(self):
+        result = self.run_check(MATH_ORIGINAL, MATH_BUILT_OK)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_math_mode_still_catches_missing_prose(self):
+        result = self.run_check(MATH_ORIGINAL, MATH_BUILT_PROSE_MISSING)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("ההטלה", result.stdout)
+
+    def test_math_mode_parity_catches_vanished_expression(self):
+        result = self.run_check(MATH_ORIGINAL, MATH_BUILT_EXPR_VANISHED)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("parity", result.stdout.lower())
+
+
 if __name__ == "__main__":
     unittest.main()

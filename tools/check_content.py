@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """בודק שלמות תוכן: כל קטע טקסט נראה בדף המקור חייב להופיע בעמוד הבנוי.
 
-שימוש: check_content.py <original.html> <built.html>
+שימוש: check_content.py [--math] <original.html> <built.html>
 יוצא 0 אם הכול נמצא; 1 + הדפסת הקטעים החסרים אחרת.
 """
+import argparse
 import html
 import re
 import sys
@@ -12,6 +13,10 @@ from pathlib import Path
 
 MIN_CHUNK = 15  # קטעים קצרים מזה הם רעש (מספרים, סימנים)
 HEBREW_RE = re.compile(r"[א-ת]")  # קטע עם אות עברית = פרוזה — השוואה מחמירה בלבד
+
+EXPR_SPAN_RE = re.compile(r'<span class="expr[^"]*">.*?</span>', re.S)
+MATH_SPAN_RE = re.compile(r'<(span|div) class="arithmatex">.*?</\1>', re.S)
+CODE_RE = re.compile(r"<code[^>]*>.*?</code>", re.S)
 
 
 def strip_invisible(raw: str) -> str:
@@ -53,6 +58,17 @@ def normalize(s: str) -> str:
     return s.strip()
 
 
+def strip_expressions_original(raw: str) -> str:
+    """מצב --math: תוכן ביטויי expr במקור מוחרג מההשוואה (הומר למתמטיקה)."""
+    return EXPR_SPAN_RE.sub(" ", raw)
+
+
+def strip_math_built(raw: str) -> str:
+    """מצב --math: תוכן מתמטי/קוד בעמוד הבנוי מוחרג סימטרית."""
+    raw = MATH_SPAN_RE.sub(" ", raw)
+    return CODE_RE.sub(" ", raw)
+
+
 def chunks(text: str):
     for line in text.splitlines():
         line = normalize(line)
@@ -61,11 +77,30 @@ def chunks(text: str):
 
 
 def main() -> int:
-    if len(sys.argv) != 3:
-        print(__doc__)
-        return 2
-    original = Path(sys.argv[1]).read_text(encoding="utf-8")
-    built = Path(sys.argv[2]).read_text(encoding="utf-8")
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("original")
+    ap.add_argument("built")
+    ap.add_argument("--math", action="store_true",
+                    help="עמוד שהומר למתמטיקה: החרגת ביטויים + בדיקת parity")
+    args = ap.parse_args()
+
+    original = Path(args.original).read_text(encoding="utf-8")
+    built = Path(args.built).read_text(encoding="utf-8")
+
+    parity_failed = False
+    if args.math:
+        orig_exprs = len(re.findall(r'<span class="expr[^"]*"', original))
+        built_math = len(re.findall(r'class="arithmatex"', built))
+        built_code = len(re.findall(r"<code[\s>]", built))
+        parity_failed = built_math + built_code < orig_exprs
+        if parity_failed:
+            print(f"✗ parity: במקור {orig_exprs} ביטויים, בעמוד הבנוי רק "
+                  f"{built_math} מתמטיים + {built_code} קוד")
+        else:
+            print(f"parity: {orig_exprs} ביטויי מקור ≤ {built_math} מתמטיים + {built_code} קוד")
+        original = strip_expressions_original(original)
+        built = strip_math_built(built)
+
     haystack = normalize(visible_text(built))
     # נפילה חזרה בלי רווחים כלל: מכסה פיצול טוקנים ע"י הדגשת תחביר
     # (Pygments וכו') שמכניס/מזיז רווחים בין תגיות סמוכות בלי רווח אמיתי במקור.
@@ -84,6 +119,8 @@ def main() -> int:
         print(f"חסרים {len(missing)} קטעים:")
         for c in missing:
             print(f"  ✗ {c}")
+        return 1
+    if parity_failed:
         return 1
     print("✓ כל התוכן נמצא בעמוד הבנוי")
     return 0
