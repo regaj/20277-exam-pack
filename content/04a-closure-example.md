@@ -1,38 +1,38 @@
 # סגור של קבוצת תכונות — דוגמה 7.5
 
-מריצים את אלגוריתם הסגור על כל תת-קבוצה של התכונות בתבנית `Emp`
+מריצים את אלגוריתם הסגור על כל תת-קבוצה של התכונות בתבנית $\text{Emp}$
 
-**התבנית:** `Emp = (employee_id, dept_no, manager)`
+**התבנית:** $\text{Emp} = (\text{employee\_id}, \text{dept\_no}, \text{manager})$
 
-**התלויות:** `employee_id → dept_no`  ו־  `dept_no → manager`
+**התלויות:** $\text{employee\_id} \to \text{dept\_no}$  ו־  $\text{dept\_no} \to \text{manager}$
 
-הרעיון בכל שורה זהה: מתחילים מהתכונות שב־X (הצרור ההתחלתי), וכל תלות `Y → Z` ש־Y כבר בצרור מוסיפה את Z. ממשיכים עד שאי אפשר להוסיף עוד.
+הרעיון בכל שורה זהה: מתחילים מהתכונות שב־X (הצרור ההתחלתי), וכל תלות $Y \to Z$ ש־Y כבר בצרור מוסיפה את Z. ממשיכים עד שאי אפשר להוסיף עוד.
 
 ## הטבלה המלאה של הסגורים
 
-| קבוצת תכונות X | הסגור `X+` | מפתח? |
+| קבוצת תכונות X | הסגור $X^+$ | מפתח? |
 | --- | --- | --- |
-| `{employee_id}` | `{employee_id, dept_no, manager}` | superkey |
-| `{dept_no}` | `{dept_no, manager}` | לא |
-| `{manager}` | `{manager}` | לא |
-| `{employee_id, dept_no}` | `{employee_id, dept_no, manager}` | superkey |
-| `{employee_id, manager}` | `{employee_id, dept_no, manager}` | superkey |
-| `{dept_no, manager}` | `{dept_no, manager}` | לא |
-| `{employee_id, dept_no, manager}` | `{employee_id, dept_no, manager}` | superkey |
+| $\{\text{employee\_id}\}$ | $\{\text{employee\_id}, \text{dept\_no}, \text{manager}\}$ | superkey |
+| $\{\text{dept\_no}\}$ | $\{\text{dept\_no}, \text{manager}\}$ | לא |
+| $\{\text{manager}\}$ | $\{\text{manager}\}$ | לא |
+| $\{\text{employee\_id}, \text{dept\_no}\}$ | $\{\text{employee\_id}, \text{dept\_no}, \text{manager}\}$ | superkey |
+| $\{\text{employee\_id}, \text{manager}\}$ | $\{\text{employee\_id}, \text{dept\_no}, \text{manager}\}$ | superkey |
+| $\{\text{dept\_no}, \text{manager}\}$ | $\{\text{dept\_no}, \text{manager}\}$ | לא |
+| $\{\text{employee\_id}, \text{dept\_no}, \text{manager}\}$ | $\{\text{employee\_id}, \text{dept\_no}, \text{manager}\}$ | superkey |
 
 ## שלוש השורות שכדאי לוודא שהבנת
 
-- **`{employee_id}+`**  
-  מתחילים `{employee_id}` ← לפי `employee_id → dept_no` מוסיפים `dept_no` ← עכשיו `dept_no` בצרור, לפי `dept_no → manager` מוסיפים `manager` ← קיבלנו את כל `Emp`.
-- **`{dept_no}+`**  
-  מתחילים `{dept_no}` ← לפי `dept_no → manager` מוסיפים `manager` ← את `employee_id → dept_no` אי אפשר להפעיל (אין לנו `employee_id` בצרור), אז עוצרים. התוצאה: `{dept_no, manager}`.
-- **`{manager}+`**  
-  אין אף תלות ש־`manager` נמצא באגף שמאל שלה, אז אי אפשר לפתוח כלום. התוצאה: `{manager}` בלבד.
+- **$\{\text{employee\_id}\}^+$**  
+  מתחילים $\{\text{employee\_id}\}$ ← לפי $\text{employee\_id} \to \text{dept\_no}$ מוסיפים $\text{dept\_no}$ ← עכשיו $\text{dept\_no}$ בצרור, לפי $\text{dept\_no} \to \text{manager}$ מוסיפים $\text{manager}$ ← קיבלנו את כל $\text{Emp}$.
+- **$\{\text{dept\_no}\}^+$**  
+  מתחילים $\{\text{dept\_no}\}$ ← לפי $\text{dept\_no} \to \text{manager}$ מוסיפים $\text{manager}$ ← את $\text{employee\_id} \to \text{dept\_no}$ אי אפשר להפעיל (אין לנו $\text{employee\_id}$ בצרור), אז עוצרים. התוצאה: $\{\text{dept\_no}, \text{manager}\}$.
+- **$\{\text{manager}\}^+$**  
+  אין אף תלות ש־$\text{manager}$ נמצא באגף שמאל שלה, אז אי אפשר לפתוח כלום. התוצאה: $\{\text{manager}\}$ בלבד.
 
 ## הפואנטה של כל התרגיל
 
-כל קבוצה שהסגור שלה יצא **כל התבנית** `(= Emp)` היא **superkey** — היא קובעת את כל שאר התכונות. בטבלה אלה שלוש השורות הירוקות.
+כל קבוצה שהסגור שלה יצא **כל התבנית** $(= \text{Emp})$ היא **superkey** — היא קובעת את כל שאר התכונות. בטבלה אלה שלוש השורות הירוקות.
 
-מבין ה-superkeys, `{employee_id}` היא היחידה בלי תכונה מיותרת, ולכן היא ה-**candidate key**. השתיים האחרות מכילות אותה, אז הן superkeys אבל לא candidate keys.
+מבין ה-superkeys, $\{\text{employee\_id}\}$ היא היחידה בלי תכונה מיותרת, ולכן היא ה-**candidate key**. השתיים האחרות מכילות אותה, אז הן superkeys אבל לא candidate keys.
 
 זה בדיוק הכלי שתשתמש בו בעמ' 184 כדי למצוא מפתחות — רק עם קיצורי-דרך שחוסכים לך לחשב את כל שבע השורות.
